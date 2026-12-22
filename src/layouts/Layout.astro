@@ -22,13 +22,13 @@ const isCurrent = (href: string) => (href === "/" ? Astro.url.pathname === "/" :
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Syne:wght@800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body class="min-h-screen bg-paper font-sans text-base leading-relaxed text-soft antialiased selection:bg-[#5e81ac80]">
     <div class="mx-auto flex min-h-screen max-w-2xl flex-col px-6">
       <header class="flex items-center justify-between gap-4 py-6">
-        <a href="/" class="flex items-center gap-2 text-lg"><img src="/favicon.svg" alt="" width="22" height="22" /><span class="aurora">Ken Lim</span></a>
+        <a href="/" class="text-lg font-semibold tracking-tight text-ink hover:text-frost">Ken Lim</a>
         <nav class="flex gap-5">
           {nav.map((item) => (
             <a
