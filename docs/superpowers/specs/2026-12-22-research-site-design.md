@@ -15,8 +15,8 @@ Approved by Ken on 2026-12-22.
 
 ## Design
 
-- `/`: animated mascot, short intro, latest research, contact links (no phone number).
-- `/research`: one section per category (research papers, technical blog; more can be added), each entry with venue or
+- `/`: animated mascot, short intro with an email link (no phone number), latest work.
+- `/research`, labelled "Writing" (the URL stays so links keep working): one section per category (research papers, technical blog; more can be added), each entry with venue or
   status, a plain summary, topics and a link row (PDF, DOI, code, notebook).
 - `/research/<slug>`: abstract, contents, body or notebook, BibTeX citation with a copy button.
 - `npm run notebook -- file.py`: static marimo export plus a draft listing. Drafts are never built.

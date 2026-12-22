@@ -36,6 +36,7 @@ describe("build", { concurrency: true }, () => {
     for (const page of ["index.html", "research/index.html"]) {
       const html = readFileSync(join(dist, page), "utf8");
       assert.ok(html.includes("/research/zz-live/"), page);
+      assert.equal(html.match(/<h1[\s>]/g)?.length, 1, `${page} needs exactly one h1`);
       for (const draft of ["zz-hidden", ...essays.filter(isDraft)]) {
         assert.ok(!html.includes(draft), `${page} lists ${draft}`);
         assert.ok(!existsSync(join(dist, "research", draft)), draft);

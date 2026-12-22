@@ -35,8 +35,8 @@ const Name = Astro.url.pathname === "/" ? "h1" : "div";
           {nav.map((item) => (
             <a
               href={item.href}
-              aria-current={isCurrent(item.href) ? "page" : undefined}
-              class="border-b-2 border-transparent pb-0.5 text-frost hover:text-ink aria-[current=page]:border-frost"
+              aria-current={Astro.url.pathname === item.href ? "page" : isCurrent(item.href) ? "true" : undefined}
+              class="border-b-2 border-transparent pb-0.5 text-frost hover:text-ink aria-[current]:border-frost"
             >{item.label}</a>
           ))}
         </nav>
