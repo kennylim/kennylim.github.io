@@ -46,7 +46,7 @@ Pushing to `main` there triggers `.github/workflows/deploy.yml` (GitHub Actions 
 ## Edit copy
 
 - About page: `src/pages/index.astro`
-- Mascot: `src/components/Mascot.astro` and `MascotOrbit.astro` (to remove it, delete both files and the two mascot lines in `index.astro`)
+- Mascot: `src/components/Mascot.astro` (to remove it, delete the file and its two lines in `index.astro`)
 - Layout and nav: `src/layouts/Layout.astro`; colors: `src/styles/global.css`
 - Diagrams: `src/components/*.astro`
 - Posts: `src/content/research/`
