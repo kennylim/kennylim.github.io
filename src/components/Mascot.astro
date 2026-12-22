@@ -1,8 +1,8 @@
 ---
-// Ken, in a beanie, glasses and headphones, skates through everything he builds: he thinks first, then ingests raw
-// data, turns it into a clean table on the platform, a trained model, and an AI product. One 20s loop, all in CSS;
-// the script only moves the eyes and runs the pause button.
-const skin = "#e3b591", skinShade = "#c99873";
+// Ken (shaved head, stubble, green shirt; drawn from his photo) rides a hoverboard through everything he builds. He
+// thinks first, then ingests raw data and turns it into a clean table, a trained model and an AI product. One 20s
+// loop, all in CSS; the script only moves the eyes and runs the pause button.
+const skin = "#efc09c", skinShade = "#d59d7a";
 const stages = ["ingest", "platform", "model", "AI product"];
 const thoughts = ["what's the real problem?", "raw data. it's a mess.", "clean, governed, on time.", "loss down, coffee up.", "it works! ship it!"];
 const layers = [[172, 196, 220], [160, 184, 208, 232], [184, 208]];
@@ -11,10 +11,12 @@ const edges = layers.slice(0, -1).flatMap((from, l) =>
   from.flatMap((y1) => layers[l + 1].map((y2) => ({ x1: layerX[l], y1, x2: layerX[l + 1], y2 }))));
 ---
 <figure class="mascot" id="mascot">
-  <svg viewBox="0 0 760 270" role="img" aria-label="Cartoon of Ken on a skateboard, in a beanie, glasses and headphones. He rides from data ingestion to the data platform, the model and the AI product, and what he holds up changes from messy data to a clean table, a neural network and a finished app.">
+  <svg viewBox="0 -14 760 284" role="img" aria-label="Cartoon of Ken on a glowing hoverboard, with a shaved head, sunglasses, a green shirt and headphones around his neck. He rides from data ingestion to the data platform, the model and the AI product, and what he holds up changes from messy data to a clean table, a neural network and a finished app.">
     <defs>
-      <linearGradient id="hoodie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b48ead" /><stop offset="1" stop-color="#5e81ac" /></linearGradient>
       <linearGradient id="aurora-line" gradientUnits="userSpaceOnUse" x1="0" x2="760"><stop offset="0" stop-color="#bf616a" /><stop offset=".33" stop-color="#ebcb8b" /><stop offset=".66" stop-color="#b48ead" /><stop offset="1" stop-color="#a3be8c" /></linearGradient>
+      <radialGradient id="neon-glow"><stop offset="0" stop-color="#88f0ff" stop-opacity=".95" /><stop offset="1" stop-color="#88c0d0" stop-opacity="0" /></radialGradient>
+      <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="-190" x2="-40"><stop offset="0" stop-color="#b48ead" stop-opacity="0" /><stop offset="1" stop-color="#88f0ff" /></linearGradient>
+      <linearGradient id="shades" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b48ead" /><stop offset=".5" stop-color="#35507a" /><stop offset="1" stop-color="#1d2129" /></linearGradient>
     </defs>
 
     <!-- ingest: a dish that catches everything -->
@@ -59,8 +61,8 @@ const edges = layers.slice(0, -1).flatMap((from, l) =>
 
     <path d="M8 252 H752" stroke="url(#aurora-line)" stroke-width="4" stroke-linecap="round" />
 
-    <g class="ride"><g transform="translate(0 250)"><g class="lean">
-      <path class="speed" d="M-62 -40 h-30 M-58 -74 h-44 M-62 -108 h-26" stroke="#88c0d0" stroke-width="4" stroke-linecap="round" />
+    <g class="ride"><g transform="translate(0 250)"><g class="lean"><g class="hover">
+      <path class="speed" d="M-190 -14 H-50 M-130 -44 H-44 M-160 -78 H-50 M-120 -112 H-50" stroke="url(#trail)" stroke-width="4" stroke-linecap="round" />
 
       <!-- what he is building -->
       <g class="item i0"><path d="M0 -240 a17 17 0 0 1 10 31 v7 h-20 v-7 a17 17 0 0 1 10 -31z" fill="#ebcb8b" /><path d="M-8 -196 h16 M-30 -224 h-9 M39 -224 h-9 M-23 -244 l-6 -5 M23 -244 l6 -5" stroke="#ebcb8b" stroke-width="4" stroke-linecap="round" /></g>
@@ -76,35 +78,41 @@ const edges = layers.slice(0, -1).flatMap((from, l) =>
       <g class="hop">
         <path d="M-9 -54 L-17 -26 M9 -54 L19 -26" stroke="#7b88a1" stroke-width="13" stroke-linecap="round" />
         <path d="M-25 -23 h15 M12 -23 h15" stroke="#eceff4" stroke-width="9" stroke-linecap="round" />
-        <path d="M-28 -52 V-82 Q-28 -102 -8 -102 H8 Q28 -102 28 -82 V-52 Q28 -46 22 -46 H-22 Q-28 -46 -28 -52z" fill="url(#hoodie)" />
-        <path d="M-7 -96 v15 M7 -96 v12" stroke="#eceff4" stroke-width="3" stroke-linecap="round" /><path d="M-13 -60 h26" stroke="#2e344066" stroke-width="4" stroke-linecap="round" />
+        <path d="M-25 -50 L-34 -84 Q-36 -102 -16 -103 H16 Q36 -102 34 -84 L25 -50 Q24 -46 19 -46 H-19 Q-24 -46 -25 -50z" fill="#7da588" />
+        <path d="M-9 -102 L0 -82 L9 -102z" fill={skinShade} />
+        <path d="M0 -82 V-47 M8 -80 h13 v13 h-13z M8 -75 h13" fill="none" stroke="#5c8067" stroke-width="2" stroke-linejoin="round" />
+        <g fill="#242933"><circle cx="-4" cy="-75" r="1.8" /><circle cx="-4" cy="-64" r="1.8" /><circle cx="-4" cy="-53" r="1.8" /><circle cx="14.5" cy="-72" r="1.5" /></g>
         <g class="arms-up" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M-22 -88 L-47 -122 L-34 -172" stroke="#a283ac" stroke-width="13" /><path d="M22 -88 L47 -122 L34 -172" stroke="#6f86ad" stroke-width="13" />
-          <path d="M-34 -176 h1 M34 -176 h-1" stroke={skin} stroke-width="15" />
+          <path d="M-27 -90 L-51 -122 L-36 -172" stroke="#7da588" stroke-width="13" /><path d="M27 -90 L51 -122 L36 -172" stroke="#6d9478" stroke-width="13" />
+          <path d="M-46 -138 L-36 -172 M46 -138 L36 -172" stroke={skin} stroke-width="11" /><path d="M-35 -177 h1 M35 -177 h-1" stroke={skin} stroke-width="16" />
         </g>
-        <g class="head">
-          <rect x="-9" y="-106" width="18" height="14" rx="6" fill={skinShade} />
-          <circle cx="-29" cy="-126" r="7" fill={skinShade} /><circle cx="29" cy="-126" r="7" fill={skinShade} />
-          <path d="M-29 -146 H29 V-124 Q29 -99 0 -99 Q-29 -99 -29 -124z" fill={skin} />
-          <path d="M-29 -143 v13 q5 -3 5 -13z M29 -143 v13 q-5 -3 -5 -13z" fill="#2b2f3a" />
-          <path d="M-31 -143 C-33 -188 33 -188 31 -143z" fill="#bf616a" /><path d="M-15 -169 q-6 10 -6 20 M0 -173 v24 M15 -169 q6 10 6 20" fill="none" stroke="#a5505a" stroke-width="2.5" />
-          <rect x="-33" y="-151" width="66" height="11" rx="5.5" fill="#d08770" />
-          <path d="M-20 -137 q7 -4 13 0 M7 -137 q6 -4 13 0" fill="none" stroke="#2b2f3a" stroke-width="3" stroke-linecap="round" />
-          <g fill="#f5f7fa" stroke="#2b2f3a" stroke-width="2.8"><circle cx="-13" cy="-124" r="10" /><circle cx="13" cy="-124" r="10" /><path d="M-3 -125 q3 -2 6 0 M-23 -125 h-5 M23 -125 h5" fill="none" /></g>
-          <g class="eyes"><g class="pupils" fill="#2b2f3a"><circle cx="-13" cy="-123" r="4" /><circle cx="13" cy="-123" r="4" /></g></g>
-          <path d="M-1 -117 q4 4 -1 5" fill="none" stroke={skinShade} stroke-width="2.5" stroke-linecap="round" />
-          <path d="M-8 -109 q9 7 17 -1" fill="none" stroke="#2b2f3a" stroke-width="2.8" stroke-linecap="round" />
-          <path d="M-35 -130 C-43 -190 43 -190 35 -130" fill="none" stroke="#1d2129" stroke-width="5" />
-          <rect x="-43" y="-138" width="13" height="25" rx="6.5" fill="#88c0d0" /><rect x="30" y="-138" width="13" height="25" rx="6.5" fill="#88c0d0" />
+        <g class="head"><g transform="translate(0 -9) scale(.91)">
+          <rect x="-11" y="-108" width="22" height="15" rx="6" fill={skinShade} />
+          <path d="M-10 -101 L-20 -97 L-13 -86 L-1 -88z M10 -101 L20 -97 L13 -86 L1 -88z" fill="#93b99c" stroke="#5c8067" stroke-width="1.5" stroke-linejoin="round" />
+          <path d="M-24 -101 C-26 -84 26 -84 24 -101" fill="none" stroke="#1d2129" stroke-width="5" stroke-linecap="round" />
+          <rect x="-31" y="-108" width="12" height="18" rx="6" fill="#88c0d0" /><rect x="19" y="-108" width="12" height="18" rx="6" fill="#88c0d0" />
+          <path d="M-30 -141 q-9 -3 -8 7 q1 10 9 10z M30 -141 q9 -3 8 7 q-1 10 -9 10z" fill={skinShade} />
+          <path d="M0 -178 C22 -178 32 -162 31 -142 C31 -128 29 -118 23 -110 C17 -102 8 -99 0 -99 S-17 -102 -23 -110 C-29 -118 -31 -128 -31 -142 C-32 -162 -22 -178 0 -178z" fill={skin} />
+          <!-- stubble, then the mouth on clean skin -->
+          <path d="M-29 -126 C-27 -108 -14 -99 0 -99 S27 -108 29 -126 C25 -120 18 -121 12 -121 Q0 -124 -12 -121 C-18 -121 -25 -120 -29 -126z" fill="#8f7568" opacity=".2" />
+          <path d="M-18 -166 q7 -7 17 -7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6" />
+          <path d="M-20 -146 q7 -5 14 -1 M6 -147 q7 -4 14 1" fill="none" stroke="#3a322f" stroke-width="3.2" stroke-linecap="round" />
+          <g class="eyes"><g class="pupils" fill="#242933"><circle cx="-13" cy="-137" r="3.4" /><circle cx="13" cy="-137" r="3.4" /></g></g>
+          <path d="M-4 -126 q4 3.5 8 0" fill="none" stroke={skinShade} stroke-width="2.6" stroke-linecap="round" />
+          <path d="M-9 -113 q10 5 19 -4" fill="none" stroke="#a04f4c" stroke-width="3" stroke-linecap="round" />
+          <g class="shades">
+            <path d="M-28 -146 H28 L27 -137 C26 -125 5 -125 3 -138 Q0 -141 -3 -138 C-5 -125 -26 -125 -27 -137z" fill="url(#shades)" stroke="#1d2129" stroke-width="3" stroke-linejoin="round" />
+            <path d="M-21 -141 l-3 7 M-14 -141 l-5 11 M10 -141 l-3 7 M17 -141 l-5 11" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".75" />
+          </g></g>
         </g>
         <g class="arm-think" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M-22 -86 L-36 -62 L-16 -56" stroke="#a283ac" stroke-width="13" /><path d="M23 -86 L40 -66 L18 -98" stroke="#6f86ad" stroke-width="13" /><path d="M15 -101 h1" stroke={skin} stroke-width="15" />
+          <path d="M-28 -88 L-41 -62 L-18 -57" stroke="#7da588" stroke-width="13" /><path d="M28 -88 L45 -66 L18 -96" stroke="#6d9478" stroke-width="13" /><path d="M15 -101 h1" stroke={skin} stroke-width="15" />
         </g>
-        <path d="M-46 -22 q6 7 14 7 H32 q8 0 14 -7" fill="none" stroke="#88c0d0" stroke-width="6" stroke-linecap="round" />
-        <g class="wheel" style="transform-origin:-25px -6px"><circle cx="-25" cy="-6" r="6.5" fill="#ebcb8b" /><path d="M-29 -6 h8" stroke="#2e3440" stroke-width="2" /></g>
-        <g class="wheel" style="transform-origin:25px -6px"><circle cx="25" cy="-6" r="6.5" fill="#ebcb8b" /><path d="M21 -6 h8" stroke="#2e3440" stroke-width="2" /></g>
+        <ellipse class="glow" cx="0" cy="-3" rx="46" ry="7" fill="url(#neon-glow)" />
+        <path d="M-52 -20 Q-46 -13 -36 -13 H36 Q46 -13 52 -20 L49 -22 H-49z" fill="#1d2129" stroke="#d8dee9" stroke-width="2" stroke-linejoin="round" />
+        <path d="M-36 -10 H36" stroke="#88f0ff" stroke-width="3.5" stroke-linecap="round" />
       </g>
-    </g></g></g>
+    </g></g></g></g>
   </svg>
 
   <!-- Words are HTML, not SVG, so they stay readable on a phone. -->
@@ -132,9 +140,10 @@ const edges = layers.slice(0, -1).flatMap((from, l) =>
   .edge { stroke: #7b88a1; stroke-width: 1.5; animation: fire 2.1s ease-in-out infinite; }
   .signal { animation: signal 1.5s ease-out infinite backwards; }
   .dot { animation: dot 0.6s ease-in-out infinite alternate; }
-  .wheel { animation: spin 0.5s linear infinite; }
+  .glow { transform-origin: 0 -3px; animation: glow 0.7s ease-in-out infinite alternate; }
+  .shades { animation: shades 20s ease-in infinite; }
   .head { transform-origin: 0 -98px; animation: nod 0.55s ease-in-out infinite alternate; }
-  .eyes { transform-origin: 0 -123px; animation: blink 4.3s infinite; }
+  .eyes { transform-origin: 0 -137px; animation: blink 4.3s infinite; }
   .pupils { transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform 0.12s ease-out; }
 
   /* The 20s ride: a stop every 20%. */
@@ -142,6 +151,7 @@ const edges = layers.slice(0, -1).flatMap((from, l) =>
   .lean { animation: lean 20s ease-in-out infinite; }
   .speed { animation: speed 20s linear infinite; }
   .hop { animation: hop 20s ease-out infinite; }
+  .hover { animation: hover 1.3s ease-in-out infinite alternate; }
   .arms-up { animation: after-thinking 20s step-end infinite; }
   .arm-think { animation: while-thinking 20s step-end infinite; }
   .item, .thought { opacity: 0; animation-duration: 20s; animation-iteration-count: infinite; }
@@ -167,7 +177,8 @@ const edges = layers.slice(0, -1).flatMap((from, l) =>
     6%, 34%, 41%, 54%, 61%, 74%, 81%, 95% { transform: none; }
   }
   @keyframes speed { 0%, 3% { opacity: 1; } 5%, 34% { opacity: 0; } 36%, 38% { opacity: 1; } 40%, 54% { opacity: 0; } 56%, 58% { opacity: 1; } 60%, 74% { opacity: 0; } 76%, 78% { opacity: 1; } 80%, 95% { opacity: 0; } 97%, 100% { opacity: 1; } }
-  @keyframes hop { 0%, 82%, 86%, 90%, 100% { transform: none; } 84%, 88% { transform: translateY(-13px); } }
+  @keyframes hop { 0%, 82%, 86%, 90%, 100% { transform: none; } 84%, 88% { transform: translateY(-9px); } }
+  @keyframes hover { from { transform: translateY(-3px); } to { transform: translateY(-9px); } }
   @keyframes while-thinking { 0% { opacity: 1; } 20%, 100% { opacity: 0; } }
   @keyframes after-thinking { 0% { opacity: 0; } 20%, 100% { opacity: 1; } }
 
@@ -191,7 +202,9 @@ const edges = layers.slice(0, -1).flatMap((from, l) =>
   @keyframes fire { 50% { stroke: #ebcb8b; stroke-width: 2.6; } }
   @keyframes signal { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
   @keyframes dot { to { transform: translateY(-3px); opacity: 0.4; } }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes glow { from { opacity: 0.6; transform: scaleX(0.85); } }
+  /* Idea, then shades on. They stay on for the rest of the ride. */
+  @keyframes shades { 0%, 15% { opacity: 0; transform: translateY(-70px); } 16% { opacity: 1; transform: translateY(-60px); } 19%, 100% { opacity: 1; transform: none; } }
   @keyframes nod { from { transform: rotate(-3deg); } to { transform: translateY(2px) rotate(3deg); } }
   @keyframes blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(0.1); } }
 
@@ -223,7 +236,7 @@ const edges = layers.slice(0, -1).flatMap((from, l) =>
       const box = pupils.getBoundingClientRect();
       const dx = e.clientX - (box.left + box.width / 2);
       const dy = e.clientY - (box.top + box.height / 2);
-      const reach = Math.min(4, Math.hypot(dx, dy) / 20) / (Math.hypot(dx, dy) || 1);
+      const reach = Math.min(2.5, Math.hypot(dx, dy) / 20) / (Math.hypot(dx, dy) || 1);
       pupils.style.setProperty("--look-x", `${dx * reach}px`);
       pupils.style.setProperty("--look-y", `${dy * reach * 0.6}px`);
     }, { passive: true });
