@@ -1,144 +1,202 @@
 ---
-// Ken, drawn from his photo, takes an idea to a product in four acts: he notes the idea down, researches it, builds it,
+// Ken, drawn manga style from his photo, takes an idea to a product in four acts: he notes the idea down, researches it, builds it,
 // then shows the finished app and jumps for joy. One 14s loop, all in CSS; the script only runs the pause button.
-const skin = "#efc09c", skinShade = "#d59d7a", hoodie = "#a3be8c", hoodieShade = "#7f9c69";
+const ink = "#171a21", skin = "#efc4a0", skinShade = "#d39f7c", hoodie = "url(#fleece)", hoodieShade = "#1f3259", line = "#5a3323", trousers = "url(#khaki)", trousersShade = "#a08c65";
 const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
 const confetti = [
-  [-86, -196, "#bf616a", 20],
-  [-58, -222, "#a3be8c", -30],
-  [-30, -236, "#88c0d0", 50],
-  [28, -238, "#ebcb8b", -15],
-  [56, -224, "#b48ead", 35],
-  [88, -200, "#d08770", -40],
-  [-92, -160, "#88c0d0", 70],
-  [94, -160, "#a3be8c", 10],
+  [-86, -236, "#bf616a", 20], [-58, -262, "#a3be8c", -30], [-30, -278, "#eceff4", 50], [28, -280, "#ebcb8b", -15],
+  [56, -264, "#b48ead", 35], [86, -240, "#d08770", -40], [-88, -200, "#eceff4", 70], [88, -196, "#ebcb8b", 10],
 ];
+const face = "M-43 -78 C-46 -114 -29 -134 0 -134 C29 -134 46 -114 43 -78 C44 -60 42 -41 36 -25 C30 -8 16 0 0 0 C-16 0 -30 -8 -36 -25 C-42 -41 -44 -60 -43 -78z";
+// Focus lines: thin wedges that point at him, of uneven length like hand-drawn ones.
+const lines = Array.from({ length: 36 }, (_, i) => ({ turn: i * 10 + (i % 3) * 2, inner: 84 + ((i * 37) % 5) * 9, half: 2 + ((i * 7) % 4) }));
 ---
 <figure class="mascot" id="mascot">
-  <svg viewBox="-104 -252 208 266" role="img" aria-label="Cartoon of Ken in a green hoodie, jeans and white sneakers. A lightbulb goes on and he writes the idea in a notepad. He reads a book to research it, then builds it on a laptop. At the end he shows a glowing finished app, grins, jumps for joy under confetti, waves and winks.">
+  <svg viewBox="-110 -326 220 340" role="img" aria-label="Manga-style drawing of Ken, with a shaved head and a calm smile, in a blue hoodie, khaki trousers and white sneakers. A lightbulb goes on and he writes the idea in a notepad. He reads a book to research it, then builds it on a laptop. At the end he shows a glowing finished app, grins, jumps for joy under confetti, waves and winks.">
     <defs>
-      <radialGradient id="aura"><stop offset=".45" stop-color="#ebcb8b" stop-opacity=".5" /><stop offset="1" stop-color="#ebcb8b" stop-opacity="0" /></radialGradient>
-      <radialGradient id="neon-glow"><stop offset="0" stop-color="#88f0ff" stop-opacity=".95" /><stop offset="1" stop-color="#88c0d0" stop-opacity="0" /></radialGradient>
+      <linearGradient id="fleece" gradientUnits="userSpaceOnUse" x1="-60" y1="0" x2="55" y2="0"><stop offset="0" stop-color="#5677b3" /><stop offset=".5" stop-color="#3a5791" /><stop offset="1" stop-color="#283f6e" /></linearGradient>
+      <linearGradient id="khaki" gradientUnits="userSpaceOnUse" x1="-30" y1="-110" x2="26" y2="-20"><stop offset="0" stop-color="#eadfc3" /><stop offset="1" stop-color="#c4b18a" /></linearGradient>
+      <radialGradient id="skin" gradientUnits="userSpaceOnUse" cx="-16" cy="-92" r="104"><stop offset="0" stop-color="#fde2c6" /><stop offset=".5" stop-color="#f0c5a1" /><stop offset="1" stop-color="#cf9873" /></radialGradient>
+      <pattern id="stubble" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx=".8" cy=".8" r=".5" fill="#1c1716" /><circle cx="2.3" cy="2.3" r=".45" fill="#1c1716" /></pattern>
+      <radialGradient id="blush"><stop offset="0" stop-color="#f0917c" stop-opacity=".45" /><stop offset="1" stop-color="#f0917c" stop-opacity="0" /></radialGradient>
+      <radialGradient id="shine"><stop offset="0" stop-color="#fff" stop-opacity=".6" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
+      <linearGradient id="side" gradientUnits="userSpaceOnUse" x1="4" y1="-70" x2="46" y2="-58"><stop offset="0" stop-color="#d1946c" stop-opacity="0" /><stop offset="1" stop-color="#c07f56" stop-opacity=".45" /></linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d3d4" /><stop offset="1" stop-color="#4a7f93" /></linearGradient>
+      <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4" cy="4" r="1.9" fill="#fff" /></pattern>
+      <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#000" /><stop offset="1" stop-color="#fff" /></linearGradient>
+      <mask id="tone"><rect x="-110" y="-300" width="220" height="314" fill="url(#fade)" /></mask>
       <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#88c0d0" /><stop offset=".5" stop-color="#b48ead" /><stop offset="1" stop-color="#ebcb8b" /></linearGradient>
-      <radialGradient id="ray" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="104"><stop offset=".3" stop-color="#ebcb8b" stop-opacity=".55" /><stop offset="1" stop-color="#ebcb8b" stop-opacity="0" /></radialGradient>
+      <clipPath id="panel"><path d="M-99 -284 L102 -292 L97 5 L-102 1z" /></clipPath>
       <clipPath id="screen"><rect x="-31" y="-91" width="62" height="47" rx="6" /></clipPath>
+      <clipPath id="face"><path d={face} /></clipPath>
+      <clipPath id="eye-left"><path d="M-27 -69.5 Q-18.5 -81 -8 -69 Q-17 -63.5 -27 -69.5z" /></clipPath>
+      <clipPath id="eye-right"><path d="M27 -69.5 Q18.5 -81 8 -69 Q17 -63.5 27 -69.5z" /></clipPath>
     </defs>
-    <g class="rays"><g transform="translate(0 -118)"><g class="turn">{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <path d="M0 0 L-17 -104 H17z" transform={`rotate(${a})`} fill="url(#ray)" />)}</g></g></g>
-    <ellipse class="glow" cx="0" cy="5" rx="58" ry="7" fill="url(#neon-glow)" />
-      <g class="hop">
-        <circle cx="0" cy="-138" r="58" fill="url(#aura)" />
-        <!-- legs, then a sneaker on each foot -->
-        <path d="M13 -52 L15 -14" stroke="#46608f" stroke-width="20" /><path d="M-13 -52 L-15 -14" stroke="#5774a8" stroke-width="20" />
-        {["", "scale(-1 1)"].map((side) => (
-          <g transform={`${side} translate(0 24)`} stroke-linecap="round">
-            <path d="M3 -24 V-37 Q3 -42 9 -41 Q15 -40 18 -37 L28 -33 Q38 -31 38 -24z" fill="#fff" />
-            <path d="M29 -32.6 Q38 -31 38 -24 H29 Q27 -29 29 -32.6z" fill="#d8dee9" />
-            <path d="M17 -32 l4 -4 M22 -30 l4 -4" stroke="#5e81ac" stroke-width="2" /><path d="M8 -34 l5 7" stroke="#d08770" stroke-width="3.5" />
-            <path d="M5 -22 H37" stroke="#d08770" stroke-width="5" />
-          </g>
-        ))}
-        <!-- hoodie: hood behind the neck, body, ribbed hem, pocket, collar, strings -->
-        <path d="M-40 -100 C-44 -126 44 -126 40 -100 Q30 -84 0 -84 T-40 -100z" fill={hoodieShade} />
-        <path d="M-24 -54 L-33 -84 Q-35 -102 -15 -103 H15 Q35 -102 33 -84 L24 -54z" fill={hoodie} />
-        <rect x="-25" y="-56" width="50" height="9" rx="4" fill={hoodieShade} />
-        <path d="M-12 -74 H12 L18 -58 H-18z" fill="none" stroke={hoodieShade} stroke-width="2.5" stroke-linejoin="round" />
-        <path d="M-27 -101 Q-16 -88 0 -86 Q16 -88 27 -101" fill="none" stroke={hoodieShade} stroke-width="7" stroke-linecap="round" />
-        <path d="M-7 -86 v11 M7 -86 v11" stroke="#fff" stroke-width="2.4" stroke-linecap="round" />
-        <!-- his arms: the left one works, then waves; the right one holds the prop. Act 1 has its own writing arm -->
-        <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M-27 -90 L-46 -70" stroke={hoodie} stroke-width="13" />
-          <g class="arm"><g class="wave">
-            <path d="M-46 -70 L-56 -96" stroke={hoodie} stroke-width="13" /><path d="M-62 -98 L-51 -102" stroke={hoodieShade} stroke-width="5" />
-            <circle cx="-59" cy="-109" r="7.5" fill={skin} /><path d="M-64 -113 l-4 -7 M-60 -115 l-1 -9 M-55 -114 l3 -8 M-53 -108 l6 -3" stroke={skin} stroke-width="4.2" />
-          </g></g>
-          <path d="M27 -90 L47 -68 L37 -56" stroke={hoodie} stroke-width="13" /><path d="M39 -61 l-6 9" stroke={hoodieShade} stroke-width="5" />
+    <!-- the manga panel: sky, screentone, focus lines -->
+    <g clip-path="url(#panel)">
+      <rect x="-110" y="-300" width="220" height="314" fill="url(#sky)" /><rect x="-110" y="-300" width="220" height="314" fill="url(#dots)" mask="url(#tone)" opacity=".28" />
+      <g class="rays"><g transform="translate(0 -165)"><g class="turn">{lines.map(({ turn, inner, half }) => <path d={`M${-half} -240 H${half} L0 ${-inner}z`} transform={`rotate(${turn})`} fill="#fff" opacity=".85" />)}</g></g></g>
+      <ellipse class="glow" cx="0" cy="-5" rx="54" ry="6" fill={ink} opacity=".45" />
+    </g>
+    <path d="M-99 -284 L102 -292 L97 5 L-102 1z" fill="none" stroke="#eceff4" stroke-width="4" stroke-linejoin="round" />
+
+    <g transform="scale(1.07)"><g class="hop" stroke-linejoin="round" stroke-linecap="round"><g class="sway"><g class="breathe">
+      <g transform="scale(1.02 1)">
+      <!-- socks, trousers, then a sneaker on each foot -->
+      {["", "scale(-1 1)"].map((side) => <g transform={side}><path d="M11 -30 H23 V-12 H11z" fill="#fff" stroke={ink} stroke-width="1.6" /><path d="M11 -23 H23" stroke="#e08e5f" stroke-width="2.4" stroke-linecap="butt" /></g>)}
+      <path d="M-23.5 -112 C-27 -80 -25 -50 -22.5 -27 L-11 -26 C-9 -46 -5 -68 0 -88 C5 -68 9 -46 11 -26 L22.5 -27 C25 -50 27 -80 23.5 -112z" fill={trousers} stroke={ink} stroke-width="1.8" />
+      <path d="M0 -86 C5 -66 8 -46 10 -26 L15 -26 C14 -46 11 -70 6 -94z M-25 -54 L-22.5 -27 L-18 -27 C-19 -36 -21 -46 -25 -54z" fill={trousersShade} />
+      {["", "scale(-1 1)"].map((side) => (
+        <g transform={side} fill={trousers} stroke={ink} stroke-width="1.4"><path d="M14 -98 Q18 -62 17 -32" fill="none" stroke="#a08c65" stroke-width="1.2" /><path d="M23 -100 l-5 12" fill="none" /><path d="M10 -30 L24 -31 L23.5 -24 H10.5z" fill={trousersShade} /><path d="M20 -36 l-6 2" fill="none" /></g>
+      ))}
+      <path d="M0 -104 V-88" fill="none" stroke={ink} stroke-width="1.4" />
+      {["", "scale(-1 1)"].map((side) => (
+        <g transform={`${side} translate(5 0)`}>
+          <path d="M3 -4 C2 -11 2 -17 5 -20 Q8 -17 12 -18 Q18 -21 22 -18 C25 -13 32 -11 38 -9 C42 -7 42 -4 41 -2 H4z" fill="#fff" stroke={ink} stroke-width="1.6" />
+          <path d="M4 -5 C3 -11 3 -16 5 -19 Q8 -17 11 -17 Q10 -10 13 -4z" fill="#3a5791" stroke={ink} stroke-width="1.1" /><path d="M29 -4 Q29 -9 33 -10.5 C40 -9 41 -6 41 -3z" fill="#c4ccda" stroke={ink} stroke-width="1.1" />
+          <path d="M13 -5 Q20 -6 26 -12" fill="none" stroke="#e08e5f" stroke-width="3" /><path d="M17 -16 l6 -2.5 M20 -13.5 l6 -2.5 M24 -11.5 l5 -2" fill="none" stroke={ink} stroke-width="1.3" />
+          <path d="M3 -4 H41 Q43 -1 41 2 Q40 3.5 37 3.5 H6 Q3 3.5 3 0z" fill="#f5f7fa" stroke={ink} stroke-width="1.6" /><path d="M5 2.5 H39" stroke="#e08e5f" stroke-width="2" /><path d="M7 -1 H16" stroke="#88c0d0" stroke-width="2" />
         </g>
-        <!-- what he holds, one per act -->
+      ))}
+      <!-- heavyweight pullover hoodie: hood behind the neck, body, shading, ribbed hem -->
+      <path d="M-30 -184 C-36 -210 36 -210 30 -184 Q0 -162 -32 -184z" fill={hoodieShade} stroke={ink} stroke-width="1.8" />
+      <path d="M-11 -206 V-184 Q0 -174 11 -184 V-206z" fill={skin} stroke={ink} stroke-width="1.8" /><path d="M-11 -198 Q2 -190 11 -197 V-186 Q6 -180 0 -180 Q-6 -181 -11 -186z" fill={skinShade} />
+      <path d="M-13 -188 Q0 -170 13 -188 L10 -174 H-10z" fill="#f7f8fa" stroke={ink} stroke-width="1.4" />
+      <path d="M-22 -193 C-38 -188 -42 -180 -39 -164 C-36 -148 -30 -134 -28 -112 Q0 -104 28 -112 C30 -134 36 -148 39 -164 C42 -180 38 -188 22 -193 Q14 -175 0 -171 Q-14 -175 -22 -193z" fill={hoodie} stroke={ink} stroke-width="1.8" />
+      <path d="M39 -164 C42 -180 38 -188 28 -191 C32 -168 26 -136 16 -109 Q23 -110 28 -112 C30 -134 36 -148 39 -164z" fill={hoodieShade} opacity=".75" />
+      <path d="M-27.5 -114 Q0 -106 27.5 -114 L26.5 -102 Q0 -94 -26.5 -102z" fill={hoodieShade} stroke={ink} stroke-width="1.8" /><path d="M-20 -109 v8 M-13 -107 v8 M-6 -106 v8 M1 -106 v8 M8 -106 v8 M15 -108 v8 M22 -109 v8" stroke={ink} stroke-width=".9" opacity=".5" />
+      <!-- front pocket with contrast stitching and a plain label, then the hood's edge and cords -->
+      <path d="M-14 -136 H14 L22 -113 Q0 -107 -22 -113z" fill={hoodie} stroke={ink} stroke-width="1.5" /><path d="M-12.5 -133.5 L-19.5 -114.5 M12.5 -133.5 L19.5 -114.5" stroke="#e08e5f" stroke-width=".9" stroke-dasharray="2.4 1.8" />
+      <rect x="-12" y="-123" width="8" height="8" rx="1" fill="#e08e5f" stroke={ink} stroke-width="1.1" />
+      <path d="M-25 -193 Q-17 -172 0 -167 Q17 -172 25 -193" fill="none" stroke={ink} stroke-width="9.5" /><path d="M-25 -193 Q-17 -172 0 -167 Q17 -172 25 -193" fill="none" stroke={hoodie} stroke-width="6.4" /><path d="M-23 -188 Q-15 -171 0 -166 Q15 -171 23 -188" fill="none" stroke="#e08e5f" stroke-width=".8" stroke-dasharray="2.4 1.8" />
+      <path d="M-8 -167 q-3 9 -1 19 M8 -167 q3 8 1 16" fill="none" stroke={ink} stroke-width="3.8" /><path d="M-8 -167 q-3 9 -1 19 M8 -167 q3 8 1 16" fill="none" stroke="#e08e5f" stroke-width="2" />
+
+      <!-- his arms: the left one works, then waves; the right one holds the prop. Act 1 has its own writing arm -->
+      <g class="shoulder">
+        <path d="M-33 -176 L-50 -146" stroke={ink} stroke-width="18.4" />
+        <g class="arm"><g class="wave">
+          <g class="wrist"><g class="palm"><g transform="translate(-59 -182) rotate(-10)">
+            <path d="M-7 2 C-9 -5 -9 -10 -8 -13 Q0 -18 7.5 -14 Q9 -7 7 2z" fill={line} stroke={line} stroke-width="2" />
+            <g class="fingers"><g fill="none" stroke={line}><path d="M-6 -11 Q-9 -17 -10.5 -22" stroke-width="6.3" /><path d="M-2.7 -13 Q-4 -21 -4.8 -27.5" stroke-width="7" /><path d="M1.4 -14 Q1.8 -22 1.6 -29.5" stroke-width="7.2" /><path d="M5.3 -13 Q7 -20 7.6 -26.5" stroke-width="7" /></g><g fill="none" stroke={skin}><path d="M-6 -11 Q-9 -17 -10.5 -22" stroke-width="4.3" /><path d="M-2.7 -13 Q-4 -21 -4.8 -27.5" stroke-width="5" /><path d="M1.4 -14 Q1.8 -22 1.6 -29.5" stroke-width="5.2" /><path d="M5.3 -13 Q7 -20 7.6 -26.5" stroke-width="5" /></g></g><g fill="none" stroke={line}><path d="M5 -5 Q11 -8 14 -15" stroke-width="7.4" /></g><g fill="none" stroke={skin}><path d="M5 -5 Q11 -8 14 -15" stroke-width="5.4" /></g>
+            <path d="M-7 2 C-9 -5 -9 -10 -8 -13 Q0 -17 7.5 -14 Q9 -7 7 2z" fill={skin} />
+            <path d="M-8 -12 Q-4 -5 -5 2 H-7 Q-9 -6 -8 -12z M8 -11 Q3 -7 4 1 H7 Q9 -6 8 -11z" fill="#e2a582" opacity=".55" />
+            <path d="M-5 -10 Q0 -12 5 -9 M3 -9 Q-1 -6 0 -1" fill="none" stroke="#c98a68" stroke-width="1" /><path d="M-4.4 -15 l-.6 -3 M-.7 -16 v-3 M3.4 -15.5 l.4 -3" fill="none" stroke="#c98a68" stroke-width=".9" />
+          </g></g></g>
+          <path d="M-57.5 -145 C-60 -158 -64 -167 -65.5 -178 L-52.5 -182 C-50 -170 -44 -160 -42.5 -148 Q-49 -136 -57.5 -145z" fill={hoodie} stroke={ink} stroke-width="1.7" />
+          <path d="M-66.5 -178 L-52 -182.5 L-53.5 -187 Q-61 -187 -67.5 -183z" fill={hoodieShade} stroke={ink} stroke-width="1.5" /><path d="M-58 -160 q5 0 8 -3 M-60 -168 q4 1 7 -1" fill="none" stroke={hoodieShade} stroke-width="1.5" />
+        </g></g>
+        <path d="M-33 -176 L-50 -146" stroke={hoodie} stroke-width="15" /><path d="M-26 -176 L-29 -172" stroke={hoodie} stroke-width="17" />
+                <path d="M-47 -150 q5 0 8 4 M-41 -160 q4 1 6 5" fill="none" stroke={hoodieShade} stroke-width="1.6" />
+      </g>
+      <path d="M33 -176 L51 -147 L38 -138" fill="none" stroke={ink} stroke-width="18.4" /><path d="M33 -176 L51 -147 L38 -138" fill="none" stroke={hoodie} stroke-width="15" /><path d="M27 -176 L30 -171" stroke={hoodie} stroke-width="16" />
+            <path d="M44 -166 Q54 -152 54 -145 Q52 -139 45 -136" fill="none" stroke={hoodieShade} stroke-width="4.5" opacity=".8" /><path d="M41 -152 q4 1 7 5 M37 -161 q4 0 7 3" fill="none" stroke={hoodieShade} stroke-width="1.6" />
+
+      <!-- what he holds, one per act -->
+      <g transform="translate(0 -86)">
         <g class="prop p1">
-          <rect x="-26" y="-88" width="52" height="46" rx="3" fill="#ebcb8b" /><path d="M-26 -80 H26" stroke="#d08770" stroke-width="3" />
+          <rect x="-26" y="-88" width="52" height="46" rx="2" fill="#f0e2b6" stroke={ink} stroke-width="2.2" stroke-linejoin="round" /><path d="M-26 -80 H26" stroke="#d08770" stroke-width="3" />
           <path d="M-17 -91 v7 M-6 -91 v7 M6 -91 v7 M17 -91 v7" stroke="#4c566a" stroke-width="2.5" stroke-linecap="round" />
-          <g class="note" fill="none" stroke="#5e81ac" stroke-width="2.6" stroke-linecap="round"><path d="M-18 -72 H16" pathLength="10" /><path d="M-18 -64 H10" pathLength="10" /><path d="M-18 -56 H14" pathLength="10" /></g>
-          <path d="M-46 -70 L-22 -52" stroke={hoodie} stroke-width="13" stroke-linecap="round" />
-          <g class="pencil"><path d="M-6 -56 L9 -76" stroke="#bf616a" stroke-width="5" stroke-linecap="round" /><path d="M-6 -56 L-9 -52" stroke="#2e3440" stroke-width="3" stroke-linecap="round" /><circle cx="-10" cy="-49" r="7.5" fill={skin} /></g>
+          <g class="note" fill="none" stroke="#5e81ac" stroke-width="1.9" stroke-linecap="round"><path d="M-18 -72 H16" pathLength="10" /><path d="M-18 -64 H10" pathLength="10" /><path d="M-18 -56 H14" pathLength="10" /></g>
+          <g class="scribe">
+            <path d="M-49 -60 L-23 -51" stroke={ink} stroke-width="16.6" /><path d="M-49 -60 L-23 -51" stroke={hoodie} stroke-width="13.2" /><path d="M-24 -58 L-20 -45" stroke={hoodieShade} stroke-width="4" /><path d="M-40 -60 q3 3 2 7" fill="none" stroke={hoodieShade} stroke-width="1.6" />
+            <g class="pencil"><path d="M-6 -51 L10 -73" stroke={ink} stroke-width="5.4" /><path d="M-5 -52.4 L10 -73" stroke="#d9646c" stroke-width="3.6" /><path d="M8.5 -71 L10 -73" stroke="#ebcb8b" stroke-width="3.6" />
+              <ellipse cx="-16" cy="-49" rx="6" ry="6.5" fill={skin} stroke={line} stroke-width="2" /><g fill="none" stroke={line}><path d="M-16 -45 Q-11 -46.5 -8 -45" stroke-width="6.4" /><path d="M-17 -48.5 Q-10 -51 -6 -49" stroke-width="6.8" /><path d="M-17 -52 Q-10 -56 -4 -54.5" stroke-width="6.8" /></g><g fill="none" stroke={skin}><path d="M-16 -45 Q-11 -46.5 -8 -45" stroke-width="4.4" /><path d="M-17 -48.5 Q-10 -51 -6 -49" stroke-width="4.8" /><path d="M-17 -52 Q-10 -56 -4 -54.5" stroke-width="4.8" /></g><g fill="none" stroke={line}><path d="M-15 -53 Q-9 -59 -3 -57" stroke-width="6.6" /></g><g fill="none" stroke={skin}><path d="M-15 -53 Q-9 -59 -3 -57" stroke-width="4.6" /></g><ellipse cx="-17" cy="-49.5" rx="4.5" ry="5" fill={skin} /></g>
+          </g>
+          <circle cx="-50" cy="-60.5" r="7.3" fill={hoodie} />
         </g>
         <g class="prop p2">
-          <path d="M-32 -82 Q-16 -89 0 -81 Q16 -89 32 -82 V-46 H-32z" fill="#eceff4" />
-          <path d="M-34 -78 Q-16 -84 0 -76 Q16 -84 34 -78 V-42 Q16 -48 0 -40 Q-16 -48 -34 -42z" fill="#5e81ac" /><path d="M0 -76 V-40" stroke="#46608f" stroke-width="3" />
+          <path d="M-32 -82 Q-16 -89 0 -81 Q16 -89 32 -82 V-46 H-32z" fill="#f5f7fa" stroke={ink} stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M-34 -78 Q-16 -84 0 -76 Q16 -84 34 -78 V-42 Q16 -48 0 -40 Q-16 -48 -34 -42z" fill="#a5474f" stroke={ink} stroke-width="2.2" stroke-linejoin="round" /><path d="M0 -76 V-40" stroke={ink} stroke-width="2" />
           <g fill="none" stroke="#eceff4" stroke-width="3" stroke-linecap="round"><circle cx="16" cy="-64" r="5.5" /><path d="M20 -60 l5 5 M-24 -66 H-10 M-24 -58 H-14" /></g>
         </g>
         <g class="prop p3">
-          <rect x="-29" y="-79" width="58" height="35" rx="4" fill="#c4ccda" /><path d="M-33 -43 H33" stroke="#8d99ae" stroke-width="6" stroke-linecap="round" />
+          <rect x="-29" y="-79" width="58" height="35" rx="3" fill="#d8dee9" stroke={ink} stroke-width="2.2" stroke-linejoin="round" /><path d="M-34 -45 H34 L31 -39 H-31z" fill="#aeb7c6" stroke={ink} stroke-width="2.2" stroke-linejoin="round" /><path d="M12 -78 H22 L8 -46 H-2z" fill="#fff" opacity=".45" />
           <path class="heart" d="M0 -52 C-17 -63 -8 -74 0 -66 C8 -74 17 -63 0 -52z" fill="#bf616a" />
         </g>
         <g class="prop p4">
           <rect x="-33" y="-93" width="66" height="51" rx="8" fill="none" stroke="url(#neon)" stroke-width="9" opacity=".35" />
-          <rect x="-33" y="-93" width="66" height="51" rx="8" fill="#1f232c" stroke="url(#neon)" stroke-width="3.5" />
+          <rect x="-36" y="-96" width="72" height="57" rx="10" fill={ink} /><rect x="-33" y="-93" width="66" height="51" rx="8" fill="#1f232c" stroke="url(#neon)" stroke-width="3.5" />
           <path d={star} transform="translate(-23 -83) scale(.6)" fill="#ebcb8b" /><path d="M-14 -83 H6" stroke="#d8dee9" stroke-width="3.5" stroke-linecap="round" /><circle cx="24" cy="-83" r="3" fill="#a3be8c" />
           <path d="M-26 -53 L-15 -61 L-6 -57 L5 -69 L13 -65 L25 -76 V-49 H-26z" fill="#88c0d0" opacity=".22" />
           <path class="chart" d="M-26 -53 L-15 -61 L-6 -57 L5 -69 L13 -65 L25 -76" pathLength="10" fill="none" stroke="#88c0d0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
           <g clip-path="url(#screen)"><path class="shine" d="M-60 -40 L-44 -96 H-32 L-48 -40z" fill="#fff" opacity=".28" /></g>
         </g>
-        <path d="M31 -55 h-5 M32 -49 h-6" stroke={skin} stroke-width="6" stroke-linecap="round" />
-        <g transform="translate(0 -100) scale(1.12 1.06) translate(0 100)"><g class="head">
-          <rect x="-10" y="-108" width="20" height="13" rx="6" fill={skinShade} />
-          <path d="M-28 -141 q-10 -4 -9 8 q0 9 3 15 q4 6 7 -1z M28 -141 q10 -4 9 8 q0 9 -3 15 q-4 6 -7 -1z" fill={skinShade} />
-          <path d="M0 -178 C22 -178 31 -162 30 -142 C30 -128 28 -118 22 -110 C16 -102 8 -100 0 -100 S-16 -102 -22 -110 C-28 -118 -30 -128 -30 -142 C-31 -162 -22 -178 0 -178z" fill={skin} />
-          <circle cx="-18" cy="-122" r="6" fill="#e88f86" opacity=".6" /><circle cx="18" cy="-122" r="6" fill="#e88f86" opacity=".6" />
-          <g fill="none" stroke="#3a322f" stroke-width="2.8" stroke-linecap="round">
-            <path d="M-19 -146 q6 -4 12 0 M7 -146 q6 -4 12 0" />
-            <path class="wink" d="M7 -134 q6 5 12 0" />
+      </g>
+      <path d="M35 -150 Q43 -149 44 -141 Q43 -132 36 -131z" fill={skin} stroke={line} stroke-width="2" /><g fill="none" stroke={line}><path d="M38 -147.5 Q31 -150 27 -147" stroke-width="7" /><path d="M38 -143 Q30 -145 25.5 -142" stroke-width="7.2" /><path d="M38 -138.5 Q31 -139.5 26 -137" stroke-width="7" /><path d="M38 -134 Q32 -134.5 28 -132.5" stroke-width="6.5" /></g><g fill="none" stroke={skin}><path d="M38 -147.5 Q31 -150 27 -147" stroke-width="5" /><path d="M38 -143 Q30 -145 25.5 -142" stroke-width="5.2" /><path d="M38 -138.5 Q31 -139.5 26 -137" stroke-width="5" /><path d="M38 -134 Q32 -134.5 28 -132.5" stroke-width="4.5" /></g><path d="M36 -148 Q42 -147 42 -141 Q41 -134 36 -133z" fill={skin} /><path d="M37 -145 v2 M37 -140.5 v2 M37 -136 v2" stroke="#c98a68" stroke-width="1" />
+
+      </g>
+      <!-- head, drawn at about twice its size with the chin at 0,0 -->
+      <g class="head"><g transform="translate(0 -195) scale(.44)">
+        {["", "scale(-1 1)"].map((side) => (
+          <g transform={`${side} translate(3 0)`}><path d="M-43 -78 C-52 -84 -59 -76 -57 -64 C-56 -53 -52 -42 -43 -43z" fill={skin} stroke={ink} stroke-width="3" /><path d="M-52 -71 Q-48 -67 -50 -53" fill="none" stroke="#a8694a" stroke-width="2" /></g>
+        ))}
+        <path d={face} fill="url(#skin)" />
+        <g clip-path="url(#face)">
+          <g><path d="M-52 -66 L-41 -68 C-40 -80 -39 -88 -34 -95 Q-28 -102 -20 -101 Q0 -106 20 -101 Q28 -102 34 -95 C39 -88 40 -80 41 -68 L52 -66 V-140 H-52z" fill="#5b4a44" opacity=".17" /><path d="M-52 -66 L-41 -68 C-40 -80 -39 -88 -34 -95 Q-28 -102 -20 -101 Q0 -106 20 -101 Q28 -102 34 -95 C39 -88 40 -80 41 -68 L52 -66 V-140 H-52z" fill="url(#stubble)" opacity=".2" /></g>
+          <!-- soft shading with gradients, not blur filters: he moves all the time and a filter would be redrawn every frame -->
+          <path d="M0 -134 H56 V8 H-10 Q8 -4 4 -60z" fill="url(#side)" />
+          <ellipse cx="-26" cy="-48" rx="15" ry="13" fill="url(#blush)" /><ellipse cx="26" cy="-48" rx="15" ry="13" fill="url(#blush)" />
+          <path d="M-9 -18 Q0 -15 9 -18 Q0 -20.5 -9 -18z" fill="#cf9069" opacity=".4" />
+          <ellipse cx="-17" cy="-114" rx="21" ry="12" fill="url(#shine)" transform="rotate(-20 -17 -114)" /><ellipse cx="-1" cy="-61" rx="5" ry="13" fill="url(#shine)" opacity=".7" />
+        </g>
+        <path d={face} fill="none" stroke="#3b241c" stroke-width="3" />
+        <!-- brows, eyes, nose -->
+        <g class="brows"><path d="M-31 -85 Q-23 -91 -8 -87.5 L-8.5 -83 Q-21 -86 -30 -82.5z M31 -85 Q23 -91 8 -87.5 L8.5 -83 Q21 -86 30 -82.5z" fill="#241c1b" /></g>
+        {[["left", ""], ["right", "scale(-1 1)"]].map(([name, side]) => (
+          <g class={name === "right" ? "blink open" : "blink"}>
+            <path d="M-27 -69.5 Q-18.5 -81 -8 -69 Q-17 -63.5 -27 -69.5z" transform={side} fill="#fff" />
+            <g clip-path={`url(#eye-${name})`}><g transform={`translate(${name === "left" ? -17.5 : 17.5} -71.5) scale(.72)`}><g class="eyes"><circle r="8.4" fill="#38221a" /><circle r="4.4" fill={ink} /><circle cx="2.8" cy="-2.4" r="2.5" fill="#fff" /></g></g></g>
+            <g transform={side} fill="none" stroke="#1d1717"><path d="M-29 -69 Q-18.5 -82 -7 -68" stroke-width="2.7" /></g>
           </g>
-          <path d="M-18 -166 q7 -7 17 -7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6" />
-            <g class="eyes">
-              <g class="blink"><circle cx="-13" cy="-134" r="4.6" fill="#242933" /><circle cx="-11.3" cy="-135.7" r="1.5" fill="#fff" /></g>
-              <g class="blink open"><circle cx="13" cy="-134" r="4.6" fill="#242933" /><circle cx="14.7" cy="-135.7" r="1.5" fill="#fff" /></g>
-            </g>
-          <path d="M-3.5 -124 q3.5 3 7 0" fill="none" stroke={skinShade} stroke-width="2.6" stroke-linecap="round" />
-          <g class="glasses" fill="none" stroke="#434c5e" stroke-width="2.4"><circle cx="-13" cy="-133" r="9.5" /><circle cx="13" cy="-133" r="9.5" /><path d="M-3.5 -134 Q0 -137 3.5 -134 M-22.5 -134 H-29 M22.5 -134 H29" /></g>
-            <path class="smile" d="M-8 -116 q8 10 16 0" fill="none" stroke="#a04f4c" stroke-width="2.8" stroke-linecap="round" />
-            <g class="grin"><path d="M-11 -118 H11 Q10 -103 0 -103 Q-10 -103 -11 -118z" fill="#7d3533" /><path d="M-9.5 -118 H9.5 L8.8 -114 H-8.8z" fill="#fff" /><path d="M-6 -106 Q0 -111 6 -106 Q0 -102 -6 -106z" fill="#e07f79" /></g>
-        </g></g>
-      </g>
-      <!-- the idea -->
-      <g class="idea" stroke-linecap="round">
-        <path d="M0 -245 a15 15 0 0 1 8.5 27.3 v5.7 h-17 v-5.7 a15 15 0 0 1 8.5 -27.3z" fill="#ebcb8b" />
-        <path d="M-6 -206 H6 M-3 -200 H3" stroke="#aeb7c6" stroke-width="4" />
-        <path d="M-27 -230 h-8 M27 -230 h8 M-21 -245 l-6 -4 M21 -245 l6 -4" stroke="#ebcb8b" stroke-width="3.5" />
-      </g>
+        ))}
+        <path class="wink" d="M8 -69 Q18 -78 29 -69" fill="none" stroke="#1d1717" stroke-width="3.4" />
+        <path d="M5 -62 Q5 -55 10 -51 Q5 -45 -5 -46 Q3 -52 5 -62z" fill="#d1946c" opacity=".32" /><path d="M-7 -47 Q-11.5 -48.5 -9 -53 M7 -47 Q11.5 -48.5 9 -53 M-5 -46.5 Q0 -44 5 -46.5" fill="none" stroke="#a5694b" stroke-width="1.8" />
+        <g class="smile"><path d="M-15 -31 Q-6 -36 0 -34 Q6 -36 15 -31 Q8 -22.5 0 -22.5 Q-8 -22.5 -15 -31z" fill="#d98877" /><path d="M-17 -33.5 Q-9 -28 0 -29 Q9 -28 17 -33.5" fill="none" stroke="#7a3c31" stroke-width="2" /><path d="M-5 -25.5 Q0 -24.5 5 -25.5" fill="none" stroke="#f0b3a4" stroke-width="1.5" /></g>
+        <g class="grin"><path d="M-20 -36 Q0 -31.5 20 -36 Q17 -16 0 -16 Q-17 -16 -20 -36z" fill="#6d2a2c" stroke="#3b241c" stroke-width="2.6" /><path d="M-18 -35 Q0 -31 18 -35 L16 -29 Q0 -25 -16 -29z" fill="#fff" /><path d="M-9 -19.5 Q0 -25 9 -19.5 Q0 -15.5 -9 -19.5z" fill="#d97a74" /></g>
+      </g></g>
+    </g></g></g></g>
+
+    <!-- the idea -->
+    <g transform="translate(70 -30)"><g class="idea" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 -245 a15 15 0 0 1 8.5 27.3 v5.7 h-17 v-5.7 a15 15 0 0 1 8.5 -27.3z" fill="#ffe08a" stroke={ink} stroke-width="2.4" />
+      <path d="M-6 -206 H6 M-3 -200 H3" stroke={ink} stroke-width="4" />
+      <path d="M-24 -230 h-8 M24 -230 h7 M-19 -245 l-6 -4 M19 -245 l5 -3" stroke="#fff" stroke-width="3.5" />
+    </g></g>
 
       <!-- what pops up: findings while he reads, then data, platform and model while he builds -->
-      <g transform="translate(-82 -88)"><g class="made r1"><circle cx="-3" cy="-4" r="10" fill="#3b4b63" stroke="#d8dee9" stroke-width="4" /><path d="M5 5 L13 13" stroke="#d08770" stroke-width="5.5" stroke-linecap="round" /></g></g>
-      <g transform="translate(82 -88)"><g class="made r2"><path d="M-14 -14 V13 H15" fill="none" stroke="#d8dee9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M-7 9 V2" stroke="#bf616a" stroke-width="5" /><path d="M1 9 V-4" stroke="#ebcb8b" stroke-width="5" /><path d="M9 9 V-12" stroke="#a3be8c" stroke-width="5" /></g></g>
-      <g transform="translate(-82 -88)"><g class="made m1"><rect x="-13" y="-11" width="11" height="11" rx="2" fill="#bf616a" transform="rotate(-14)" /><circle cx="8" cy="-7" r="5.5" fill="#ebcb8b" /><path d="M-7 12 L0 1 L7 12z" fill="#88c0d0" /></g></g>
-      <g transform="translate(82 -88)"><g class="made m2" stroke="#2e3440" stroke-width="2"><path d="M-13 -10 V10 A13 5 0 0 0 13 10 V-10" fill="#88c0d0" /><ellipse cy="-10" rx="13" ry="5" fill="#8fbcbb" /><path d="M-13 0 A13 5 0 0 0 13 0" fill="none" /></g></g>
-      <g transform="translate(-82 -88)"><g class="made m3"><path d="M-11 -8 L0 11 L11 -8z" fill="none" stroke="#d8dee9" stroke-width="2" /><g fill="#b48ead"><circle cx="-11" cy="-8" r="5" /><circle cx="11" cy="-8" r="5" /><circle cy="11" r="5.5" fill="#ebcb8b" /></g></g></g>
-      <g class="confetti">
-        {confetti.map(([x, y, fill, turn]) => <rect x="-4" y="-2.5" width="8" height="5" rx="1" fill={fill} transform={`translate(${x} ${y}) rotate(${turn})`} />)}
-      </g>
-      <g class="sparkles">
-        <path d={star} transform="translate(-68 -168)" fill="#ebcb8b" /><path d={star} transform="translate(70 -176) scale(1.3)" fill="#ebcb8b" />
-        <path d={star} transform="translate(-84 -136) scale(.8)" fill="#88c0d0" /><path d={star} transform="translate(84 -134) scale(.8)" fill="#b48ead" />
-      </g>
+      <g transform="translate(-76 -205)"><g class="made r1"><circle cx="-3" cy="-4" r="10" fill="#3b4b63" stroke="#d8dee9" stroke-width="4" /><path d="M5 5 L13 13" stroke="#d08770" stroke-width="5.5" stroke-linecap="round" /></g></g>
+      <g transform="translate(76 -205)"><g class="made r2"><path d="M-14 -14 V13 H15" fill="none" stroke="#d8dee9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M-7 9 V2" stroke="#bf616a" stroke-width="5" /><path d="M1 9 V-4" stroke="#ebcb8b" stroke-width="5" /><path d="M9 9 V-12" stroke="#a3be8c" stroke-width="5" /></g></g>
+      <g transform="translate(-76 -205)"><g class="made m1"><rect x="-13" y="-11" width="11" height="11" rx="2" fill="#bf616a" transform="rotate(-14)" /><circle cx="8" cy="-7" r="5.5" fill="#ebcb8b" /><path d="M-7 12 L0 1 L7 12z" fill="#5e81ac" /></g></g>
+      <g transform="translate(76 -205)"><g class="made m2" stroke="#2e3440" stroke-width="2"><path d="M-13 -10 V10 A13 5 0 0 0 13 10 V-10" fill="#5e81ac" /><ellipse cy="-10" rx="13" ry="5" fill="#81a1c1" /><path d="M-13 0 A13 5 0 0 0 13 0" fill="none" /></g></g>
+      <g transform="translate(-76 -205)"><g class="made m3"><path d="M-11 -8 L0 11 L11 -8z" fill="none" stroke="#d8dee9" stroke-width="2" /><g fill="#5e81ac"><circle cx="-11" cy="-8" r="5" /><circle cx="11" cy="-8" r="5" /><circle cy="11" r="5.5" fill="#ebcb8b" /></g></g></g>
+    <g class="confetti" stroke={ink} stroke-width="1">
+      {confetti.map(([x, y, fill, turn]) => <rect x="-5" y="-3" width="10" height="6" rx="1" fill={fill} transform={`translate(${x} ${y}) rotate(${turn})`} />)}
+    </g>
+    <g class="sparkles" stroke={ink} stroke-width="1.2">
+      <path d={star} transform="translate(-72 -250)" fill="#ffe08a" /><path d={star} transform="translate(72 -254) scale(1.4)" fill="#ffe08a" />
+      <path d={star} transform="translate(-46 -270) scale(.8)" fill="#fff" /><path d={star} transform="translate(84 -212) scale(.8)" fill="#fff" />
+    </g>
   </svg>
   <button type="button" id="mascot-pause">Pause animation</button>
 </figure>
 
 <style>
-  .mascot { width: 9rem; font-size: 0.75rem; text-align: center; }
+  .mascot { width: 13rem; flex: none; font-size: 0.75rem; text-align: center; }
   svg { display: block; width: 100%; height: auto; }
   button { margin-top: 0.25rem; color: var(--color-muted); cursor: pointer; }
   button:hover { color: var(--color-ink); }
 
   /* Longhand on purpose: the CSS build drops an `animation` shorthand that has no name. */
-  .glow, .hop, .head, .eyes, .arm { animation-duration: 14s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  .glow, .hop, .head, .eyes, .brows, .shoulder, .arm, .wave, .wrist, .fingers { animation-duration: 14s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   .prop, .idea, .made, .rays, .confetti, .sparkles { opacity: 0; animation-duration: 14s; animation-iteration-count: infinite; animation-timing-function: ease-out; }
-  .wink, .grin, .glasses { opacity: 0; animation-duration: 14s; animation-iteration-count: infinite; animation-timing-function: step-end; }
+  .wink, .grin, .palm { opacity: 0; animation-duration: 14s; animation-iteration-count: infinite; animation-timing-function: step-end; }
   .smile { animation-duration: 14s; animation-iteration-count: infinite; animation-timing-function: step-end; }
   .glow { transform-origin: 0 5px; animation-name: glow; }
   .hop { transform-origin: 0 5px; animation-name: hop; }
-  .head { transform-origin: 0 -100px; animation-name: head; }
+  .head { transform-origin: 0 -194px; animation-name: head; }
   .eyes { animation-name: eyes; }
-  .arm { transform-origin: -46px -70px; animation-name: arm; }
+  .brows { animation-name: brows; }
+  .arm { transform-origin: -50px -146px; animation-name: arm; }
   .prop { transform-origin: 0 -62px; }
   .p1 { animation-name: hold-1; }
   .p2 { animation-name: hold-2; }
@@ -151,53 +209,69 @@ const confetti = [
   .m1 { animation-delay: 6.2s; }
   .m2 { animation-delay: 7.1s; }
   .m3 { animation-delay: 8s; }
-  .confetti { transform-origin: 0 -150px; animation-name: confetti; }
-  .sparkles { transform-origin: 0 -120px; animation-name: sparkles; }
+  .confetti { transform-origin: 0 -210px; animation-name: confetti; }
+  .sparkles { transform-origin: 0 -200px; animation-name: sparkles; }
   .wink { animation-name: wink; }
   .grin { animation-name: grin; }
+  .palm { animation-name: palm; }
   .smile { animation-name: smile; }
-  .glasses { animation-name: glasses; }
-  .rays { transform-origin: 0 -118px; animation-name: rays; }
-  .turn { animation: turn 16s linear infinite; }
+  .rays { transform-origin: 0 -165px; animation-name: rays; }
+  .turn { animation: turn 60s linear infinite; }
   .chart { stroke-dasharray: 10; animation: chart 2.4s ease-out infinite; }
   .shine { animation: shine 2.4s ease-in-out infinite; }
-  .blink { transform-origin: 0 -134px; animation: blink 3.3s infinite; }
+  .blink { transform-origin: 0 -70px; animation: blink 3.3s infinite; }
   .open { animation: blink 3.3s infinite, open 14s step-end infinite; }
-  .wave { transform-origin: -46px -70px; animation: wave 0.32s ease-in-out infinite alternate; }
-  .pencil { animation: write 0.4s ease-in-out infinite alternate; }
+  /* The wave runs down the arm: each joint starts a little after the one above it. */
+  .shoulder { transform-origin: -33px -176px; animation-name: shoulder; }
+  .wave { transform-origin: -50px -146px; animation-name: wave; }
+  .wrist { transform-origin: -59px -182px; animation-name: wrist; }
+  .fingers { transform-origin: 0 -13px; animation-name: fingers; }
+  .sway { transform-origin: 0 3px; animation: sway 2.8s ease-in-out infinite alternate; }
+  .breathe { transform-origin: 0 3px; animation: breathe 1.75s ease-in-out infinite alternate; }
+  .scribe { transform-origin: -49px -60px; animation: scribe 1.1s ease-in-out infinite alternate; }
+  .pencil { animation: write 0.9s ease-in-out infinite; }
   .note path { stroke-dasharray: 10; animation: note-1 14s linear infinite; }
   .note path:nth-child(2) { animation-name: note-2; }
   .note path:nth-child(3) { animation-name: note-3; }
   .heart { transform-origin: 0 -62px; animation: beat 1.2s ease-in-out infinite; }
 
   /* The acts: 0-22% notes the idea, 22-43% researches, 43-69% builds, 69-100% has the product and celebrates. */
-  @keyframes hold-1 { 0% { opacity: 0; transform: scale(0.3); } 2% { opacity: 1; transform: scale(1.08); } 3.5%, 20% { opacity: 1; transform: none; } 22%, 100% { opacity: 0; transform: scale(0.3); } }
-  @keyframes hold-2 { 0%, 22% { opacity: 0; transform: scale(0.3); } 24% { opacity: 1; transform: scale(1.08); } 25.5%, 41% { opacity: 1; transform: none; } 43%, 100% { opacity: 0; transform: scale(0.3); } }
-  @keyframes hold-3 { 0%, 43% { opacity: 0; transform: scale(0.3); } 45% { opacity: 1; transform: scale(1.08); } 46.5%, 67% { opacity: 1; transform: none; } 69%, 100% { opacity: 0; transform: scale(0.3); } }
-  @keyframes hold-4 { 0%, 69% { opacity: 0; transform: scale(0.3); } 71% { opacity: 1; transform: scale(1.25); } 73%, 97% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: scale(0.3); } }
+  /* Each prop arrives just before the last one leaves, so his hands are never empty. */
+  @keyframes hold-1 { 0% { opacity: 0; transform: translateY(16px) scale(0.9); animation-timing-function: cubic-bezier(.2, .8, .3, 1); } 2% { opacity: 1; transform: translateY(-2px) scale(1.02); } 4%, 20.5% { opacity: 1; transform: none; animation-timing-function: ease-in; } 22%, 100% { opacity: 0; transform: translateY(16px) scale(0.9); } }
+  @keyframes hold-2 { 0%, 19.5% { opacity: 0; transform: translateY(16px) scale(0.9); animation-timing-function: cubic-bezier(.2, .8, .3, 1); } 21.5% { opacity: 1; transform: translateY(-2px) scale(1.02); } 23.5%, 41.5% { opacity: 1; transform: none; animation-timing-function: ease-in; } 43%, 100% { opacity: 0; transform: translateY(16px) scale(0.9); } }
+  @keyframes hold-3 { 0%, 40.5% { opacity: 0; transform: translateY(16px) scale(0.9); animation-timing-function: cubic-bezier(.2, .8, .3, 1); } 42.5% { opacity: 1; transform: translateY(-2px) scale(1.02); } 44.5%, 67.5% { opacity: 1; transform: none; animation-timing-function: ease-in; } 69%, 100% { opacity: 0; transform: translateY(16px) scale(0.9); } }
+  @keyframes hold-4 { 0% { opacity: 1; transform: none; animation-timing-function: ease-in; } 2%, 66.5% { opacity: 0; transform: translateY(16px) scale(0.9); animation-timing-function: cubic-bezier(.2, .8, .3, 1); } 68.5% { opacity: 1; transform: translateY(-2px) scale(1.02); } 70.5%, 100% { opacity: 1; transform: none; } }
   @keyframes idea { 0%, 2% { opacity: 0; transform: scale(0.2); } 4% { opacity: 1; transform: scale(1.2); } 5.5%, 15% { opacity: 1; transform: none; } 7% { opacity: 0.5; } 8% { opacity: 1; } 18%, 100% { opacity: 0; transform: scale(0.6); } }
   @keyframes note-1 { 0%, 6% { stroke-dashoffset: 10; opacity: 0; } 7% { opacity: 1; } 10%, 100% { stroke-dashoffset: 0; } }
   @keyframes note-2 { 0%, 10% { stroke-dashoffset: 10; opacity: 0; } 11% { opacity: 1; } 14%, 100% { stroke-dashoffset: 0; } }
   @keyframes note-3 { 0%, 14% { stroke-dashoffset: 10; opacity: 0; } 15% { opacity: 1; } 18%, 100% { stroke-dashoffset: 0; } }
-  @keyframes write { from { transform: translate(-1px, 1px); } to { transform: translate(7px, -2px); } }
+  @keyframes write { 0%, 100% { transform: translate(0, 0); } 18% { transform: translate(1.5px, -1.6px); } 36% { transform: translate(2.2px, 0.8px); } 54% { transform: translate(3.8px, -1.2px); } 72% { transform: translate(4.6px, 0.8px); } 86% { transform: translate(2.4px, -1.4px); } }
   @keyframes made { 0% { opacity: 0; transform: translateY(14px) scale(0.2); } 2% { opacity: 1; transform: scale(1.15); } 3.5% { transform: none; } 9% { opacity: 1; transform: translateY(-14px); } 12.5%, 100% { opacity: 0; transform: translateY(-34px); } }
-  @keyframes arm { 0%, 22%, 100% { opacity: 1; } 2%, 20% { opacity: 0; } 0%, 69% { transform: rotate(118deg); } 74%, 95% { transform: none; } 100% { transform: rotate(118deg); } }
-  @keyframes wave { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
-  @keyframes hop {
-    0%, 8%, 16%, 24%, 32%, 40%, 48%, 56%, 64%, 71%, 90%, 100% { transform: none; }
-    4%, 20%, 36%, 52% { transform: scale(1.015, 0.97) rotate(-1.5deg); }
-    12%, 28%, 44%, 60% { transform: scale(1.015, 0.97) rotate(1.5deg); }
-    73%, 80%, 87% { transform: scale(1.05, 0.93); }
-    76.5%, 83.5% { transform: translateY(-26px) scale(0.98, 1.03); }
-  }
-  @keyframes glow { 0%, 73%, 80%, 87%, 100% { opacity: 1; transform: none; } 76.5%, 83.5% { opacity: 0.5; transform: scaleX(0.7); } }
-  @keyframes head { 0%, 22%, 44%, 60% { transform: translateY(3px) rotate(2deg); } 11%, 33%, 52%, 68% { transform: translateY(3px) rotate(-2deg); } 72%, 77% { transform: rotate(4deg); } 83% { transform: rotate(-4deg); } 88%, 94% { transform: rotate(-7deg); } 97% { transform: none; } 100% { transform: translateY(3px) rotate(2deg); } }
+  @keyframes arm { 0%, 22%, 100% { opacity: 1; } 2%, 20% { opacity: 0; } 0%, 69.5% { transform: rotate(106deg); } 74% { transform: rotate(-7deg); } 76%, 95% { transform: none; } 99.5%, 100% { transform: rotate(106deg); } }
+  @keyframes wave { 0%, 74.5%, 96.5%, 100% { transform: none; } 76.7% { transform: rotate(8.0deg); } 79.8% { transform: rotate(-7.7deg); } 82.9% { transform: rotate(7.4deg); } 86.0% { transform: rotate(-7.1deg); } 89.1% { transform: rotate(6.8deg); } 92.2% { transform: rotate(-6.5deg); } }
+  @keyframes wrist { 0%, 75.4%, 96.5%, 100% { transform: none; } 77.6% { transform: rotate(13.0deg); } 80.7% { transform: rotate(-12.5deg); } 83.8% { transform: rotate(12.0deg); } 86.9% { transform: rotate(-11.5deg); } 90.0% { transform: rotate(11.0deg); } 93.1% { transform: rotate(-10.6deg); } }
+  @keyframes fingers { 0%, 76.1%, 96.5%, 100% { transform: none; } 78.3% { transform: rotate(5.0deg); } 81.4% { transform: rotate(-4.8deg); } 84.5% { transform: rotate(4.6deg); } 87.6% { transform: rotate(-4.4deg); } 90.7% { transform: rotate(4.2deg); } 93.8% { transform: rotate(-4.1deg); } }
+  @keyframes shoulder { 0%, 69%, 100% { transform: none; } 24%, 43% { transform: rotate(-1.5deg); } 74.5% { transform: rotate(7deg); } 78%, 94% { transform: rotate(4deg); } }
+  @keyframes sway { from { transform: skewX(-1.1deg); } to { transform: skewX(1.1deg); } }
+  @keyframes breathe { from { transform: none; } to { transform: scale(1.004, 1.011); } }
+  @keyframes scribe { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+  @keyframes palm { 0%, 98% { opacity: 0; } 70%, 97% { opacity: 1; } }
+  @keyframes brows { 0%, 14%, 24%, 41%, 66%, 100% { transform: none; } 3%, 10% { transform: translateY(-7px); } 30%, 36% { transform: translateY(2px); } 71%, 88% { transform: translateY(-6px); } }
+  @keyframes hop { 0%, 70.5%, 90%, 100% { transform: none; }
+    73.3% { transform: scale(1.035, 0.94); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+    76.4% { transform: translateY(-26px) scale(0.985, 1.02); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+    79% { transform: none; animation-timing-function: ease-out; }
+    80.4% { transform: scale(1.03, 0.95); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+    83.2% { transform: translateY(-19px) scale(0.99, 1.015); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+    85.6% { transform: none; animation-timing-function: ease-out; }
+    87% { transform: scale(1.02, 0.97); } }
+  @keyframes glow { 0%, 73.3%, 79%, 80.4%, 85.6%, 100% { opacity: 0.45; transform: none; } 76.4% { opacity: 0.22; transform: scaleX(0.7); } 83.2% { opacity: 0.27; transform: scaleX(0.78); } }
+  @keyframes head { 0%, 100% { transform: translateY(3px) rotate(1.5deg); } 5% { transform: translateY(-1px) rotate(-2.5deg); } 13% { transform: translateY(3px) rotate(2deg); } 21% { transform: translateY(3px) rotate(0.5deg); } 27% { transform: translateY(4px) rotate(-3deg); } 38% { transform: translateY(4px) rotate(2.5deg); } 48% { transform: translateY(3px) rotate(-1.5deg); } 57% { transform: translateY(4px) rotate(2deg); } 66% { transform: translateY(2px) rotate(-1deg); } 71% { transform: translateY(1px) rotate(3deg); } 74.3% { transform: translateY(3px) rotate(2deg); } 77.4% { transform: translateY(-1px) rotate(-1deg); } 80.8% { transform: translateY(4px) rotate(-3deg); } 84% { transform: translateY(-1px) rotate(-2deg); } 87.6% { transform: translateY(3px) rotate(-5deg); } 91%, 94.5% { transform: rotate(-7deg); } }
   @keyframes eyes { 0%, 2%, 100% { transform: translate(0, 4px); } 4%, 8% { transform: translate(0, -4px); } 10%, 14%, 45%, 50%, 61%, 67% { transform: translate(-2px, 4px); } 16%, 21%, 53%, 58% { transform: translate(3px, 4px); } 24%, 30% { transform: translate(-3px, 3px); } 34%, 41% { transform: translate(3px, 3px); } 71%, 97% { transform: none; } }
   @keyframes rays { 0%, 69% { opacity: 0; transform: scale(0.4); } 74%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: none; } }
   @keyframes turn { to { transform: rotate(360deg); } }
   @keyframes chart { 0% { stroke-dashoffset: 10; } 60%, 100% { stroke-dashoffset: 0; } }
   @keyframes shine { 0%, 40% { transform: none; } 85%, 100% { transform: translateX(105px); } }
-  @keyframes glasses { 0% { opacity: 0; } 23% { opacity: 1; } 43%, 100% { opacity: 0; } }
   @keyframes blink { 0%, 92%, 100% { transform: none; } 96% { transform: scaleY(0.1); } }
   @keyframes open { 0% { opacity: 1; } 89% { opacity: 0; } 95%, 100% { opacity: 1; } }
   @keyframes wink { 0% { opacity: 0; } 89% { opacity: 1; } 95%, 100% { opacity: 0; } }
@@ -212,7 +286,7 @@ const confetti = [
   /* Still picture: the wave and wink, no pause button. */
   @media (prefers-reduced-motion: reduce) {
     .mascot :global(*) { animation: none !important; }
-    .wink, .sparkles, .grin, .p4, .rays { opacity: 1; }
+    .wink, .sparkles, .grin, .palm, .p4, .rays { opacity: 1; }
     .open, .smile { opacity: 0; }
     button { display: none; }
   }

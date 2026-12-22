@@ -3,8 +3,10 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description: string;
+  /** Centre short pages vertically. */
+  centered?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, centered } = Astro.props;
 const nav = [
   { href: "/", label: "About" },
   { href: "/research/", label: "Writing" },
@@ -41,7 +43,7 @@ const Name = Astro.url.pathname === "/" ? "h1" : "div";
           ))}
         </nav>
       </header>
-      <main class="flex-1 pb-20">
+      <main class:list={["flex-1", centered ? "flex flex-col justify-center py-10" : "pb-20"]}>
         <slot />
       </main>
       <footer class="border-t border-rule py-6 text-sm text-muted">© {new Date().getFullYear()} Ken Lim</footer>
