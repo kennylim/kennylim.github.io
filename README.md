@@ -1,6 +1,6 @@
 # kenlim.site
 
-Personal site + blog: **Astro 7 (TypeScript, strict) + Tailwind v4**, fully static, built for GitHub Pages. Two pages: About (`/`) and Writing (`/research`: research papers and a technical notes, one section each). Dark Nord theme only.
+Personal site + blog: **Astro 7 (TypeScript, strict) + Tailwind v4**, fully static, built for GitHub Pages. Two pages: About (`/`) and Writing (`/research`: research papers and technical notes, one section each). Dark Nord theme only.
 
 **Code location:** `/Users/kenlim/dev/kenlim-site` on your Mac.
 

@@ -2,7 +2,7 @@
 
 Approved by Ken on 2026-12-22.
 
-**Goal:** kennylim.com becomes one intro page plus one page for research papers and a technical notes, on any topic.
+**Goal:** kennylim.com becomes one intro page plus one page for research papers and technical notes, on any topic.
 **Not a goal:** a résumé, a light theme, or notebooks that readers can re-run.
 
 ## Approaches
