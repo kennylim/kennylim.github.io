@@ -6,11 +6,11 @@ import { published } from "../lib/research";
 const latest = (await published()).slice(0, 3);
 const link = "text-frost underline decoration-rule underline-offset-4 hover:decoration-frost";
 ---
-<Layout title="Ken Lim | Data and AI" description="Ken Lim likes to tinker, experiment and build things, taking data and AI products from idea to finished product. Research papers and technical blog.">
+<Layout title="Ken Lim | Data and AI" description="Ken Lim likes to experiment and build things, taking data and AI products from idea to finished product. Research papers and technical blog.">
   <Mascot />
 
   <div class="mt-6 space-y-3">
-    <p>I like to tinker, experiment and build things, taking an idea all the way to a finished product.</p>
+    <p>I like to experiment and build things.</p>
     <p>
       I'm currently working with the IAEA in Vienna. Before that, I worked mainly with startups in New York, San
       Francisco and Berlin.
@@ -23,15 +23,12 @@ const link = "text-frost underline decoration-rule underline-offset-4 hover:deco
       When I'm not building, I like cycling, yoga and getting out into nature. I also love traveling, photography, good
       food and indie films.
     </p>
+    <p>If any of this sounds fun, feel free to say hi by <a class={link} href="mailto:mail@kennylim.com">email</a>.</p>
   </div>
-  <p class="mt-4 flex gap-5">
-    <a class={link} href="mailto:mail@kennylim.com">Email</a>
-    <a class={link} href="https://linkedin.com/in/kenny-lim">LinkedIn</a>
-  </p>
 
   {latest.length > 0 && (
     <section class="mt-10 border-t border-rule pt-6">
-      <h2 class="mb-4 font-serif text-xl font-medium text-ink">Latest research</h2>
+      <h2 class="mb-4 font-serif text-xl font-medium text-ink">Latest</h2>
       <ResearchList entries={latest} showType />
     </section>
   )}

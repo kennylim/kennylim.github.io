@@ -7,7 +7,7 @@ interface Props {
 const { title, description } = Astro.props;
 const nav = [
   { href: "/", label: "About" },
-  { href: "/research/", label: "Research" },
+  { href: "/research/", label: "Writing" },
 ];
 const isCurrent = (href: string) => (href === "/" ? Astro.url.pathname === "/" : Astro.url.pathname.startsWith("/research"));
 // The name is the home page's heading; other pages have their own.
@@ -36,7 +36,7 @@ const Name = Astro.url.pathname === "/" ? "h1" : "div";
             <a
               href={item.href}
               aria-current={isCurrent(item.href) ? "page" : undefined}
-              class="border-b-2 border-transparent pb-0.5 text-muted hover:text-ink aria-[current=page]:border-frost aria-[current=page]:text-ink"
+              class="border-b-2 border-transparent pb-0.5 text-frost hover:text-ink aria-[current=page]:border-frost"
             >{item.label}</a>
           ))}
         </nav>
