@@ -1,7 +1,6 @@
 ---
-// Ken, drawn from his photo: has an idea and codes it on his laptop. Raw data, a platform, a model and an app pop up.
-// Then he grins, jumps for joy, waves and winks, and gets back to work. One 10s loop, all in CSS; the script only runs
-// the pause button.
+// Ken, drawn from his photo, takes an idea to a product in four acts: he notes the idea down, researches it, builds it,
+// then holds up the finished app and jumps for joy. One 14s loop, all in CSS; the script only runs the pause button.
 const skin = "#efc09c", skinShade = "#d59d7a", hoodie = "#a3be8c", hoodieShade = "#7f9c69";
 const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
 const confetti = [
@@ -16,7 +15,7 @@ const confetti = [
 ];
 ---
 <figure class="mascot" id="mascot">
-  <svg viewBox="-104 -252 208 266" role="img" aria-label="Cartoon of Ken in a green hoodie, jeans and white sneakers. A lightbulb goes on above his head and he codes on a laptop, while raw data, a data platform, an AI model and an app pop up. Then he grins, jumps for joy under confetti, waves at you and winks.">
+  <svg viewBox="-104 -252 208 266" role="img" aria-label="Cartoon of Ken in a green hoodie, jeans and white sneakers. A lightbulb goes on and he writes the idea in a notepad. He reads a book to research it, then builds it on a laptop. At the end he holds up the finished app, grins, jumps for joy under confetti, waves and winks.">
     <defs>
       <radialGradient id="aura"><stop offset=".45" stop-color="#ebcb8b" stop-opacity=".5" /><stop offset="1" stop-color="#ebcb8b" stop-opacity="0" /></radialGradient>
       <radialGradient id="neon-glow"><stop offset="0" stop-color="#88f0ff" stop-opacity=".95" /><stop offset="1" stop-color="#88c0d0" stop-opacity="0" /></radialGradient>
@@ -52,8 +51,28 @@ const confetti = [
           </g></g>
           <path d="M27 -90 L47 -68 L37 -56" stroke={hoodie} stroke-width="13" /><path d="M39 -61 l-6 9" stroke={hoodieShade} stroke-width="5" />
         </g>
-        <rect x="-29" y="-79" width="58" height="35" rx="4" fill="#c4ccda" /><path d="M-33 -43 H33" stroke="#8d99ae" stroke-width="6" stroke-linecap="round" />
-        <path class="heart" d="M0 -52 C-17 -63 -8 -74 0 -66 C8 -74 17 -63 0 -52z" fill="#bf616a" />
+        <!-- what he holds, one per act -->
+        <g class="prop p1">
+          <rect x="-26" y="-88" width="52" height="46" rx="3" fill="#ebcb8b" /><path d="M-26 -80 H26" stroke="#d08770" stroke-width="3" />
+          <path d="M-17 -91 v7 M-6 -91 v7 M6 -91 v7 M17 -91 v7" stroke="#4c566a" stroke-width="2.5" stroke-linecap="round" />
+          <g class="note" fill="none" stroke="#5e81ac" stroke-width="2.6" stroke-linecap="round"><path d="M-18 -72 H16" pathLength="10" /><path d="M-18 -64 H10" pathLength="10" /><path d="M-18 -56 H14" pathLength="10" /></g>
+          <path d="M-46 -70 L-22 -52" stroke={hoodie} stroke-width="13" stroke-linecap="round" />
+          <g class="pencil"><path d="M-6 -56 L9 -76" stroke="#bf616a" stroke-width="5" stroke-linecap="round" /><path d="M-6 -56 L-9 -52" stroke="#2e3440" stroke-width="3" stroke-linecap="round" /><circle cx="-10" cy="-49" r="7.5" fill={skin} /></g>
+        </g>
+        <g class="prop p2">
+          <path d="M-32 -82 Q-16 -89 0 -81 Q16 -89 32 -82 V-46 H-32z" fill="#eceff4" />
+          <path d="M-34 -78 Q-16 -84 0 -76 Q16 -84 34 -78 V-42 Q16 -48 0 -40 Q-16 -48 -34 -42z" fill="#5e81ac" /><path d="M0 -76 V-40" stroke="#46608f" stroke-width="3" />
+          <g fill="none" stroke="#eceff4" stroke-width="3" stroke-linecap="round"><circle cx="16" cy="-64" r="5.5" /><path d="M20 -60 l5 5 M-24 -66 H-10 M-24 -58 H-14" /></g>
+        </g>
+        <g class="prop p3">
+          <rect x="-29" y="-79" width="58" height="35" rx="4" fill="#c4ccda" /><path d="M-33 -43 H33" stroke="#8d99ae" stroke-width="6" stroke-linecap="round" />
+          <path class="heart" d="M0 -52 C-17 -63 -8 -74 0 -66 C8 -74 17 -63 0 -52z" fill="#bf616a" />
+        </g>
+        <g class="prop p4">
+          <rect x="-30" y="-88" width="60" height="46" rx="6" fill="#242933" stroke="#eceff4" stroke-width="3.5" />
+          <rect x="-24" y="-82" width="48" height="8" rx="2.5" fill="#88c0d0" /><rect x="-24" y="-70" width="22" height="22" rx="3" fill="#a3be8c" /><path d="M-19 -59 l4.5 4.5 l8 -9" fill="none" stroke="#242933" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M4 -67 H22 M4 -60 H17" stroke="#d8dee9" stroke-width="3" stroke-linecap="round" /><rect x="3" y="-55" width="20" height="7" rx="3.5" fill="#ebcb8b" />
+        </g>
         <path d="M31 -55 h-5 M32 -49 h-6" stroke={skin} stroke-width="6" stroke-linecap="round" />
         <g transform="translate(0 -100) scale(1.12 1.06) translate(0 100)"><g class="head">
           <rect x="-10" y="-108" width="20" height="13" rx="6" fill={skinShade} />
@@ -70,7 +89,8 @@ const confetti = [
               <g class="blink open"><circle cx="13" cy="-134" r="4.6" fill="#242933" /><circle cx="14.7" cy="-135.7" r="1.5" fill="#fff" /></g>
             </g>
           <path d="M-3.5 -124 q3.5 3 7 0" fill="none" stroke={skinShade} stroke-width="2.6" stroke-linecap="round" />
-          <path class="smile" d="M-8 -116 q8 10 16 0" fill="none" stroke="#a04f4c" stroke-width="2.8" stroke-linecap="round" />
+          <g class="glasses" fill="none" stroke="#434c5e" stroke-width="2.4"><circle cx="-13" cy="-133" r="9.5" /><circle cx="13" cy="-133" r="9.5" /><path d="M-3.5 -134 Q0 -137 3.5 -134 M-22.5 -134 H-29 M22.5 -134 H29" /></g>
+            <path class="smile" d="M-8 -116 q8 10 16 0" fill="none" stroke="#a04f4c" stroke-width="2.8" stroke-linecap="round" />
             <g class="grin"><path d="M-11 -118 H11 Q10 -103 0 -103 Q-10 -103 -11 -118z" fill="#7d3533" /><path d="M-9.5 -118 H9.5 L8.8 -114 H-8.8z" fill="#fff" /><path d="M-6 -106 Q0 -111 6 -106 Q0 -102 -6 -106z" fill="#e07f79" /></g>
         </g></g>
       </g></g>
@@ -81,11 +101,12 @@ const confetti = [
         <path d="M-27 -230 h-8 M27 -230 h8 M-21 -245 l-6 -4 M21 -245 l6 -4" stroke="#ebcb8b" stroke-width="3.5" />
       </g>
 
-      <!-- what he builds, in order: raw data, platform, model, app -->
+      <!-- what pops up: findings while he reads, then data, platform and model while he builds -->
+      <g transform="translate(-82 -88)"><g class="made r1"><circle cx="-3" cy="-4" r="10" fill="#3b4b63" stroke="#d8dee9" stroke-width="4" /><path d="M5 5 L13 13" stroke="#d08770" stroke-width="5.5" stroke-linecap="round" /></g></g>
+      <g transform="translate(82 -88)"><g class="made r2"><path d="M-14 -14 V13 H15" fill="none" stroke="#d8dee9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M-7 9 V2" stroke="#bf616a" stroke-width="5" /><path d="M1 9 V-4" stroke="#ebcb8b" stroke-width="5" /><path d="M9 9 V-12" stroke="#a3be8c" stroke-width="5" /></g></g>
       <g transform="translate(-82 -88)"><g class="made m1"><rect x="-13" y="-11" width="11" height="11" rx="2" fill="#bf616a" transform="rotate(-14)" /><circle cx="8" cy="-7" r="5.5" fill="#ebcb8b" /><path d="M-7 12 L0 1 L7 12z" fill="#88c0d0" /></g></g>
       <g transform="translate(82 -88)"><g class="made m2" stroke="#2e3440" stroke-width="2"><path d="M-13 -10 V10 A13 5 0 0 0 13 10 V-10" fill="#88c0d0" /><ellipse cy="-10" rx="13" ry="5" fill="#8fbcbb" /><path d="M-13 0 A13 5 0 0 0 13 0" fill="none" /></g></g>
       <g transform="translate(-82 -88)"><g class="made m3"><path d="M-11 -8 L0 11 L11 -8z" fill="none" stroke="#d8dee9" stroke-width="2" /><g fill="#b48ead"><circle cx="-11" cy="-8" r="5" /><circle cx="11" cy="-8" r="5" /><circle cy="11" r="5.5" fill="#ebcb8b" /></g></g></g>
-      <g transform="translate(82 -88)"><g class="made m4"><rect x="-10" y="-16" width="20" height="32" rx="4" fill="#242933" stroke="#d8dee9" stroke-width="2.5" /><rect x="-5" y="-9" width="10" height="7" rx="2" fill="#a3be8c" /><path d="M-5 3 H5 M-5 8 H2" stroke="#88c0d0" stroke-width="2.5" stroke-linecap="round" /></g></g>
       <g class="confetti">
         {confetti.map(([x, y, fill, turn]) => <rect x="-4" y="-2.5" width="8" height="5" rx="1" fill={fill} transform={`translate(${x} ${y}) rotate(${turn})`} />)}
       </g>
@@ -104,57 +125,82 @@ const confetti = [
   button { margin-top: 0.25rem; color: var(--color-muted); cursor: pointer; }
   button:hover { color: var(--color-ink); }
 
-  .glow { transform-origin: 0 5px; animation: glow 10s ease-in-out infinite; }
-  .hop { transform-origin: 0 5px; animation: hop 10s ease-in-out infinite; }
-  .head { transform-origin: 0 -100px; animation: head 10s ease-in-out infinite; }
-  .eyes { animation: eyes 10s ease-in-out infinite; }
+  /* Longhand on purpose: the CSS build drops an `animation` shorthand that has no name. */
+  .glow, .hop, .head, .eyes, .arm { animation-duration: 14s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  .prop, .idea, .made, .confetti, .sparkles { opacity: 0; animation-duration: 14s; animation-iteration-count: infinite; animation-timing-function: ease-out; }
+  .wink, .grin, .glasses { opacity: 0; animation-duration: 14s; animation-iteration-count: infinite; animation-timing-function: step-end; }
+  .smile { animation-duration: 14s; animation-iteration-count: infinite; animation-timing-function: step-end; }
+  .glow { transform-origin: 0 5px; animation-name: glow; }
+  .hop { transform-origin: 0 5px; animation-name: hop; }
+  .head { transform-origin: 0 -100px; animation-name: head; }
+  .eyes { animation-name: eyes; }
+  .arm { transform-origin: -46px -70px; animation-name: arm; }
+  .prop { transform-origin: 0 -62px; }
+  .p1 { animation-name: hold-1; }
+  .p2 { animation-name: hold-2; }
+  .p3 { animation-name: hold-3; }
+  .p4 { animation-name: hold-4; }
+  .idea { transform-origin: 0 -200px; animation-name: idea; }
+  .made { animation-name: made; }
+  .r1 { animation-delay: 3.4s; }
+  .r2 { animation-delay: 4.4s; }
+  .m1 { animation-delay: 6.2s; }
+  .m2 { animation-delay: 7.1s; }
+  .m3 { animation-delay: 8s; }
+  .confetti { transform-origin: 0 -150px; animation-name: confetti; }
+  .sparkles { transform-origin: 0 -120px; animation-name: sparkles; }
+  .wink { animation-name: wink; }
+  .grin { animation-name: grin; }
+  .smile { animation-name: smile; }
+  .glasses { animation-name: glasses; }
   .blink { transform-origin: 0 -134px; animation: blink 3.3s infinite; }
-  .open { animation: blink 3.3s infinite, open 10s step-end infinite; }
-  .wink { opacity: 0; animation: wink 10s step-end infinite; }
-  .arm { transform-origin: -46px -70px; animation: arm 10s ease-in-out infinite; }
+  .open { animation: blink 3.3s infinite, open 14s step-end infinite; }
   .wave { transform-origin: -46px -70px; animation: wave 0.32s ease-in-out infinite alternate; }
+  .pencil { animation: write 0.4s ease-in-out infinite alternate; }
+  .note path { stroke-dasharray: 10; animation: note-1 14s linear infinite; }
+  .note path:nth-child(2) { animation-name: note-2; }
+  .note path:nth-child(3) { animation-name: note-3; }
   .heart { transform-origin: 0 -62px; animation: beat 1.2s ease-in-out infinite; }
-  .idea { opacity: 0; transform-origin: 0 -200px; animation: idea 10s ease-out infinite; }
-  .made { opacity: 0; animation: made 10s ease-out infinite; }
-  .m1 { animation-delay: 0.9s; }
-  .m2 { animation-delay: 1.8s; }
-  .m3 { animation-delay: 2.7s; }
-  .m4 { animation-delay: 3.6s; }
-  .smile { animation: smile 10s step-end infinite; }
-  .grin { opacity: 0; animation: grin 10s step-end infinite; }
-  .confetti { opacity: 0; transform-origin: 0 -150px; animation: confetti 10s ease-out infinite; }
-  .sparkles { opacity: 0; transform-origin: 0 -120px; animation: sparkles 10s ease-out infinite; }
 
-  /* 0-11% idea, 9-46% coding, 51% done: big grin, two jumps with confetti (55-73%), wave until 88%, wink 78-86%. */
-  @keyframes arm { 0%, 47% { transform: rotate(118deg); } 54%, 88% { transform: none; } 95%, 100% { transform: rotate(118deg); } }
+  /* The acts: 0-22% notes the idea, 22-43% researches, 43-69% builds, 69-100% has the product and celebrates. */
+  @keyframes hold-1 { 0% { opacity: 0; transform: scale(0.3); } 2% { opacity: 1; transform: scale(1.08); } 3.5%, 20% { opacity: 1; transform: none; } 22%, 100% { opacity: 0; transform: scale(0.3); } }
+  @keyframes hold-2 { 0%, 22% { opacity: 0; transform: scale(0.3); } 24% { opacity: 1; transform: scale(1.08); } 25.5%, 41% { opacity: 1; transform: none; } 43%, 100% { opacity: 0; transform: scale(0.3); } }
+  @keyframes hold-3 { 0%, 43% { opacity: 0; transform: scale(0.3); } 45% { opacity: 1; transform: scale(1.08); } 46.5%, 67% { opacity: 1; transform: none; } 69%, 100% { opacity: 0; transform: scale(0.3); } }
+  @keyframes hold-4 { 0%, 69% { opacity: 0; transform: scale(0.3); } 71% { opacity: 1; transform: scale(1.25); } 73%, 97% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: scale(0.3); } }
+  @keyframes idea { 0%, 2% { opacity: 0; transform: scale(0.2); } 4% { opacity: 1; transform: scale(1.2); } 5.5%, 15% { opacity: 1; transform: none; } 7% { opacity: 0.5; } 8% { opacity: 1; } 18%, 100% { opacity: 0; transform: scale(0.6); } }
+  @keyframes note-1 { 0%, 6% { stroke-dashoffset: 10; opacity: 0; } 7% { opacity: 1; } 10%, 100% { stroke-dashoffset: 0; } }
+  @keyframes note-2 { 0%, 10% { stroke-dashoffset: 10; opacity: 0; } 11% { opacity: 1; } 14%, 100% { stroke-dashoffset: 0; } }
+  @keyframes note-3 { 0%, 14% { stroke-dashoffset: 10; opacity: 0; } 15% { opacity: 1; } 18%, 100% { stroke-dashoffset: 0; } }
+  @keyframes write { from { transform: translate(-1px, 1px); } to { transform: translate(7px, -2px); } }
+  @keyframes made { 0% { opacity: 0; transform: translateY(14px) scale(0.2); } 2% { opacity: 1; transform: scale(1.15); } 3.5% { transform: none; } 9% { opacity: 1; transform: translateY(-14px); } 12.5%, 100% { opacity: 0; transform: translateY(-34px); } }
+  @keyframes arm { 0%, 69% { transform: rotate(118deg); } 74%, 95% { transform: none; } 100% { transform: rotate(118deg); } }
   @keyframes wave { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
-  @keyframes head { 0% { transform: translateY(3px) rotate(2deg); } 12% { transform: translateY(3px) rotate(-2deg); } 24% { transform: translateY(3px) rotate(2deg); } 36%, 46% { transform: translateY(3px) rotate(-2deg); } 52%, 60% { transform: rotate(4deg); } 69% { transform: rotate(-4deg); } 78%, 86% { transform: rotate(-7deg); } 90% { transform: none; } 96%, 100% { transform: translateY(3px) rotate(2deg); } }
-  @keyframes eyes { 0%, 9% { transform: translate(0, -4px); } 12%, 20% { transform: translate(3px, 4px); } 24%, 32% { transform: translate(-2px, 4px); } 36%, 46% { transform: translate(3px, 4px); } 50%, 90% { transform: none; } 95%, 100% { transform: translate(0, -4px); } }
-  @keyframes blink { 0%, 92%, 100% { transform: none; } 96% { transform: scaleY(0.1); } }
-  @keyframes open { 0% { opacity: 1; } 78% { opacity: 0; } 86%, 100% { opacity: 1; } }
-  @keyframes wink { 0% { opacity: 0; } 78% { opacity: 1; } 86%, 100% { opacity: 0; } }
-  @keyframes smile { 0% { opacity: 1; } 51% { opacity: 0; } 91%, 100% { opacity: 1; } }
-  @keyframes grin { 0% { opacity: 0; } 51% { opacity: 1; } 91%, 100% { opacity: 0; } }
-  @keyframes confetti { 0%, 55% { opacity: 0; transform: scale(0.2); } 61% { opacity: 1; transform: none; } 72% { opacity: 1; transform: translateY(30px); } 82%, 100% { opacity: 0; transform: translateY(75px); } }
   @keyframes hop {
-    0%, 12%, 24%, 36%, 48%, 53%, 77%, 94%, 100% { transform: none; }
-    6%, 30% { transform: scale(1.015, 0.97) rotate(-1.5deg); }
-    18%, 42% { transform: scale(1.015, 0.97) rotate(1.5deg); }
-    55%, 64%, 73% { transform: scale(1.05, 0.93); }
-    60%, 69% { transform: translateY(-26px) scale(0.98, 1.03); }
+    0%, 8%, 16%, 24%, 32%, 40%, 48%, 56%, 64%, 71%, 90%, 100% { transform: none; }
+    4%, 20%, 36%, 52% { transform: scale(1.015, 0.97) rotate(-1.5deg); }
+    12%, 28%, 44%, 60% { transform: scale(1.015, 0.97) rotate(1.5deg); }
+    73%, 80%, 87% { transform: scale(1.05, 0.93); }
+    76.5%, 83.5% { transform: translateY(-26px) scale(0.98, 1.03); }
   }
-  @keyframes glow { 0%, 55%, 64%, 73%, 100% { transform: none; } 60%, 69% { opacity: 0.5; transform: scaleX(0.7); } }
+  @keyframes glow { 0%, 73%, 80%, 87%, 100% { transform: none; } 76.5%, 83.5% { opacity: 0.5; transform: scaleX(0.7); } }
+  @keyframes head { 0%, 22%, 44%, 60% { transform: translateY(3px) rotate(2deg); } 11%, 33%, 52%, 68% { transform: translateY(3px) rotate(-2deg); } 72%, 77% { transform: rotate(4deg); } 83% { transform: rotate(-4deg); } 88%, 94% { transform: rotate(-7deg); } 97% { transform: none; } 100% { transform: translateY(3px) rotate(2deg); } }
+  @keyframes eyes { 0%, 2%, 100% { transform: translate(0, 4px); } 4%, 8% { transform: translate(0, -4px); } 10%, 14%, 45%, 50%, 61%, 67% { transform: translate(-2px, 4px); } 16%, 21%, 53%, 58% { transform: translate(3px, 4px); } 24%, 30% { transform: translate(-3px, 3px); } 34%, 41% { transform: translate(3px, 3px); } 71%, 97% { transform: none; } }
+  @keyframes glasses { 0% { opacity: 0; } 23% { opacity: 1; } 43%, 100% { opacity: 0; } }
+  @keyframes blink { 0%, 92%, 100% { transform: none; } 96% { transform: scaleY(0.1); } }
+  @keyframes open { 0% { opacity: 1; } 89% { opacity: 0; } 95%, 100% { opacity: 1; } }
+  @keyframes wink { 0% { opacity: 0; } 89% { opacity: 1; } 95%, 100% { opacity: 0; } }
+  @keyframes smile { 0% { opacity: 1; } 70% { opacity: 0; } 97%, 100% { opacity: 1; } }
+  @keyframes grin { 0% { opacity: 0; } 70% { opacity: 1; } 97%, 100% { opacity: 0; } }
+  @keyframes confetti { 0%, 72% { opacity: 0; transform: scale(0.2); } 77% { opacity: 1; transform: none; } 86% { opacity: 1; transform: translateY(30px); } 93%, 100% { opacity: 0; transform: translateY(75px); } }
+  @keyframes sparkles { 0%, 86% { opacity: 0; transform: scale(0.5); } 90%, 95% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: scale(1.1); } }
   @keyframes beat { 0%, 40%, 100% { transform: none; } 15% { transform: scale(1.2); } 28% { transform: scale(1.05); } }
-  @keyframes idea { 0% { opacity: 0; transform: scale(0.2); } 3% { opacity: 1; transform: scale(1.2); } 5%, 11% { opacity: 1; transform: none; } 7% { opacity: 0.5; } 8% { opacity: 1; } 15%, 100% { opacity: 0; transform: scale(0.6); } }
-  @keyframes made { 0% { opacity: 0; transform: translateY(14px) scale(0.2); } 3% { opacity: 1; transform: scale(1.15); } 5% { transform: none; } 14% { opacity: 1; transform: translateY(-14px); } 19%, 100% { opacity: 0; transform: translateY(-34px); } }
-  @keyframes sparkles { 0%, 74% { opacity: 0; transform: scale(0.5); } 79%, 86% { opacity: 1; transform: none; } 91%, 100% { opacity: 0; transform: scale(1.1); } }
 
   .paused :global(*) { animation-play-state: paused !important; }
 
   /* Still picture: the wave and wink, no pause button. */
   @media (prefers-reduced-motion: reduce) {
     .mascot :global(*) { animation: none !important; }
-    .wink, .sparkles, .idea, .grin { opacity: 1; }
+    .wink, .sparkles, .grin, .p4 { opacity: 1; }
     .open, .smile { opacity: 0; }
     button { display: none; }
   }
