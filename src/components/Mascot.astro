@@ -42,7 +42,7 @@ const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
           <path d="M27 -90 L47 -68 L37 -56" stroke={hoodie} stroke-width="13" /><path d="M39 -61 l-6 9" stroke={hoodieShade} stroke-width="5" />
         </g>
         <rect x="-29" y="-79" width="58" height="35" rx="4" fill="#c4ccda" /><path d="M-33 -43 H33" stroke="#8d99ae" stroke-width="6" stroke-linecap="round" />
-        <path d={star} transform="translate(0 -61) scale(.8)" fill="#fff" />
+        <path class="heart" d="M0 -52 C-17 -63 -8 -74 0 -66 C8 -74 17 -63 0 -52z" fill="#bf616a" />
         <path d="M31 -55 h-5 M32 -49 h-6" stroke={skin} stroke-width="6" stroke-linecap="round" />
         <g transform="translate(0 -100) scale(1.12 1.06) translate(0 100)"><g class="head">
           <rect x="-10" y="-108" width="20" height="13" rx="6" fill={skinShade} />
@@ -98,6 +98,7 @@ const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
   .wink { opacity: 0; animation: wink 10s step-end infinite; }
   .arm { transform-origin: -46px -70px; animation: arm 10s ease-in-out infinite; }
   .wave { transform-origin: -46px -70px; animation: wave 0.32s ease-in-out infinite alternate; }
+  .heart { transform-origin: 0 -62px; animation: beat 1.2s ease-in-out infinite; }
   .idea { opacity: 0; transform-origin: 0 -200px; animation: idea 10s ease-out infinite; }
   .made { opacity: 0; animation: made 10s ease-out infinite; }
   .m1 { animation-delay: 0.9s; }
@@ -122,6 +123,7 @@ const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
     62% { transform: translateY(-15px) scale(0.98, 1.03); }
   }
   @keyframes glow { 0%, 57%, 67%, 100% { transform: none; } 62% { opacity: 0.5; transform: scaleX(0.7); } }
+  @keyframes beat { 0%, 40%, 100% { transform: none; } 15% { transform: scale(1.2); } 28% { transform: scale(1.05); } }
   @keyframes idea { 0% { opacity: 0; transform: scale(0.2); } 3% { opacity: 1; transform: scale(1.2); } 5%, 11% { opacity: 1; transform: none; } 7% { opacity: 0.5; } 8% { opacity: 1; } 15%, 100% { opacity: 0; transform: scale(0.6); } }
   @keyframes made { 0% { opacity: 0; transform: translateY(14px) scale(0.2); } 3% { opacity: 1; transform: scale(1.15); } 5% { transform: none; } 14% { opacity: 1; transform: translateY(-14px); } 19%, 100% { opacity: 0; transform: translateY(-34px); } }
   @keyframes sparkles { 0%, 68% { opacity: 0; transform: scale(0.5); } 73%, 80% { opacity: 1; transform: none; } 87%, 100% { opacity: 0; transform: scale(1.1); } }
