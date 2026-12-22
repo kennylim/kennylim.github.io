@@ -23,7 +23,7 @@ Approved by Ken on 2026-12-22.
 - `/experience` and `/what-i-do` redirect to `/`; `/writing` and the old essay links redirect to `/research`.
 - Dark Nord only. Colors come from proplens `notebooks/paper.css` and `theme.py`.
 - Mascot: a small cartoon of Ken, drawn from his photo (the photo is not in the repo). In a green hoodie,
-  jeans and sneakers he stands coding on a laptop while raw data, a platform, a model and an app pop up, looks up at the visitor, waves and winks. SVG and CSS, can be paused, and
+  jeans and sneakers he gets an idea (a lightbulb) and stands coding on a laptop while raw data, a platform, a model and an app pop up, looks up at the visitor, waves and winks. SVG and CSS, can be paused, and
   stays still under `prefers-reduced-motion`.
 - Type is small: 14px body, 24px page titles, one scale in `global.css`.
 - First paper: https://doi.org/10.5281/zenodo.25429303
