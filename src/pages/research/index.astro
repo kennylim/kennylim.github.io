@@ -1,0 +1,19 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ResearchList from "../../components/ResearchList.astro";
+import { categories, categoryNames } from "../../lib/categories";
+import { published } from "../../lib/research";
+const entries = await published();
+---
+<Layout title="Research | Ken Lim" description="Research papers and technical blog posts by Ken Lim.">
+  <h1 class="font-serif text-2xl font-medium text-ink">Research</h1>
+  {categoryNames.map((name) => {
+    const works = entries.filter((e) => e.data.type === name);
+    return (
+      <section class="mt-8 border-t border-rule pt-6" aria-labelledby={name}>
+        <h2 id={name} class:list={["mb-4 font-serif text-xl font-medium", categories[name].color]}>{categories[name].heading}</h2>
+        {works.length > 0 ? <ResearchList entries={works} /> : <p class="text-muted">The first one is being written.</p>}
+      </section>
+    );
+  })}
+</Layout>

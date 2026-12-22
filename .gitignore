@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# a notebook export that was interrupted and not yet checked
+*.partial

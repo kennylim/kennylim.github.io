@@ -1,0 +1,32 @@
+---
+title: "Alert on Token Probability, Route with a Distilled Student: Keeping a Large Language Model Web-Attack Detector Within Its False-Alarm Budget"
+description: "How to screen web requests for attacks with an LLM. Alerting on its token probability cut false positives from 1.58% to 0.20% on unseen websites. Letting a small distilled model pick what the LLM reads gave 5.1 times the throughput, at some cost in robustness."
+abstract: >-
+  Attacks are rare, so a large language model (LLM) that screens web requests for attacks is useful only if it raises
+  very few false alarms; it is also too slow to read every request on a busy site (2.00 requests/s on one DGX Spark).
+  We use the LLM’s token probability for two decisions: when a verdict becomes an alert, and, to address the speed
+  limit, which requests the LLM reads at all, decided by a fast student distilled from those probabilities so that the
+  LLM reads only a small, suspicious share of traffic. When should a verdict become an alert? A local open model scores
+  each URL-decoded request by the probability of its first answer token, and the alert threshold is fitted by
+  resampling calibration websites rather than requests. On websites never used for fitting, false positives fell
+  7.8-fold, from 1.58% to 0.20% (a plain pooled threshold gave 0.39%), for 1.23 points of detection, and token
+  probability separated right from wrong verdicts far better than the model’s stated confidence (AUROC 0.921 vs 0.703).
+  When should the LLM be asked? A ModernBERT student distilled from the LLM’s scores, together with a novelty score,
+  the rule-based firewall and a random audit, chooses which requests the LLM reads; only the LLM raises alerts. Over 5
+  seeds, reading 8.5% of legitimate traffic, the LLM still caught the 92.2% of post-release exploits it catches reading
+  everything (one stored run), at 5.1× the throughput measured end to end on one DGX Spark (4.7–5.3× over 3 paired
+  repeats; 12× calculated if the student had its own GPU), but an adaptive attacker got 14.5% past the router (10.0% if
+  the LLM reads all); reading 2.0%, it caught 87.6% and 34.0% got past. Alone, the student is fast (79 requests/s) and
+  caught 99.2% of spliced attacks from known families, but only 66.7% of post-release exploits (LLM: 92.2%), and
+  temperature scaling calibrated it on unseen websites (ECE 0.044 to 0.004) but not on new attack types (0.089 to
+  0.154). So the student only routes and never alerts; requests no lane routes go unread, which costs robustness. All
+  results are for one LLM and for attacks visible in a single request.
+date: 2026-12-19
+type: paper
+authors: ["Kenny Lim"]
+venue: "Preprint"
+doi: "10.5281/zenodo.25429303"
+pdf: "https://zenodo.org/records/25429303/files/Alert-on-Token-Probability-Route-with-a-Distilled-Student-v4.0-rc1.pdf"
+tags: ["LLM", "security", "distillation"]
+draft: false
+---

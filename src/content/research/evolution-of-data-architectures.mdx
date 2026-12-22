@@ -2,6 +2,8 @@
 title: "Sixty years of data architecture — a practitioner's survey"
 description: "From Codd to Lakebase to agent-first systems: every generation of data architecture, its mechanism, its failure, and the lesson for today's architect — consolidated, fact-checked, and extended with the 2024–2026 convergence and falsifiable predictions for what comes next."
 date: 2026-09-28
+type: blog
+draft: true
 tags: ["data-to-ai", "architecture", "research"]
 ---
 import EvolutionTimeline from "../../components/EvolutionTimeline.astro";
@@ -9,7 +11,7 @@ import PhaseDiagram from "../../components/PhaseDiagram.astro";
 
 ## Abstract
 
-Data-management architecture has cycled through seven identifiable generations in fifty-six years, each motivated by a specific failure of its predecessor rather than by abstract preference. This survey reconstructs that causal chain — OLTP (1970), the data warehouse and OLAP (1988), the data lake (2006–2012), the cloud data warehouse (2012–2018), the lakehouse (2019–2024), its open successor ("lakehouse 2.0," 2024–2026), and the transactional-lakehouse convergence now branded Lakebase/LTAP (2025→) — validating every load-bearing date, product and claim against primary sources. It then documents the 2024–2026 consolidation (formats, catalogs, streaming, inference, agent protocols) as evidence that the *workload* driving generation eight is autonomous agents, and closes with falsifiable predictions and an actionable checklist for architects. The consistent finding: **every generation reduces copies of the truth and widens its consumers; each leaves exactly one blind spot — and the blind spots are now clustered around meaning, memory, and the identity of the consumer.** Companion practitioner piece: [The 2026 data-and-AI stack](/writing/the-2026-data-ai-stack/).
+Data-management architecture has cycled through seven identifiable generations in fifty-six years, each motivated by a specific failure of its predecessor rather than by abstract preference. This survey reconstructs that causal chain — OLTP (1970), the data warehouse and OLAP (1988), the data lake (2006–2012), the cloud data warehouse (2012–2018), the lakehouse (2019–2024), its open successor ("lakehouse 2.0," 2024–2026), and the transactional-lakehouse convergence now branded Lakebase/LTAP (2025→) — validating every load-bearing date, product and claim against primary sources. It then documents the 2024–2026 consolidation (formats, catalogs, streaming, inference, agent protocols) as evidence that the *workload* driving generation eight is autonomous agents, and closes with falsifiable predictions and an actionable checklist for architects. The consistent finding: **every generation reduces copies of the truth and widens its consumers; each leaves exactly one blind spot — and the blind spots are now clustered around meaning, memory, and the identity of the consumer.** Companion practitioner piece: [The 2026 data-and-AI stack](/research/the-2026-data-ai-stack/).
 
 ## 1. Introduction and method
 

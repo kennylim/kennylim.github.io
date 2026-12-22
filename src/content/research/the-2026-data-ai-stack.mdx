@@ -2,13 +2,15 @@
 title: "The 2026 data-and-AI stack — final recommendations"
 description: "The definitive version: what I'd run if building a data+AI company today with a small team — table formats, ETL, streaming, OLTP, ML lifecycle, RAG, agents, BI — decided, validated against primary sources, and defended against the strongest counterarguments."
 date: 2026-09-28
+type: blog
+draft: true
 tags: ["data-to-ai", "architecture", "startups"]
 ---
 import StartupStackDiagram from "../../components/StartupStackDiagram.astro";
 import TwoPlaneDiagram from "../../components/TwoPlaneDiagram.astro";
 import StreamingPipelineDiagram from "../../components/StreamingPipelineDiagram.astro";
 
-*One essay, consolidated from my earlier stack proposal and its reader-audit, merged into final recommendations. The history behind it — and the frontier evidence — lives in the consolidated survey [Sixty years of data architecture](/writing/evolution-of-data-architectures/). Every claim below carries a bracketed reference, verified against primary sources this month.*
+*One essay, consolidated from my earlier stack proposal and its reader-audit, merged into final recommendations. The history behind it — and the frontier evidence — lives in the consolidated survey [Sixty years of data architecture](/research/evolution-of-data-architectures/). Every claim below carries a bracketed reference, verified against primary sources this month.*
 
 ## The position in one paragraph
 
@@ -210,4 +212,4 @@ That is the stack. The rest is execution.
 90. DataOps — *Contracts: versioning & evolution decision framework* — [guide](https://www.datasops.com/blog/data-contracts-versioning)
 91. Xebia — *Data contracts and schema enforcement with dbt* — [blog](https://xebia.com/blog/data-contracts-and-schema-enforcement-with-dbt/)
 
-*Fact-check notes:* deal valuations ([29][32][54]) and model-leaderboard positions ([50][51]) are reported figures — press-vetted but moving; DuckLake/Quack dates confirmed via official blogs; "most Neon DBs created by agents" remains a vendor claim (covered in [evolution essay's notes](/writing/evolution-of-data-architectures/)); Arroyo's maintenance status is flagged, not confirmed; Fluss is incubating — verify graduation before production. Re-verify anything load-bearing quarterly; the canonical sources above are primary where possible.
+*Fact-check notes:* deal valuations ([29][32][54]) and model-leaderboard positions ([50][51]) are reported figures — press-vetted but moving; DuckLake/Quack dates confirmed via official blogs; "most Neon DBs created by agents" remains a vendor claim (covered in [evolution essay's notes](/research/evolution-of-data-architectures/)); Arroyo's maintenance status is flagged, not confirmed; Fluss is incubating — verify graduation before production. Re-verify anything load-bearing quarterly; the canonical sources above are primary where possible.

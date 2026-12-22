@@ -11,7 +11,7 @@ const { caption } = Astro.props;
     <rect x="226" y="66" width="103" height="72" rx="6" fill="currentColor" opacity="0.06"/>
     <rect x="334" y="66" width="103" height="72" rx="6" fill="currentColor" opacity="0.08"/>
     <rect x="442" y="66" width="103" height="72" rx="6" fill="currentColor" opacity="0.06"/>
-    <rect x="550" y="66" width="100" height="72" rx="6" fill="#93a883" opacity="0.18"/>
+    <rect x="550" y="66" width="100" height="72" rx="6" fill="#a3be8c" opacity="0.18"/>
   </g>
   <!-- spine -->
   <line x1="10" y1="150" x2="650" y2="150" stroke="currentColor" stroke-width="1" opacity="0.25"/>
@@ -55,32 +55,32 @@ const { caption } = Astro.props;
     <text x="493" y="99" opacity=".55">CIDR paper 2021</text>
     <text x="493" y="112" opacity=".55">Polaris · S3 Tables ’24</text>
 
-    <text x="600" y="86" fill="#7d8f6f">Neon → Lakebase ’25</text>
-    <text x="600" y="99" fill="#7d8f6f" opacity=".8">Snowflake Postgres ’25</text>
-    <text x="600" y="112" fill="#7d8f6f" opacity=".8">MCP · LTAP</text>
+    <text x="600" y="86" fill="#a3be8c">Neon → Lakebase ’25</text>
+    <text x="600" y="99" fill="#a3be8c" opacity=".8">Snowflake Postgres ’25</text>
+    <text x="600" y="112" fill="#a3be8c" opacity=".8">MCP · LTAP</text>
   </g>
   <!-- ticks -->
   <g stroke="currentColor" stroke-width="1" opacity="0.35">
     <line x1="61" y1="138" x2="61" y2="162"/><line x1="169" y1="138" x2="169" y2="162"/><line x1="277" y1="138" x2="277" y2="162"/><line x1="385" y1="138" x2="385" y2="162"/><line x1="493" y1="138" x2="493" y2="162"/><line x1="600" y1="138" x2="600" y2="162"/>
   </g>
   <g fill="currentColor">
-    <circle cx="61" cy="150" r="2.6"/><circle cx="169" cy="150" r="2.6"/><circle cx="277" cy="150" r="2.6"/><circle cx="385" cy="150" r="2.6"/><circle cx="493" cy="150" r="2.6"/><circle cx="600" cy="150" r="3.4" fill="#93a883"/>
+    <circle cx="61" cy="150" r="2.6"/><circle cx="169" cy="150" r="2.6"/><circle cx="277" cy="150" r="2.6"/><circle cx="385" cy="150" r="2.6"/><circle cx="493" cy="150" r="2.6"/><circle cx="600" cy="150" r="3.4" fill="#a3be8c"/>
   </g>
   <!-- the pain each left behind (below) -->
-  <g font-size="8.4" text-anchor="middle" fill="#a9705c">
+  <g font-size="8.4" text-anchor="middle" fill="#d08770">
     <text x="61"  y="178">reports strangle</text><text x="61"  y="189">the prod database</text>
     <text x="169" y="178">T+1, on-prem</text><text x="169" y="189">scale &amp; cost</text>
     <text x="277" y="178">swamps; no ACID,</text><text x="277" y="189">no governance</text>
     <text x="385" y="178">ML left out;</text><text x="385" y="189">data copied again</text>
     <text x="493" y="178">vendor silos; not</text><text x="493" y="189">built for OLTP</text>
   </g>
-  <g font-size="8.4" text-anchor="middle" fill="#7d8f6f">
+  <g font-size="8.4" text-anchor="middle" fill="#a3be8c">
     <text x="600" y="178">open? fast?</text><text x="600" y="189">agentic — TBD</text>
   </g>
   <!-- captions -->
   <text x="10" y="216" font-size="8.6" fill="currentColor" opacity=".5">solved: safe concurrent transactions</text>
   <text x="10" y="232" font-size="8.6" fill="currentColor" opacity=".5">each band = what the previous band's pain produced</text>
-  <text x="650" y="232" font-size="8.6" text-anchor="end" fill="#93a883">driver today: AI agents as data consumers</text>
+  <text x="650" y="232" font-size="8.6" text-anchor="end" fill="#a3be8c">driver today: AI agents as data consumers</text>
 </svg>
   <figcaption class="mt-2 text-center text-xs text-stone-500 dark:text-stone-400">{caption}</figcaption>
 </figure>

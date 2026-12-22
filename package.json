@@ -3,13 +3,15 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "test": "node --test scripts/*.test.mjs",
     "post": "node scripts/new-post.mjs",
+    "notebook": "node scripts/export-notebook.mjs",
     "astro": "astro"
   },
   "dependencies": {
