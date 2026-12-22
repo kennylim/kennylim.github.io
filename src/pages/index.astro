@@ -6,15 +6,19 @@ import { published } from "../lib/research";
 const latest = (await published()).slice(0, 3);
 const link = "text-frost underline decoration-rule underline-offset-4 hover:decoration-frost";
 ---
-<Layout title="Ken Lim | Data and AI" description="Ken Lim is a data and AI engineer who builds products end to end and works with startups. Research papers and technical blog.">
+<Layout title="Ken Lim | Data and AI" description="Ken Lim is a data and AI engineer who builds products end to end. Research papers and technical blog.">
   <Mascot />
 
   <h1 class="mt-8 text-2xl font-semibold tracking-tight text-ink">Ken Lim</h1>
   <div class="mt-3 space-y-3">
-    <p>I'm a data and AI engineer. I build products end to end and work with startups.</p>
-    <p>I currently work with the IAEA in Vienna.</p>
-    <p>I'm also working on my master's thesis in AI at the University of Texas at Austin.</p>
-    <p>I studied software engineering at Carnegie Mellon and computer science at Franklin.</p>
+    <p>
+      I'm a data and AI engineer who loves building products end to end, from raw data to something people can use.
+    </p>
+    <p>These days I work with the IAEA in Vienna. Before that, I worked with startups.</p>
+    <p>
+      I'm also writing my master's thesis in AI at the University of Texas at Austin. Earlier, I studied software
+      engineering at Carnegie Mellon and computer science at Franklin.
+    </p>
   </div>
   <p class="mt-4 flex gap-5">
     <a class={link} href="mailto:mail@kennylim.com">Email</a>
