@@ -2,7 +2,7 @@
 
 Approved by Ken on 2026-12-22.
 
-**Goal:** kennylim.com becomes one intro page plus one page for research papers and a technical blog, on any topic.
+**Goal:** kennylim.com becomes one intro page plus one page for research papers and a technical notes, on any topic.
 **Not a goal:** a résumé, a light theme, or notebooks that readers can re-run.
 
 ## Approaches
@@ -16,7 +16,7 @@ Approved by Ken on 2026-12-22.
 ## Design
 
 - `/`: animated mascot, short intro with an email link (no phone number), latest work.
-- `/research`, labelled "Writing" (the URL stays so links keep working): one section per category (research papers, technical blog; more can be added), each entry with venue or
+- `/research`, labelled "Writing" (the URL stays so links keep working): one section per category (research papers, technical notes; more can be added), each entry with venue or
   status, a plain summary, topics and a link row (PDF, DOI, code, notebook).
 - `/research/<slug>`: abstract, contents, body or notebook, BibTeX citation with a copy button.
 - `npm run notebook -- file.py`: static marimo export plus a draft listing. Drafts are never built.
