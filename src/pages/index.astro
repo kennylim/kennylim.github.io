@@ -6,30 +6,29 @@ import { published } from "../lib/research";
 const latest = (await published()).slice(0, 3);
 const link = "text-frost underline decoration-rule underline-offset-4 hover:decoration-frost";
 ---
-<Layout title="Ken Lim | Data and AI" description="Ken Lim is a builder: a full-stack data and AI engineer who takes products end to end. Research papers and technical blog.">
+<Layout title="Ken Lim | Data and AI" description="Ken Lim likes to experiment and build things with data and AI. Research papers and technical blog.">
   <Mascot />
 
-  <h1 class="mt-8 text-2xl font-semibold tracking-tight text-ink">Ken Lim</h1>
-  <div class="mt-3 space-y-3">
+  <div class="mt-6 space-y-3">
+    <p>I like to experiment and build things.</p>
     <p>
-      I'm a builder: a full-stack data and AI engineer who takes products end to end, from ingesting raw data to building
-      the platform, the AI models and the app.
+      I currently work with the IAEA in Vienna. Before that, I worked mainly with startups in New York, San
+      Francisco and Berlin.
     </p>
-    <p>These days I work with the IAEA in Vienna. Before that, I worked mainly with startups.</p>
     <p>
-      I'm also writing my master's thesis in AI at the University of Texas at Austin. Earlier, I studied software
-      engineering at Carnegie Mellon and computer science at Franklin
-      University.
+      Alongside work, I'm writing my master's thesis in AI at the University of Texas at Austin. My earlier degrees are a
+      master's in software engineering from Carnegie Mellon and a bachelor's in computer science from Franklin University.
     </p>
+    <p>
+      When I'm not building or studying, I like cycling, yoga and getting out into nature. I also love traveling,
+      photography, good food and indie films.
+    </p>
+    <p>If any of this sounds fun, feel free to say hi by <a class={link} href="mailto:mail@kennylim.com">email</a>.</p>
   </div>
-  <p class="mt-4 flex gap-5">
-    <a class={link} href="mailto:mail@kennylim.com">Email</a>
-    <a class={link} href="https://linkedin.com/in/kenny-lim">LinkedIn</a>
-  </p>
 
   {latest.length > 0 && (
     <section class="mt-10 border-t border-rule pt-6">
-      <h2 class="mb-4 font-serif text-xl font-medium text-ink">Latest research</h2>
+      <h2 class="mb-4 font-serif text-xl font-medium text-ink">Latest</h2>
       <ResearchList entries={latest} showType />
     </section>
   )}

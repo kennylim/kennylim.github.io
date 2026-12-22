@@ -7,9 +7,11 @@ interface Props {
 const { title, description } = Astro.props;
 const nav = [
   { href: "/", label: "About" },
-  { href: "/research/", label: "Research" },
+  { href: "/research/", label: "Writing" },
 ];
 const isCurrent = (href: string) => (href === "/" ? Astro.url.pathname === "/" : Astro.url.pathname.startsWith("/research"));
+// The name is the home page's heading; other pages have their own.
+const Name = Astro.url.pathname === "/" ? "h1" : "div";
 ---
 <!doctype html>
 <html lang="en" class="dark">
@@ -22,19 +24,19 @@ const isCurrent = (href: string) => (href === "/" ? Astro.url.pathname === "/" :
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body class="min-h-screen bg-paper font-sans text-base leading-relaxed text-soft antialiased selection:bg-[#5e81ac80]">
     <div class="mx-auto flex min-h-screen max-w-2xl flex-col px-6">
       <header class="flex items-center justify-between gap-4 py-6">
-        <a href="/" class="text-lg font-semibold tracking-tight text-ink hover:text-frost">Ken Lim</a>
+        <Name class="text-2xl font-bold tracking-tight"><a href="/" class="text-frost hover:text-ink">Ken Lim</a></Name>
         <nav class="flex gap-5">
           {nav.map((item) => (
             <a
               href={item.href}
-              aria-current={isCurrent(item.href) ? "page" : undefined}
-              class="border-b-2 border-transparent pb-0.5 text-muted hover:text-ink aria-[current=page]:border-frost aria-[current=page]:text-ink"
+              aria-current={Astro.url.pathname === item.href ? "page" : isCurrent(item.href) ? "true" : undefined}
+              class="border-b-2 border-transparent pb-0.5 text-frost hover:text-ink aria-[current]:border-frost"
             >{item.label}</a>
           ))}
         </nav>
