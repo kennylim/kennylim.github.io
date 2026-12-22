@@ -1,29 +1,39 @@
 ---
-// Ken, drawn from his photo: stands with a laptop and waves, then hops and winks. One 7s loop, all in CSS; the script
-// only runs the pause button.
+// Ken, drawn from his photo: sits at his desk and codes. Raw data, a platform, a model and an app pop up. Then he looks up at you, waves, hops and winks, then gets back to work. One 10s
+// loop, all in CSS; the script only runs the pause button.
 const skin = "#efc09c", skinShade = "#d59d7a", hoodie = "#a3be8c", hoodieShade = "#7f9c69";
 const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
 ---
 <figure class="mascot" id="mascot">
-  <svg viewBox="-104 -216 210 230" role="img" aria-label="Cartoon of Ken in a green hoodie, jeans and white sneakers, standing with a laptop in one hand and waving with the other. He hops and winks.">
+  <svg viewBox="-104 -220 208 234" role="img" aria-label="Cartoon of Ken in a baseball cap, green hoodie, jeans and white sneakers. He sits in a mesh office chair at a desk, coding on a laptop, while raw data, a data platform, an AI model and an app pop up. Then he looks up at you, waves and winks.">
     <defs>
       <radialGradient id="aura"><stop offset=".45" stop-color="#ebcb8b" stop-opacity=".5" /><stop offset="1" stop-color="#ebcb8b" stop-opacity="0" /></radialGradient>
       <radialGradient id="neon-glow"><stop offset="0" stop-color="#88f0ff" stop-opacity=".95" /><stop offset="1" stop-color="#88c0d0" stop-opacity="0" /></radialGradient>
     </defs>
     <ellipse class="glow" cx="0" cy="5" rx="58" ry="7" fill="url(#neon-glow)" />
     <g>
+      <!-- mesh office chair -->
+      <g class="chair" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 -40 V-8 M0 -8 L-50 3 M0 -8 L50 3 M0 -8 V4" fill="none" stroke="#7b88a1" stroke-width="6" />
+        <g fill="#aeb7c6"><circle cx="-51" cy="5" r="4.5" /><circle cx="51" cy="5" r="4.5" /><circle cy="6" r="4.5" /></g>
+        <path d="M-44 -118 Q-46 -128 -34 -129 Q0 -134 34 -129 Q46 -128 44 -118 L36 -74 Q46 -58 38 -42 H-38 Q-46 -58 -36 -74z" fill="#3b4252" stroke="#7b88a1" stroke-width="5" />
+        <path d="M-40 -112 H40 M-38 -102 H38 M-37 -92 H37 M-35 -82 H35 M-36 -72 H36 M-39 -62 H39 M-40 -52 H40" stroke="#616e88" stroke-width="1.6" />
+      </g>
       <g class="hop">
         <circle cx="0" cy="-138" r="58" fill="url(#aura)" />
-        <!-- legs, then a sneaker on each foot -->
-        <path d="M13 -52 L15 -14" stroke="#46608f" stroke-width="20" /><path d="M-13 -52 L-15 -14" stroke="#5774a8" stroke-width="20" />
+        <!-- bent legs, then a sneaker on each foot -->
+        <g fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 -46 L23 -38 L20 -12" stroke="#46608f" /><path d="M-12 -46 L-23 -38 L-20 -12" stroke="#5774a8" />
+        </g>
         {["", "scale(-1 1)"].map((side) => (
-          <g transform={`${side} translate(0 24)`} stroke-linecap="round">
+          <g transform={`${side} translate(6 24)`} stroke-linecap="round">
             <path d="M3 -24 V-37 Q3 -42 9 -41 Q15 -40 18 -37 L28 -33 Q38 -31 38 -24z" fill="#fff" />
             <path d="M29 -32.6 Q38 -31 38 -24 H29 Q27 -29 29 -32.6z" fill="#d8dee9" />
             <path d="M17 -32 l4 -4 M22 -30 l4 -4" stroke="#5e81ac" stroke-width="2" /><path d="M8 -34 l5 7" stroke="#d08770" stroke-width="3.5" />
             <path d="M5 -22 H37" stroke="#d08770" stroke-width="5" />
           </g>
         ))}
+        <g>
         <!-- hoodie: hood behind the neck, body, ribbed hem, pocket, collar, strings -->
         <path d="M-40 -100 C-44 -126 44 -126 40 -100 Q30 -84 0 -84 T-40 -100z" fill={hoodieShade} />
         <path d="M-24 -54 L-33 -84 Q-35 -102 -15 -103 H15 Q35 -102 33 -84 L24 -54z" fill={hoodie} />
@@ -31,36 +41,48 @@ const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
         <path d="M-12 -74 H12 L18 -58 H-18z" fill="none" stroke={hoodieShade} stroke-width="2.5" stroke-linejoin="round" />
         <path d="M-27 -101 Q-16 -88 0 -86 Q16 -88 27 -101" fill="none" stroke={hoodieShade} stroke-width="7" stroke-linecap="round" />
         <path d="M-7 -86 v11 M7 -86 v11" stroke="#fff" stroke-width="2.4" stroke-linecap="round" />
-        <!-- waving arm -->
-        <g class="wave" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M-27 -90 L-51 -80 L-58 -98" stroke={hoodie} stroke-width="13" /><path d="M-64 -100 L-54 -104" stroke={hoodieShade} stroke-width="5" />
-          <circle cx="-62" cy="-111" r="7.5" fill={skin} /><path d="M-67 -115 l-4 -7 M-63 -117 l-1 -9 M-58 -116 l3 -8 M-56 -110 l6 -3" stroke={skin} stroke-width="4.2" />
-        </g>
-        <!-- arm with the laptop on its palm -->
+        <!-- his arms: one types, then waves; the other holds the laptop -->
         <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M27 -90 L42 -64 L54 -63" stroke={hoodie} stroke-width="13" /><path d="M56 -68 V-58" stroke={hoodieShade} stroke-width="5" />
-          <path d="M63 -64 H72" stroke={skin} stroke-width="11" />
-          <g transform="rotate(4 68 -72)">
-            <rect x="45" y="-107" width="48" height="33" rx="3.5" fill="#242933" stroke="#d8dee9" stroke-width="3" />
-            <path d="M41 -72 H97" stroke="#aeb7c6" stroke-width="6" />
-            <g stroke-width="3"><path class="code c1" d="M52 -99 H66" stroke="#88c0d0" /><path class="code c2" d="M56 -91 H80" stroke="#ebcb8b" /><path class="code c3" d="M56 -83 H72" stroke="#b48ead" /></g>
-          </g>
+          <path d="M-27 -90 L-46 -70" stroke={hoodie} stroke-width="13" />
+          <g class="arm"><g class="wave">
+            <path d="M-46 -70 L-56 -96" stroke={hoodie} stroke-width="13" /><path d="M-62 -98 L-51 -102" stroke={hoodieShade} stroke-width="5" />
+            <circle cx="-59" cy="-109" r="7.5" fill={skin} /><path d="M-64 -113 l-4 -7 M-60 -115 l-1 -9 M-55 -114 l3 -8 M-53 -108 l6 -3" stroke={skin} stroke-width="4.2" />
+          </g></g>
+          <path d="M27 -90 L47 -70 L26 -58" stroke={hoodie} stroke-width="13" />
         </g>
         <g transform="translate(0 -100) scale(1.12 1.06) translate(0 100)"><g class="head">
           <rect x="-10" y="-108" width="20" height="13" rx="6" fill={skinShade} />
           <path d="M-28 -141 q-10 -4 -9 8 q0 9 3 15 q4 6 7 -1z M28 -141 q10 -4 9 8 q0 9 -3 15 q-4 6 -7 -1z" fill={skinShade} />
           <path d="M0 -178 C22 -178 31 -162 30 -142 C30 -128 28 -118 22 -110 C16 -102 8 -100 0 -100 S-16 -102 -22 -110 C-28 -118 -30 -128 -30 -142 C-31 -162 -22 -178 0 -178z" fill={skin} />
-          <path d="M-18 -166 q7 -7 17 -7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6" />
           <circle cx="-18" cy="-122" r="6" fill="#e88f86" opacity=".6" /><circle cx="18" cy="-122" r="6" fill="#e88f86" opacity=".6" />
           <g fill="none" stroke="#3a322f" stroke-width="2.8" stroke-linecap="round">
             <path d="M-19 -146 q6 -4 12 0 M7 -146 q6 -4 12 0" />
-            <path d="M-19 -134 q6 5 12 0" /><path class="asleep" d="M7 -134 q6 5 12 0" />
+            <path class="wink" d="M7 -134 q6 5 12 0" />
           </g>
-          <g class="peek"><circle cx="13" cy="-134" r="4" fill="#242933" /><circle cx="14.5" cy="-135.5" r="1.3" fill="#fff" /></g>
+          <!-- baseball cap -->
+            <path d="M-31 -154 C-33 -194 33 -194 31 -154 Q0 -164 -31 -154z" fill="#d08770" />
+            <path d="M-13 -159 Q-13 -176 0 -184 Q13 -176 13 -159" fill="none" stroke="#b4694f" stroke-width="1.8" /><circle cy="-184" r="2.8" fill="#b4694f" />
+            <path d={star} transform="translate(0 -170) scale(.7)" fill="#fff" />
+            <path d="M-35 -153 Q0 -171 35 -153 Q18 -150 0 -151 T-35 -153z" fill="#b4694f" />
+            <g class="eyes">
+              <g class="blink"><circle cx="-13" cy="-134" r="4.6" fill="#242933" /><circle cx="-11.3" cy="-135.7" r="1.5" fill="#fff" /></g>
+              <g class="blink open"><circle cx="13" cy="-134" r="4.6" fill="#242933" /><circle cx="14.7" cy="-135.7" r="1.5" fill="#fff" /></g>
+            </g>
           <path d="M-3.5 -124 q3.5 3 7 0" fill="none" stroke={skinShade} stroke-width="2.6" stroke-linecap="round" />
           <path d="M-8 -116 q8 10 16 0" fill="none" stroke="#a04f4c" stroke-width="2.8" stroke-linecap="round" />
         </g></g>
-      </g>
+      </g></g>
+      <!-- desk and laptop -->
+      <path d="M-84 -36 L-90 6 M84 -36 L90 6" stroke="#8a6a52" stroke-width="7" stroke-linecap="round" />
+      <rect x="-98" y="-42" width="196" height="9" rx="4" fill="#c79a74" />
+      <rect x="-29" y="-80" width="58" height="35" rx="4" fill="#c4ccda" /><path d="M-33 -44 H33" stroke="#8d99ae" stroke-width="5" stroke-linecap="round" />
+      <path d={star} transform="translate(0 -62) scale(.8)" fill="#fff" />
+
+      <!-- what he builds, in order: raw data, platform, model, app -->
+      <g transform="translate(-82 -88)"><g class="made m1"><rect x="-13" y="-11" width="11" height="11" rx="2" fill="#bf616a" transform="rotate(-14)" /><circle cx="8" cy="-7" r="5.5" fill="#ebcb8b" /><path d="M-7 12 L0 1 L7 12z" fill="#88c0d0" /></g></g>
+      <g transform="translate(82 -88)"><g class="made m2" stroke="#2e3440" stroke-width="2"><path d="M-13 -10 V10 A13 5 0 0 0 13 10 V-10" fill="#88c0d0" /><ellipse cy="-10" rx="13" ry="5" fill="#8fbcbb" /><path d="M-13 0 A13 5 0 0 0 13 0" fill="none" /></g></g>
+      <g transform="translate(-82 -88)"><g class="made m3"><path d="M-11 -8 L0 11 L11 -8z" fill="none" stroke="#d8dee9" stroke-width="2" /><g fill="#b48ead"><circle cx="-11" cy="-8" r="5" /><circle cx="11" cy="-8" r="5" /><circle cy="11" r="5.5" fill="#ebcb8b" /></g></g></g>
+      <g transform="translate(82 -88)"><g class="made m4"><rect x="-10" y="-16" width="20" height="32" rx="4" fill="#242933" stroke="#d8dee9" stroke-width="2.5" /><rect x="-5" y="-9" width="10" height="7" rx="2" fill="#a3be8c" /><path d="M-5 3 H5 M-5 8 H2" stroke="#88c0d0" stroke-width="2.5" stroke-linecap="round" /></g></g>
       <g class="sparkles">
         <path d={star} transform="translate(-68 -168)" fill="#ebcb8b" /><path d={star} transform="translate(70 -176) scale(1.3)" fill="#ebcb8b" />
         <path d={star} transform="translate(-84 -136) scale(.8)" fill="#88c0d0" /><path d={star} transform="translate(84 -134) scale(.8)" fill="#b48ead" />
@@ -76,32 +98,43 @@ const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
   button { margin-top: 0.25rem; color: var(--color-muted); cursor: pointer; }
   button:hover { color: var(--color-ink); }
 
-  .glow { transform-origin: 0 5px; animation: glow 7s ease-in-out infinite; }
-  .head { transform-origin: 0 -100px; animation: sway 3.8s ease-in-out infinite alternate; }
-  .hop { transform-origin: 0 5px; animation: hop 7s ease-in-out infinite; }
-  .wave { transform-origin: -27px -90px; animation: wave 0.5s ease-in-out infinite alternate; }
-  .code { stroke-dasharray: 26; animation: type 2.4s steps(8) infinite; }
-  .c2 { animation-delay: -0.8s; } .c3 { animation-delay: -1.6s; }
-  .peek { opacity: 0; animation: peek 7s step-end infinite; }
-  .asleep { animation: asleep 7s step-end infinite; }
-  .sparkles { opacity: 0; transform-origin: 0 -120px; animation: sparkles 7s ease-out infinite; }
+  .glow { transform-origin: 0 5px; animation: glow 10s ease-in-out infinite; }
+  .chair { transform-origin: 0 6px; animation: chair 10s ease-in-out infinite; }
+  .hop { transform-origin: 0 5px; animation: hop 10s ease-in-out infinite; }
+  .head { transform-origin: 0 -100px; animation: head 10s ease-in-out infinite; }
+  .eyes { animation: eyes 10s ease-in-out infinite; }
+  .blink { transform-origin: 0 -134px; animation: blink 3.3s infinite; }
+  .open { animation: blink 3.3s infinite, open 10s step-end infinite; }
+  .wink { opacity: 0; animation: wink 10s step-end infinite; }
+  .arm { transform-origin: -46px -70px; animation: arm 10s ease-in-out infinite; }
+  .wave { transform-origin: -46px -70px; animation: wave 0.32s ease-in-out infinite alternate; }
+  .made { opacity: 0; animation: made 10s ease-out infinite; }
+  .m2 { animation-delay: 1.1s; }
+  .m3 { animation-delay: 2.2s; }
+  .m4 { animation-delay: 3.3s; }
+  .sparkles { opacity: 0; transform-origin: 0 -120px; animation: sparkles 10s ease-out infinite; }
 
-  @keyframes glow { 0%, 60%, 74%, 100% { transform: none; } 67% { opacity: 0.5; transform: scaleX(0.7); } }
-  @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
-  @keyframes hop { 0%, 56%, 80%, 100% { transform: none; } 60% { transform: scale(1.05, 0.93); } 67% { transform: translateY(-15px) scale(0.98, 1.03); } 74% { transform: scale(1.05, 0.94); } }
-  @keyframes wave { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
-  @keyframes type { 0% { stroke-dashoffset: 26; } 60%, 100% { stroke-dashoffset: 0; } }
-  @keyframes peek { 0% { opacity: 0; } 68% { opacity: 1; } 88%, 100% { opacity: 0; } }
-  @keyframes asleep { 0% { opacity: 1; } 68% { opacity: 0; } 88%, 100% { opacity: 1; } }
-  @keyframes sparkles { 0%, 65% { opacity: 0; transform: scale(0.5); } 72%, 82% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; transform: scale(1.1); } }
+  /* 0-46% coding, 50% looks up, 54-88% waves, 60% hops, 70-80% winks, 94% back to work. */
+  @keyframes arm { 0%, 47% { transform: rotate(118deg); } 54%, 88% { transform: none; } 95%, 100% { transform: rotate(118deg); } }
+  @keyframes wave { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+  @keyframes head { 0% { transform: translateY(3px) rotate(2deg); } 12% { transform: translateY(3px) rotate(-2deg); } 24% { transform: translateY(3px) rotate(2deg); } 36%, 46% { transform: translateY(3px) rotate(-2deg); } 52%, 66% { transform: rotate(3deg); } 71%, 82% { transform: rotate(-7deg); } 90% { transform: none; } 96%, 100% { transform: translateY(3px) rotate(2deg); } }
+  @keyframes eyes { 0%, 8% { transform: translate(-2px, 4px); } 12%, 20% { transform: translate(3px, 4px); } 24%, 32% { transform: translate(-2px, 4px); } 36%, 46% { transform: translate(3px, 4px); } 50%, 90% { transform: none; } 95%, 100% { transform: translate(-2px, 4px); } }
+  @keyframes blink { 0%, 92%, 100% { transform: none; } 96% { transform: scaleY(0.1); } }
+  @keyframes open { 0% { opacity: 1; } 70% { opacity: 0; } 80%, 100% { opacity: 1; } }
+  @keyframes wink { 0% { opacity: 0; } 70% { opacity: 1; } 80%, 100% { opacity: 0; } }
+  @keyframes hop { 0%, 54%, 71%, 100% { transform: none; } 57%, 67% { transform: scale(1.04, 0.95); } 62% { transform: translateY(-9px); } }
+  @keyframes chair { 0%, 54%, 71%, 100% { transform: none; } 57%, 67% { transform: scaleY(0.95); } 62% { transform: scaleY(1.02); } }
+  @keyframes glow { 0%, 57%, 67%, 100% { transform: none; } 62% { opacity: 0.5; transform: scaleX(0.7); } }
+  @keyframes made { 0% { opacity: 0; transform: translateY(14px) scale(0.2); } 3% { opacity: 1; transform: scale(1.15); } 5% { transform: none; } 14% { opacity: 1; transform: translateY(-14px); } 19%, 100% { opacity: 0; transform: translateY(-34px); } }
+  @keyframes sparkles { 0%, 68% { opacity: 0; transform: scale(0.5); } 73%, 80% { opacity: 1; transform: none; } 87%, 100% { opacity: 0; transform: scale(1.1); } }
 
   .paused :global(*) { animation-play-state: paused !important; }
 
-  /* Still picture: the wink, no pause button. */
+  /* Still picture: the wave and wink, no pause button. */
   @media (prefers-reduced-motion: reduce) {
     .mascot :global(*) { animation: none !important; }
-    .peek, .sparkles { opacity: 1; }
-    .asleep { opacity: 0; }
+    .wink, .sparkles { opacity: 1; }
+    .open { opacity: 0; }
     button { display: none; }
   }
 </style>
