@@ -1,7 +1,8 @@
 ---
-// Ken, an engineer with a database for a head, skates through everything he builds: he thinks first, then ingests raw
+// Ken, in a beanie, glasses and headphones, skates through everything he builds: he thinks first, then ingests raw
 // data, turns it into a clean table on the platform, a trained model, and an AI product. One 20s loop, all in CSS;
 // the script only moves the eyes and runs the pause button.
+const skin = "#e3b591", skinShade = "#c99873";
 const stages = ["ingest", "platform", "model", "AI product"];
 const thoughts = ["what's the real problem?", "raw data. it's a mess.", "clean, governed, on time.", "loss down, coffee up.", "it works! ship it!"];
 const layers = [[172, 196, 220], [160, 184, 208, 232], [184, 208]];
@@ -10,11 +11,9 @@ const edges = layers.slice(0, -1).flatMap((from, l) =>
   from.flatMap((y1) => layers[l + 1].map((y2) => ({ x1: layerX[l], y1, x2: layerX[l + 1], y2 }))));
 ---
 <figure class="mascot" id="mascot">
-  <svg viewBox="0 0 760 270" role="img" aria-label="Cartoon of Ken on a skateboard, with a database for a head, glasses and headphones. He rides from data ingestion to the data platform, the model and the AI product, and what he holds up changes from messy data to a clean table, a neural network and a finished app.">
+  <svg viewBox="0 0 760 270" role="img" aria-label="Cartoon of Ken on a skateboard, in a beanie, glasses and headphones. He rides from data ingestion to the data platform, the model and the AI product, and what he holds up changes from messy data to a clean table, a neural network and a finished app.">
     <defs>
-      <linearGradient id="head" x1="0" x2="1"><stop offset="0" stop-color="#6f93b8" /><stop offset=".45" stop-color="#9dbbd8" /><stop offset="1" stop-color="#6787a8" /></linearGradient>
       <linearGradient id="hoodie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b48ead" /><stop offset="1" stop-color="#5e81ac" /></linearGradient>
-      <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2129" /><stop offset="1" stop-color="#35507a" /></linearGradient>
       <linearGradient id="aurora-line" gradientUnits="userSpaceOnUse" x1="0" x2="760"><stop offset="0" stop-color="#bf616a" /><stop offset=".33" stop-color="#ebcb8b" /><stop offset=".66" stop-color="#b48ead" /><stop offset="1" stop-color="#a3be8c" /></linearGradient>
     </defs>
 
@@ -69,8 +68,8 @@ const edges = layers.slice(0, -1).flatMap((from, l) =>
       <g class="item i2"><rect x="-32" y="-236" width="64" height="48" rx="6" fill="#88c0d0" /><path d="M-32 -220 h64 M-32 -204 h64 M-11 -236 v48 M11 -236 v48" stroke="#2e3440" stroke-width="3" /></g>
       <g class="item i3"><path d="M-26 -212 L0 -234 L26 -212 L0 -190 Z M-26 -212 H26 M0 -234 V-190" stroke="#d8dee9" stroke-width="3" fill="none" /><g fill="#b48ead"><circle cx="-26" cy="-212" r="8" /><circle cx="26" cy="-212" r="8" /><circle cx="0" cy="-234" r="8" /><circle cx="0" cy="-190" r="8" /></g><circle cx="0" cy="-212" r="9" fill="#ebcb8b" /></g>
       <g class="item i4">
-        <rect x="-26" y="-238" width="52" height="48" rx="13" fill="#a3be8c" /><rect x="-18" y="-228" width="36" height="22" rx="8" fill="#242933" />
-        <circle cx="-8" cy="-217" r="3.5" fill="#88c0d0" /><circle cx="8" cy="-217" r="3.5" fill="#88c0d0" /><path d="M-6 -198 h12" stroke="#2e3440" stroke-width="3" stroke-linecap="round" />
+        <rect x="-30" y="-238" width="60" height="48" rx="7" fill="#eceff4" /><path d="M-30 -231 q0 -7 7 -7 h46 q7 0 7 7 v4 h-60z" fill="#a3be8c" />
+        <rect x="-4" y="-222" width="27" height="10" rx="5" fill="#5e81ac" /><rect x="-23" y="-207" width="34" height="11" rx="5" fill="#a3be8c" />
         <g fill="#ebcb8b"><path d="M-42 -236 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z" /><path d="M42 -214 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z" /></g>
       </g>
 
@@ -81,20 +80,25 @@ const edges = layers.slice(0, -1).flatMap((from, l) =>
         <path d="M-7 -96 v15 M7 -96 v12" stroke="#eceff4" stroke-width="3" stroke-linecap="round" /><path d="M-13 -60 h26" stroke="#2e344066" stroke-width="4" stroke-linecap="round" />
         <g class="arms-up" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <path d="M-22 -88 L-47 -122 L-34 -172" stroke="#a283ac" stroke-width="13" /><path d="M22 -88 L47 -122 L34 -172" stroke="#6f86ad" stroke-width="13" />
-          <path d="M-34 -176 h1 M34 -176 h-1" stroke="#a9c3dc" stroke-width="15" />
+          <path d="M-34 -176 h1 M34 -176 h-1" stroke={skin} stroke-width="15" />
         </g>
         <g class="head">
-          <path d="M-35 -160 V-108 C-35 -101 -19 -96 0 -96 S35 -101 35 -108 V-160z" fill="url(#head)" />
-          <path d="M-35 -118 C-35 -111 -19 -106 0 -106 S35 -111 35 -118" fill="none" stroke="#4f6d8f" stroke-width="2.5" />
-          <ellipse cx="0" cy="-160" rx="35" ry="10" fill="#c3d6e8" />
-          <path d="M-38 -140 C-44 -186 44 -186 38 -140" fill="none" stroke="#1d2129" stroke-width="6" />
-          <rect x="-46" y="-149" width="14" height="28" rx="7" fill="#d08770" /><rect x="32" y="-149" width="14" height="28" rx="7" fill="#d08770" />
-          <path d="M-31 -147 H31 V-136 Q31 -124 19 -124 H13 Q5 -124 2 -134 H-2 Q-5 -124 -13 -124 H-19 Q-31 -124 -31 -136z" fill="url(#lens)" stroke="#eceff4" stroke-width="3" stroke-linejoin="round" />
-          <g class="eyes"><g class="pupils" fill="#88c0d0"><rect x="-20" y="-143" width="7" height="12" rx="3.5" /><rect x="13" y="-143" width="7" height="12" rx="3.5" /></g></g>
-          <path d="M-8 -114 q9 5 16 -2" fill="none" stroke="#242933" stroke-width="3" stroke-linecap="round" />
+          <rect x="-9" y="-106" width="18" height="14" rx="6" fill={skinShade} />
+          <circle cx="-29" cy="-126" r="7" fill={skinShade} /><circle cx="29" cy="-126" r="7" fill={skinShade} />
+          <path d="M-29 -146 H29 V-124 Q29 -99 0 -99 Q-29 -99 -29 -124z" fill={skin} />
+          <path d="M-29 -143 v13 q5 -3 5 -13z M29 -143 v13 q-5 -3 -5 -13z" fill="#2b2f3a" />
+          <path d="M-31 -143 C-33 -188 33 -188 31 -143z" fill="#bf616a" /><path d="M-15 -169 q-6 10 -6 20 M0 -173 v24 M15 -169 q6 10 6 20" fill="none" stroke="#a5505a" stroke-width="2.5" />
+          <rect x="-33" y="-151" width="66" height="11" rx="5.5" fill="#d08770" />
+          <path d="M-20 -137 q7 -4 13 0 M7 -137 q6 -4 13 0" fill="none" stroke="#2b2f3a" stroke-width="3" stroke-linecap="round" />
+          <g fill="#f5f7fa" stroke="#2b2f3a" stroke-width="2.8"><circle cx="-13" cy="-124" r="10" /><circle cx="13" cy="-124" r="10" /><path d="M-3 -125 q3 -2 6 0 M-23 -125 h-5 M23 -125 h5" fill="none" /></g>
+          <g class="eyes"><g class="pupils" fill="#2b2f3a"><circle cx="-13" cy="-123" r="4" /><circle cx="13" cy="-123" r="4" /></g></g>
+          <path d="M-1 -117 q4 4 -1 5" fill="none" stroke={skinShade} stroke-width="2.5" stroke-linecap="round" />
+          <path d="M-8 -109 q9 7 17 -1" fill="none" stroke="#2b2f3a" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M-35 -130 C-43 -190 43 -190 35 -130" fill="none" stroke="#1d2129" stroke-width="5" />
+          <rect x="-43" y="-138" width="13" height="25" rx="6.5" fill="#88c0d0" /><rect x="30" y="-138" width="13" height="25" rx="6.5" fill="#88c0d0" />
         </g>
         <g class="arm-think" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M-22 -86 L-36 -62 L-16 -56" stroke="#a283ac" stroke-width="13" /><path d="M23 -86 L40 -66 L18 -98" stroke="#6f86ad" stroke-width="13" /><path d="M15 -101 h1" stroke="#a9c3dc" stroke-width="15" />
+          <path d="M-22 -86 L-36 -62 L-16 -56" stroke="#a283ac" stroke-width="13" /><path d="M23 -86 L40 -66 L18 -98" stroke="#6f86ad" stroke-width="13" /><path d="M15 -101 h1" stroke={skin} stroke-width="15" />
         </g>
         <path d="M-46 -22 q6 7 14 7 H32 q8 0 14 -7" fill="none" stroke="#88c0d0" stroke-width="6" stroke-linecap="round" />
         <g class="wheel" style="transform-origin:-25px -6px"><circle cx="-25" cy="-6" r="6.5" fill="#ebcb8b" /><path d="M-29 -6 h8" stroke="#2e3440" stroke-width="2" /></g>
@@ -130,7 +134,7 @@ const edges = layers.slice(0, -1).flatMap((from, l) =>
   .dot { animation: dot 0.6s ease-in-out infinite alternate; }
   .wheel { animation: spin 0.5s linear infinite; }
   .head { transform-origin: 0 -98px; animation: nod 0.55s ease-in-out infinite alternate; }
-  .eyes { transform-origin: 0 -137px; animation: blink 4.3s infinite; }
+  .eyes { transform-origin: 0 -123px; animation: blink 4.3s infinite; }
   .pupils { transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform 0.12s ease-out; }
 
   /* The 20s ride: a stop every 20%. */
@@ -219,7 +223,7 @@ const edges = layers.slice(0, -1).flatMap((from, l) =>
       const box = pupils.getBoundingClientRect();
       const dx = e.clientX - (box.left + box.width / 2);
       const dy = e.clientY - (box.top + box.height / 2);
-      const reach = Math.min(5, Math.hypot(dx, dy) / 20) / (Math.hypot(dx, dy) || 1);
+      const reach = Math.min(4, Math.hypot(dx, dy) / 20) / (Math.hypot(dx, dy) || 1);
       pupils.style.setProperty("--look-x", `${dx * reach}px`);
       pupils.style.setProperty("--look-y", `${dy * reach * 0.6}px`);
     }, { passive: true });

@@ -22,7 +22,7 @@ Approved by Ken on 2026-12-22.
 - `npm run notebook -- file.py`: static marimo export plus a draft listing. Drafts are never built.
 - `/experience` and `/what-i-do` redirect to `/`; `/writing` and the old essay links redirect to `/research`.
 - Dark Nord only. Colors come from proplens `notebooks/paper.css` and `theme.py`.
-- Mascot: Ken as an engineer with a database for a head, on a skateboard. He thinks, then rides from ingestion to
+- Mascot: Ken as a person (beanie, glasses, headphones) on a skateboard, not a robot. He thinks, then rides from ingestion to
   platform, model and AI product, and what he holds up turns from messy data into a finished app. SVG and CSS, can be
   paused, and stays still under `prefers-reduced-motion`.
 - Type is small: 14px body, 24px page titles, one scale in `global.css`.
