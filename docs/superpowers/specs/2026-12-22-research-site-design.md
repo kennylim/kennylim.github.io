@@ -22,9 +22,10 @@ Approved by Ken on 2026-12-22.
 - `npm run notebook -- file.py`: static marimo export plus a draft listing. Drafts are never built.
 - `/experience` and `/what-i-do` redirect to `/`; `/writing` and the old essay links redirect to `/research`.
 - Dark Nord only. Colors come from proplens `notebooks/paper.css` and `theme.py`.
-- Mascot: a cartoon of Ken, drawn from his photo (the photo is not in the repo). He levitates cross-legged in a hoodie, tee
-  and jeans, eyes closed, from ingestion to platform, model and AI product, while the data orbiting him turns from messy
-  to a finished product. SVG and CSS, can be paused, and stays still under `prefers-reduced-motion`.
+- Mascot: a cartoon of Ken, drawn from his photo (the photo is not in the repo). He floats cross-legged in a plain hoodie
+  and jeans with a wrench, a pencil and a flask in orbit, and makes a product from his education: computer science is
+  the core, software engineering the body, AI research wakes it up. Then it launches. SVG and CSS, can be paused, and
+  stays still under `prefers-reduced-motion`.
 - Type is small: 14px body, 24px page titles, one scale in `global.css`.
 - First paper: https://doi.org/10.5281/zenodo.25429303
 - The two existing essays stay as drafts.

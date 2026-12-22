@@ -1,57 +1,35 @@
 ---
-// The three things that circle the mascot. It is drawn twice, behind and in front of him, and each copy shows only on
-// its half of the orbit. Every thing has four looks, one per stage: messy data, clean table, model, product.
+// The mascot's tools. They are drawn twice, behind and in front of him, and each copy shows only on its half of the orbit.
 interface Props { side: "back" | "front" }
 const { side } = Astro.props;
-const ink = "#2e3440";
 ---
-{[0, 1, 2].map((i) => (
-  <g class={`orbit-x o${i}`}><g class="orbit-y"><g class={side}>
-    <g class="look k1">
-      {i === 0 && <rect x="-10" y="-10" width="20" height="20" rx="3" fill="#bf616a" transform="rotate(-16)" />}
-      {i === 1 && <g><circle r="11" fill="#d08770" /><path d="M-4 -4 L4 4 M4 -4 L-4 4" stroke={ink} stroke-width="3" stroke-linecap="round" /></g>}
-      {i === 2 && <path d="M-12 9 L0 -12 L12 9z" fill="#ebcb8b" stroke="#ebcb8b" stroke-width="2" stroke-linejoin="round" />}
-    </g>
-    <g class="look k2">
-      <rect x="-13" y="-10" width="26" height="20" rx="3" fill="#88c0d0" /><path d="M-13 -3 H13 M-13 4 H13 M-4 -10 V10 M5 -10 V10" stroke={ink} stroke-width="2" />
-    </g>
-    <g class="look k3">
-      <path d="M-10 7 L0 -9 L10 7z" fill="none" stroke="#d8dee9" stroke-width="2.5" /><circle cx="-10" cy="7" r="5" fill="#b48ead" /><circle cx="10" cy="7" r="5" fill="#b48ead" /><circle cy="-9" r="5.5" fill="#ebcb8b" />
-    </g>
-    <g class="look k4">
-      {i === 0 && <g><path d="M-14 -10 H14 V6 H-4 L-10 12 V6 H-14z" fill="#a3be8c" stroke="#a3be8c" stroke-width="3" stroke-linejoin="round" /><path d="M-8 -5 H8 M-8 1 H2" stroke={ink} stroke-width="2.5" stroke-linecap="round" /></g>}
-      {i === 1 && <path d="M0 11 C-22 -4 -8 -16 0 -6 C8 -16 22 -4 0 11z" fill="#bf616a" />}
-      {i === 2 && <path d="M0 -14 L4 -5 L14 -4 L7 3 L9 13 L0 8 L-9 13 L-7 3 L-14 -4 L-4 -5z" fill="#ebcb8b" />}
-    </g>
-  </g></g></g>
-))}
+<g class="orbit-x o0"><g class="orbit-y"><g class={side}>
+  <g transform="rotate(20) scale(1.25)" fill="none" stroke="#d8dee9" stroke-linecap="round"><path d="M0 13 V-4" stroke-width="6" /><path d="M-6 -15 V-9 Q-6 -3 0 -3 Q6 -3 6 -9 V-15" stroke-width="5" /></g>
+</g></g></g>
+<g class="orbit-x o1"><g class="orbit-y"><g class={side}>
+  <g transform="rotate(32) scale(1.25)"><rect x="-4" y="-15" width="8" height="5" rx="1.5" fill="#bf616a" /><rect x="-4" y="-10" width="8" height="17" fill="#ebcb8b" /><path d="M-4 7 H4 L0 15z" fill="#efc09c" /><path d="M-1.6 11.8 H1.6 L0 15z" fill="#2e3440" /></g>
+</g></g></g>
+<g class="orbit-x o2"><g class="orbit-y"><g class={side}>
+  <g transform="scale(1.25)" stroke-linejoin="round" stroke-linecap="round"><path d="M-4 -13 V-4 L-11 9 Q-12 13 -8 13 H8 Q12 13 11 9 L4 -4 V-13z" fill="#434c5e" stroke="#d8dee9" stroke-width="2.5" /><path d="M-7.5 4 H7.5 L10 9.5 Q10.5 11.5 8 11.5 H-8 Q-10.5 11.5 -10 9.5z" fill="#a3be8c" /><path d="M-6 -13 H6" stroke="#d8dee9" stroke-width="3" /><circle cx="2" cy="0" r="1.6" fill="#a3be8c" /></g>
+</g></g></g>
 
 <style>
-  .orbit-x { animation: orbit-x 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
-  .orbit-y { animation: orbit-y 2.4s cubic-bezier(0.37, 0, 0.63, 1) -1.2s infinite alternate; }
-  .front { animation: front 4.8s step-end infinite; }
-  .back { opacity: 0; animation: back 4.8s step-end infinite; }
-  .o1, .o1 .front, .o1 .back { animation-delay: -1.6s; }
-  .o1 .orbit-y { animation-delay: -2.8s; }
-  .o2, .o2 .front, .o2 .back { animation-delay: -3.2s; }
-  .o2 .orbit-y { animation-delay: -4.4s; }
-  .look { opacity: 0; animation: look-1 20s infinite; }
-  .k2 { animation-name: look-2; }
-  .k3 { animation-name: look-3; }
-  .k4 { animation-name: look-4; }
-  @keyframes orbit-x { from { transform: translateX(-76px); } to { transform: translateX(76px); } }
-  @keyframes orbit-y { from { transform: translateY(-104px); } to { transform: translateY(-62px); } }
+  .orbit-x { animation: orbit-x 3.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+  .orbit-y { animation: orbit-y 3.6s cubic-bezier(0.37, 0, 0.63, 1) -1.8s infinite alternate; }
+  .front { animation: front 7.2s step-end infinite; }
+  .back { opacity: 0; animation: back 7.2s step-end infinite; }
+  .o1, .o1 .front, .o1 .back { animation-delay: -2.4s; }
+  .o1 .orbit-y { animation-delay: -4.2s; }
+  .o2, .o2 .front, .o2 .back { animation-delay: -4.8s; }
+  .o2 .orbit-y { animation-delay: -6.6s; }
+  @keyframes orbit-x { from { transform: translateX(-92px); } to { transform: translateX(92px); } }
+  @keyframes orbit-y { from { transform: translateY(-112px); } to { transform: translateY(-58px); } }
   @keyframes front { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
   @keyframes back { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
-  @keyframes look-1 { 0%, 20% { opacity: 0; transform: scale(0); } 22%, 40% { opacity: 1; transform: none; } 42%, 100% { opacity: 0; transform: scale(0); } }
-  @keyframes look-2 { 0%, 40% { opacity: 0; transform: scale(0); } 43%, 60% { opacity: 1; transform: none; } 62%, 100% { opacity: 0; transform: scale(0); } }
-  @keyframes look-3 { 0%, 60% { opacity: 0; transform: scale(0); } 63%, 79% { opacity: 1; transform: none; } 81%, 100% { opacity: 0; transform: scale(0); } }
-  @keyframes look-4 { 0%, 80% { opacity: 0; transform: scale(0); } 83%, 100% { opacity: 1; transform: none; } }
 
   @media (prefers-reduced-motion: reduce) {
-    .orbit-x { transform: translate(-68px, -120px); }
-    .o1 { transform: translate(50px, -150px); }
-    .o2 { transform: translate(-50px, -165px); }
-    .k4 { opacity: 1; }
+    .o0 { transform: translate(-88px, -100px); }
+    .o1 { transform: translate(-62px, -165px); }
+    .o2 { transform: translate(84px, -120px); }
   }
 </style>
