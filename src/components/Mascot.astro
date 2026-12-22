@@ -1,32 +1,23 @@
 ---
-// Ken, drawn from his photo: sits at his desk and codes. Raw data, a platform, a model and an app pop up. Then he looks up at you, waves, hops and winks, then gets back to work. One 10s
+// Ken, drawn from his photo: stands and codes on his laptop. Raw data, a platform, a model and an app pop up. Then he looks up at you, waves, hops and winks, then gets back to work. One 10s
 // loop, all in CSS; the script only runs the pause button.
 const skin = "#efc09c", skinShade = "#d59d7a", hoodie = "#a3be8c", hoodieShade = "#7f9c69";
 const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
 ---
 <figure class="mascot" id="mascot">
-  <svg viewBox="-104 -220 208 234" role="img" aria-label="Cartoon of Ken in a baseball cap, green hoodie, jeans and white sneakers. He sits in a mesh office chair at a desk, coding on a laptop, while raw data, a data platform, an AI model and an app pop up. Then he looks up at you, waves and winks.">
+  <svg viewBox="-104 -220 208 234" role="img" aria-label="Cartoon of Ken in a green hoodie, jeans and white sneakers. He stands coding on a laptop, while raw data, a data platform, an AI model and an app pop up. Then he looks up at you, waves and winks.">
     <defs>
       <radialGradient id="aura"><stop offset=".45" stop-color="#ebcb8b" stop-opacity=".5" /><stop offset="1" stop-color="#ebcb8b" stop-opacity="0" /></radialGradient>
       <radialGradient id="neon-glow"><stop offset="0" stop-color="#88f0ff" stop-opacity=".95" /><stop offset="1" stop-color="#88c0d0" stop-opacity="0" /></radialGradient>
     </defs>
     <ellipse class="glow" cx="0" cy="5" rx="58" ry="7" fill="url(#neon-glow)" />
     <g>
-      <!-- mesh office chair -->
-      <g class="chair" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M0 -40 V-8 M0 -8 L-50 3 M0 -8 L50 3 M0 -8 V4" fill="none" stroke="#7b88a1" stroke-width="6" />
-        <g fill="#aeb7c6"><circle cx="-51" cy="5" r="4.5" /><circle cx="51" cy="5" r="4.5" /><circle cy="6" r="4.5" /></g>
-        <path d="M-44 -118 Q-46 -128 -34 -129 Q0 -134 34 -129 Q46 -128 44 -118 L36 -74 Q46 -58 38 -42 H-38 Q-46 -58 -36 -74z" fill="#3b4252" stroke="#7b88a1" stroke-width="5" />
-        <path d="M-40 -112 H40 M-38 -102 H38 M-37 -92 H37 M-35 -82 H35 M-36 -72 H36 M-39 -62 H39 M-40 -52 H40" stroke="#616e88" stroke-width="1.6" />
-      </g>
       <g class="hop">
         <circle cx="0" cy="-138" r="58" fill="url(#aura)" />
-        <!-- bent legs, then a sneaker on each foot -->
-        <g fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 -46 L23 -38 L20 -12" stroke="#46608f" /><path d="M-12 -46 L-23 -38 L-20 -12" stroke="#5774a8" />
-        </g>
+        <!-- legs, then a sneaker on each foot -->
+        <path d="M13 -52 L15 -14" stroke="#46608f" stroke-width="20" /><path d="M-13 -52 L-15 -14" stroke="#5774a8" stroke-width="20" />
         {["", "scale(-1 1)"].map((side) => (
-          <g transform={`${side} translate(6 24)`} stroke-linecap="round">
+          <g transform={`${side} translate(0 24)`} stroke-linecap="round">
             <path d="M3 -24 V-37 Q3 -42 9 -41 Q15 -40 18 -37 L28 -33 Q38 -31 38 -24z" fill="#fff" />
             <path d="M29 -32.6 Q38 -31 38 -24 H29 Q27 -29 29 -32.6z" fill="#d8dee9" />
             <path d="M17 -32 l4 -4 M22 -30 l4 -4" stroke="#5e81ac" stroke-width="2" /><path d="M8 -34 l5 7" stroke="#d08770" stroke-width="3.5" />
@@ -48,8 +39,11 @@ const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
             <path d="M-46 -70 L-56 -96" stroke={hoodie} stroke-width="13" /><path d="M-62 -98 L-51 -102" stroke={hoodieShade} stroke-width="5" />
             <circle cx="-59" cy="-109" r="7.5" fill={skin} /><path d="M-64 -113 l-4 -7 M-60 -115 l-1 -9 M-55 -114 l3 -8 M-53 -108 l6 -3" stroke={skin} stroke-width="4.2" />
           </g></g>
-          <path d="M27 -90 L47 -70 L26 -58" stroke={hoodie} stroke-width="13" />
+          <path d="M27 -90 L47 -68 L37 -56" stroke={hoodie} stroke-width="13" /><path d="M39 -61 l-6 9" stroke={hoodieShade} stroke-width="5" />
         </g>
+        <rect x="-29" y="-79" width="58" height="35" rx="4" fill="#c4ccda" /><path d="M-33 -43 H33" stroke="#8d99ae" stroke-width="6" stroke-linecap="round" />
+        <path d={star} transform="translate(0 -61) scale(.8)" fill="#fff" />
+        <path d="M31 -55 h-5 M32 -49 h-6" stroke={skin} stroke-width="6" stroke-linecap="round" />
         <g transform="translate(0 -100) scale(1.12 1.06) translate(0 100)"><g class="head">
           <rect x="-10" y="-108" width="20" height="13" rx="6" fill={skinShade} />
           <path d="M-28 -141 q-10 -4 -9 8 q0 9 3 15 q4 6 7 -1z M28 -141 q10 -4 9 8 q0 9 -3 15 q-4 6 -7 -1z" fill={skinShade} />
@@ -59,11 +53,7 @@ const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
             <path d="M-19 -146 q6 -4 12 0 M7 -146 q6 -4 12 0" />
             <path class="wink" d="M7 -134 q6 5 12 0" />
           </g>
-          <!-- baseball cap -->
-            <path d="M-31 -154 C-33 -194 33 -194 31 -154 Q0 -164 -31 -154z" fill="#d08770" />
-            <path d="M-13 -159 Q-13 -176 0 -184 Q13 -176 13 -159" fill="none" stroke="#b4694f" stroke-width="1.8" /><circle cy="-184" r="2.8" fill="#b4694f" />
-            <path d={star} transform="translate(0 -170) scale(.7)" fill="#fff" />
-            <path d="M-35 -153 Q0 -171 35 -153 Q18 -150 0 -151 T-35 -153z" fill="#b4694f" />
+          <path d="M-18 -166 q7 -7 17 -7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6" />
             <g class="eyes">
               <g class="blink"><circle cx="-13" cy="-134" r="4.6" fill="#242933" /><circle cx="-11.3" cy="-135.7" r="1.5" fill="#fff" /></g>
               <g class="blink open"><circle cx="13" cy="-134" r="4.6" fill="#242933" /><circle cx="14.7" cy="-135.7" r="1.5" fill="#fff" /></g>
@@ -72,12 +62,6 @@ const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
           <path d="M-8 -116 q8 10 16 0" fill="none" stroke="#a04f4c" stroke-width="2.8" stroke-linecap="round" />
         </g></g>
       </g></g>
-      <!-- desk and laptop -->
-      <path d="M-84 -36 L-90 6 M84 -36 L90 6" stroke="#8a6a52" stroke-width="7" stroke-linecap="round" />
-      <rect x="-98" y="-42" width="196" height="9" rx="4" fill="#c79a74" />
-      <rect x="-29" y="-80" width="58" height="35" rx="4" fill="#c4ccda" /><path d="M-33 -44 H33" stroke="#8d99ae" stroke-width="5" stroke-linecap="round" />
-      <path d={star} transform="translate(0 -62) scale(.8)" fill="#fff" />
-
       <!-- what he builds, in order: raw data, platform, model, app -->
       <g transform="translate(-82 -88)"><g class="made m1"><rect x="-13" y="-11" width="11" height="11" rx="2" fill="#bf616a" transform="rotate(-14)" /><circle cx="8" cy="-7" r="5.5" fill="#ebcb8b" /><path d="M-7 12 L0 1 L7 12z" fill="#88c0d0" /></g></g>
       <g transform="translate(82 -88)"><g class="made m2" stroke="#2e3440" stroke-width="2"><path d="M-13 -10 V10 A13 5 0 0 0 13 10 V-10" fill="#88c0d0" /><ellipse cy="-10" rx="13" ry="5" fill="#8fbcbb" /><path d="M-13 0 A13 5 0 0 0 13 0" fill="none" /></g></g>
@@ -99,7 +83,6 @@ const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
   button:hover { color: var(--color-ink); }
 
   .glow { transform-origin: 0 5px; animation: glow 10s ease-in-out infinite; }
-  .chair { transform-origin: 0 6px; animation: chair 10s ease-in-out infinite; }
   .hop { transform-origin: 0 5px; animation: hop 10s ease-in-out infinite; }
   .head { transform-origin: 0 -100px; animation: head 10s ease-in-out infinite; }
   .eyes { animation: eyes 10s ease-in-out infinite; }
@@ -122,8 +105,13 @@ const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
   @keyframes blink { 0%, 92%, 100% { transform: none; } 96% { transform: scaleY(0.1); } }
   @keyframes open { 0% { opacity: 1; } 70% { opacity: 0; } 80%, 100% { opacity: 1; } }
   @keyframes wink { 0% { opacity: 0; } 70% { opacity: 1; } 80%, 100% { opacity: 0; } }
-  @keyframes hop { 0%, 54%, 71%, 100% { transform: none; } 57%, 67% { transform: scale(1.04, 0.95); } 62% { transform: translateY(-9px); } }
-  @keyframes chair { 0%, 54%, 71%, 100% { transform: none; } 57%, 67% { transform: scaleY(0.95); } 62% { transform: scaleY(1.02); } }
+  @keyframes hop {
+    0%, 12%, 24%, 36%, 48%, 54%, 71%, 94%, 100% { transform: none; }
+    6%, 30% { transform: scale(1.015, 0.97) rotate(-1.5deg); }
+    18%, 42% { transform: scale(1.015, 0.97) rotate(1.5deg); }
+    57%, 67% { transform: scale(1.05, 0.93); }
+    62% { transform: translateY(-15px) scale(0.98, 1.03); }
+  }
   @keyframes glow { 0%, 57%, 67%, 100% { transform: none; } 62% { opacity: 0.5; transform: scaleX(0.7); } }
   @keyframes made { 0% { opacity: 0; transform: translateY(14px) scale(0.2); } 3% { opacity: 1; transform: scale(1.15); } 5% { transform: none; } 14% { opacity: 1; transform: translateY(-14px); } 19%, 100% { opacity: 0; transform: translateY(-34px); } }
   @keyframes sparkles { 0%, 68% { opacity: 0; transform: scale(0.5); } 73%, 80% { opacity: 1; transform: none; } 87%, 100% { opacity: 0; transform: scale(1.1); } }
