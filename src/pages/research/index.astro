@@ -5,7 +5,7 @@ import { categories, categoryNames } from "../../lib/categories";
 import { published } from "../../lib/research";
 const entries = await published();
 ---
-<Layout title="Writing | Ken Lim" description="Research papers and technical blog posts by Ken Lim.">
+<Layout title="Writing | Ken Lim" description="Research papers and technical notes by Ken Lim.">
   <h1 class="font-serif text-2xl font-medium text-ink">Writing</h1>
   {categoryNames.map((name) => {
     const works = entries.filter((e) => e.data.type === name);
