@@ -1,6 +1,6 @@
 # kenlim.site
 
-Personal site + blog: **Astro 7 (TypeScript, strict) + Tailwind v4**, fully static, built for GitHub Pages. Two pages: About (`/` — bio, what I do, full experience) and Writing (`/writing`).
+Personal site + blog: **Astro 7 (TypeScript, strict) + Tailwind v4**, fully static, built for GitHub Pages. Two pages: About (`/`) and Research (`/research`: papers, posts and marimo notebooks in one list). Dark Nord theme only.
 
 **Code location:** `/Users/kenlim/dev/kenlim-site` on your Mac.
 
@@ -10,6 +10,7 @@ Personal site + blog: **Astro 7 (TypeScript, strict) + Tailwind v4**, fully stat
 cd ~/dev/kenlim-site
 npm run dev --port 4321 --background   # local preview (astro dev status/stop/logs to manage)
 npm run build                          # static output in dist/
+npm test                               # exporter, citation and build checks (also run before each deploy)
 ```
 
 ## Publish a new post
@@ -18,7 +19,17 @@ npm run build                          # static output in dist/
 npm run post -- "The title of my piece"
 ```
 
-That creates `src/content/blog/<slug>.mdx` from the template with today's date, in **draft mode** (hidden from the site). Write it, set `draft: false`, push (below). MDX notes: tables are plain markdown; avoid a raw `<` character (write "under" instead); reusable diagrams are components — `PhaseDiagram`, `EvolutionTimeline`, `StartupStackDiagram`, `FlowDiagram` — see `src/content/blog/_template.mdx` for usage.
+That creates `src/content/research/<slug>.mdx` from the template with today's date, in **draft mode** (hidden from the site). Write it, set `draft: false`, push (below). MDX notes: tables are plain markdown; avoid a raw `<` character (write "under" instead); reusable diagrams are components — `PhaseDiagram`, `EvolutionTimeline`, `StartupStackDiagram` — see `src/content/research/_template.mdx` for usage.
+
+Optional fields in the entry: `type` (`paper`, `post` or `notebook`), `authors`, `abstract`, `pdf` (put the file in `public/papers/` and write `/papers/x.pdf`), `code` (a URL).
+
+## Publish a marimo notebook
+
+```bash
+npm run notebook -- ~/path/to/notebook.py          # add --code to show the Python too
+```
+
+This runs the notebook, saves a static page in `src/content/notebooks/`, and creates a draft entry in `src/content/research/`. Edit the entry, set `draft: false`, then deploy. Run it again to refresh the page; your entry is kept. Everything the notebook displays becomes public, and drafts are visible in this public repo even though the site does not show them.
 
 Then deploy:
 
@@ -36,8 +47,8 @@ Optional custom domain (`kennylim.com`): add a `CNAME` file with the domain and 
 
 ## Edit copy
 
-- About page (bio + experience): `src/pages/index.astro`
-- What-I-do diagram copy: `src/components/FlowDiagram.astro`
-- Layout, nav, theme: `src/layouts/Layout.astro`
+- About page: `src/pages/index.astro`
+- Mascot: `src/components/Mascot.astro` (to remove it, delete the file and its two lines in `index.astro`)
+- Layout and nav: `src/layouts/Layout.astro`; colors: `src/styles/global.css`
 - Diagrams: `src/components/*.astro`
-- Posts: `src/content/blog/`
+- Posts: `src/content/research/`

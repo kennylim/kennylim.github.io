@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props { entry: CollectionEntry<"research"> }
+const { id, data } = Astro.props.entry;
+const links = [
+  { label: "PDF", href: data.pdf },
+  { label: "Code", href: data.code },
+  { label: "Notebook", href: data.type === "notebook" ? `/research/${id}/notebook.html` : undefined },
+].filter((l) => l.href);
+---
+{links.length > 0 && (
+  <p class="mt-2 flex gap-4 text-sm">
+    {links.map((l) => <a href={l.href} class="text-frost underline decoration-rule underline-offset-4 hover:decoration-frost">{l.label}</a>)}
+  </p>
+)}

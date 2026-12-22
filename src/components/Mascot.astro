@@ -1,0 +1,146 @@
+---
+// Ken as a database: swallows messy data, cleans it, and a tiny AI pops out. One 12s loop, all in CSS;
+// the script only moves the pupils and runs the pause button.
+const junk = ["NULL", "N/A", "final_v2.csv", "13/32/26"];
+---
+<figure class="mascot" id="mascot">
+  <svg viewBox="0 0 520 270" role="img" aria-label="Cartoon of Ken as a database in glasses, typing on a laptop. Messy data drops into his head and a tiny AI robot pops out beside him.">
+    <line x1="30" y1="246" x2="490" y2="246" stroke="#4c566a" stroke-width="3" stroke-linecap="round" />
+
+    <!-- the AI, hiding behind the desk edge until the data is clean -->
+    <clipPath id="above-desk"><rect x="360" y="0" width="160" height="244.5" /></clipPath>
+    <g clip-path="url(#above-desk)">
+      <g class="bot">
+        <line x1="425" y1="176" x2="425" y2="164" stroke="#d8dee9" stroke-width="3" />
+        <circle cx="425" cy="161" r="5" fill="#ebcb8b" />
+        <path class="wave" d="M449 222 L467 206" stroke="#a3be8c" stroke-width="7" stroke-linecap="round" />
+        <path d="M401 222 L389 234" stroke="#a3be8c" stroke-width="7" stroke-linecap="round" />
+        <rect x="399" y="176" width="52" height="36" rx="10" fill="#a3be8c" />
+        <rect x="406" y="183" width="38" height="21" rx="7" fill="#2e3440" />
+        <circle cx="417" cy="192" r="3.2" fill="#88c0d0" /><circle cx="433" cy="192" r="3.2" fill="#88c0d0" />
+        <path d="M420 198 q5 4 10 0" stroke="#88c0d0" stroke-width="2" fill="none" stroke-linecap="round" />
+        <rect x="405" y="215" width="40" height="32" rx="8" fill="#8fb078" />
+      </g>
+    </g>
+
+    <g class="ken">
+      <!-- open top, then the junk, then the body in front so the junk drops inside -->
+      <ellipse cx="240" cy="92" rx="68" ry="19" fill="#4f6d8f" />
+      {junk.map((text, i) => (
+        <g class="junk" style={`animation-delay:${i * 1.3}s`}>
+          <rect x={240 - text.length * 4.4 - 7} y="74" width={text.length * 8.8 + 14} height="24" rx="5" fill={["#bf616a", "#d08770", "#ebcb8b", "#b48ead"][i]} />
+          <text x="240" y="91" text-anchor="middle" font-size="14" fill="#242933">{text}</text>
+        </g>
+      ))}
+      <path d="M172 92 v128 c0 12 30 21 68 21 s68 -9 68 -21 v-128 c0 11 -30 19 -68 19 s-68 -8 -68 -19z" fill="#81a1c1" />
+      <path d="M172 92 c0 11 30 19 68 19 s68 -8 68 -19" fill="none" stroke="#a9c3dc" stroke-width="4" />
+      <path d="M172 178 c0 11 30 19 68 19 s68 -8 68 -19" fill="none" stroke="#6787a8" stroke-width="3" />
+
+      <g fill="#eceff4" stroke="#2e3440" stroke-width="4">
+        <circle cx="217" cy="144" r="18" /><circle cx="263" cy="144" r="18" />
+        <path d="M235 142 q5 -4 10 0 M199 141 L174 134 M281 141 L306 134" fill="none" />
+      </g>
+      <g class="eyes" fill="#2e3440">
+        <g class="pupils"><circle cx="217" cy="146" r="6.5" /><circle cx="263" cy="146" r="6.5" /></g>
+      </g>
+      <ellipse class="mouth" cx="240" cy="172" rx="8" ry="4" fill="#2e3440" />
+    </g>
+
+    <!-- laptop, seen from behind, with hands that never stop typing -->
+    <path d="M178 194 h124 a7 7 0 0 1 7 7 l5 43 h-148 l5 -43 a7 7 0 0 1 7 -7z" fill="#3b4252" stroke="#616e88" stroke-width="2.5" />
+    <text x="240" y="225" text-anchor="middle" font-size="15" fill="#88c0d0">SELECT *</text>
+    <ellipse class="hand" cx="160" cy="236" rx="13" ry="9" fill="#a9c3dc" />
+    <ellipse class="hand right" cx="320" cy="236" rx="13" ry="9" fill="#a9c3dc" />
+
+    <!-- coffee -->
+    <path d="M92 214 h30 v23 a8 8 0 0 1 -8 8 h-14 a8 8 0 0 1 -8 -8z M92 219 h-6 a6 6 0 0 0 0 15 h6" fill="#d08770" stroke="#d08770" stroke-width="3" fill-rule="evenodd" />
+    <path class="steam" d="M101 206 q-5 -7 0 -13 t0 -13 M113 206 q-5 -7 0 -13 t0 -13" stroke="#7b88a1" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+    <g class="say one"><text x="330" y="112">cleaning data…</text></g>
+    <g class="say two"><text x="330" y="112">still cleaning data…</text></g>
+    <g class="say three"><text x="425" y="142" text-anchor="middle">hi, I'm the AI part</text></g>
+  </svg>
+  <button type="button" id="mascot-pause">Pause animation</button>
+</figure>
+
+<style>
+  .mascot { position: relative; max-width: 34rem; margin: 0 auto; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-mono); }
+  .say text { fill: var(--color-ink); font-size: 15px; }
+  button { display: block; margin: 0.25rem 0 0 auto; font-size: 0.8125rem; color: var(--color-muted); cursor: pointer; }
+  button:hover { color: var(--color-ink); }
+
+  .junk { opacity: 0; animation: drop 12s ease-in infinite both; }
+  .ken { transform-origin: 240px 241px; animation: digest 12s ease-in-out infinite; }
+  .bot { animation: pop 12s ease-out infinite both; }
+  .wave { transform-origin: 449px 222px; animation: wave 0.5s ease-in-out infinite alternate; }
+  .hand { animation: type 0.22s ease-in-out infinite alternate; }
+  .hand.right { animation-delay: -0.17s; }
+  .steam { animation: steam 2.4s ease-in-out infinite alternate; }
+  .eyes { transform-origin: 240px 146px; animation: blink 4.3s infinite; }
+  .pupils { transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform 0.12s ease-out; }
+  .mouth { transform-origin: 240px 172px; animation: chew 0.6s ease-in-out infinite alternate; }
+  .say { opacity: 0; animation-duration: 12s; animation-timing-function: linear; animation-iteration-count: infinite; animation-fill-mode: both; }
+  .one { animation-name: say-one; }
+  .two { animation-name: say-two; }
+  .three { animation-name: say-three; }
+
+  @keyframes drop {
+    0% { opacity: 0; transform: translateY(-78px) rotate(-6deg); }
+    3% { opacity: 1; }
+    10% { opacity: 1; transform: translateY(-40px) rotate(4deg); }
+    16% { opacity: 1; transform: translateY(42px); }
+    17%, 100% { opacity: 0; transform: translateY(42px); }
+  }
+  @keyframes digest {
+    0%, 50%, 66%, 100% { transform: none; }
+    52%, 56%, 60% { transform: scale(1.05, 0.94) rotate(-1.5deg); }
+    54%, 58%, 62% { transform: scale(0.96, 1.05) rotate(1.5deg); }
+  }
+  @keyframes pop {
+    0%, 64% { transform: translateY(95px); }
+    68% { transform: translateY(-8px); }
+    71%, 95% { transform: none; }
+    99%, 100% { transform: translateY(95px); }
+  }
+  @keyframes wave { to { transform: rotate(-38deg); } }
+  @keyframes type { to { transform: translateY(-6px); } }
+  @keyframes steam { from { opacity: 0.35; } to { opacity: 0.9; transform: translateY(-4px); } }
+  @keyframes blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(0.1); } }
+  @keyframes chew { to { transform: scale(1.25, 0.5); } }
+  @keyframes say-one { 0%, 2% { opacity: 0; } 4%, 34% { opacity: 1; } 36%, 100% { opacity: 0; } }
+  @keyframes say-two { 0%, 37% { opacity: 0; } 39%, 63% { opacity: 1; } 65%, 100% { opacity: 0; } }
+  @keyframes say-three { 0%, 69% { opacity: 0; } 72%, 94% { opacity: 1; } 96%, 100% { opacity: 0; } }
+
+  .paused :global(*) { animation-play-state: paused !important; }
+
+  /* Still picture: the finished joke, no pause button. */
+  @media (prefers-reduced-motion: reduce) {
+    svg * { animation: none !important; transition: none !important; }
+    .three { opacity: 1; }
+    button { display: none; }
+  }
+</style>
+
+<script>
+  const mascot = document.getElementById("mascot")!;
+  const pupils = mascot.querySelector<SVGGElement>(".pupils")!;
+  const button = document.getElementById("mascot-pause")!;
+
+  button.addEventListener("click", () => {
+    const paused = mascot.classList.toggle("paused");
+    button.textContent = paused ? "Play animation" : "Pause animation";
+  });
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    addEventListener("pointermove", (e) => {
+      if (mascot.classList.contains("paused")) return;
+      const box = pupils.getBoundingClientRect();
+      const dx = e.clientX - (box.left + box.width / 2);
+      const dy = e.clientY - (box.top + box.height / 2);
+      const reach = Math.min(8, Math.hypot(dx, dy) / 20) / (Math.hypot(dx, dy) || 1);
+      pupils.style.setProperty("--look-x", `${dx * reach}px`);
+      pupils.style.setProperty("--look-y", `${dy * reach}px`);
+    }, { passive: true });
+  }
+</script>

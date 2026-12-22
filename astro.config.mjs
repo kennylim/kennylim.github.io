@@ -9,6 +9,17 @@ import mdx from "@astrojs/mdx";
 export default defineConfig({
   site: "https://kennylim.com",
 
+  // Pages removed in the 2026-12 redesign keep working for old links.
+  redirects: {
+    "/experience": "/",
+    "/what-i-do": "/",
+    "/writing": "/research/",
+    "/writing/the-2026-data-ai-stack": "/research/",
+    "/writing/evolution-of-data-architectures": "/research/",
+  },
+
+  markdown: { shikiConfig: { theme: "nord" } },
+
   vite: {
     plugins: [tailwindcss()]
   },

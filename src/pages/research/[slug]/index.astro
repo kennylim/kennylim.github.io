@@ -1,0 +1,76 @@
+---
+import { render } from "astro:content";
+import Layout from "../../../layouts/Layout.astro";
+import TypeTag from "../../../components/TypeTag.astro";
+import WorkLinks from "../../../components/WorkLinks.astro";
+import { bibtex } from "../../../lib/bibtex";
+import { published } from "../../../lib/research";
+export async function getStaticPaths() {
+  return (await published()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { data, id } = entry;
+const { Content, headings } = await render(entry);
+const sections = headings.filter((h) => h.depth === 2);
+const citation = bibtex({ slug: id, title: data.title, authors: data.authors, date: data.date, url: new URL(`/research/${id}/`, Astro.site).href });
+---
+<Layout title={`${data.title} | Ken Lim`} description={data.description}>
+  <article>
+    <p class="flex items-center gap-3 text-sm text-muted">
+      <TypeTag type={data.type} />
+      <time datetime={data.date.toISOString().slice(0, 10)}>{data.date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time>
+    </p>
+    <h1 class="mt-3 text-balance font-serif text-3xl font-medium leading-tight text-ink">{data.title}</h1>
+    <p class="mt-3 text-[15px] text-muted">{data.authors.join(", ")}</p>
+    <WorkLinks entry={entry} />
+
+    {data.abstract && (
+      <section class="mt-8 rounded-lg bg-panel px-5 py-4">
+        <h2 class="font-serif text-lg font-medium text-ink">Abstract</h2>
+        <p class="mt-1.5 text-[15px] leading-relaxed">{data.abstract}</p>
+      </section>
+    )}
+
+    {sections.length > 2 && (
+      <nav aria-label="Contents" class="mt-8 text-[15px]">
+        <h2 class="font-serif text-lg font-medium text-ink">Contents</h2>
+        <ul class="mt-2 space-y-1.5">
+          {sections.map((h) => <li><a href={`#${h.slug}`} class="text-frost hover:underline">{h.text}</a></li>)}
+        </ul>
+      </nav>
+    )}
+
+    <div class="prose mt-10 max-w-none">
+      <Content />
+    </div>
+
+    {data.type === "notebook" && (
+      <iframe
+        src={`/research/${id}/notebook.html`}
+        title={`Notebook: ${data.title}`}
+        class="mt-8 h-[85vh] w-full rounded-lg border border-rule bg-paper lg:-mx-24 lg:w-[calc(100%+12rem)]"
+        loading="lazy"
+      ></iframe>
+    )}
+
+    <section class="mt-14 border-t border-rule pt-8">
+      <div class="flex items-baseline justify-between">
+        <h2 class="font-serif text-xl font-medium text-ink">Cite this work</h2>
+        <button id="copy" type="button" class="cursor-pointer text-sm text-frost hover:underline" aria-live="polite">Copy BibTeX</button>
+      </div>
+      <pre id="bibtex" tabindex="0" class="mt-3 overflow-x-auto rounded-lg bg-[#242933] p-4 font-mono text-[13px] leading-relaxed">{citation}</pre>
+    </section>
+  </article>
+</Layout>
+<script>
+  const button = document.getElementById("copy")!;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("bibtex")!.textContent!);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed, select the text";
+    }
+    setTimeout(() => (button.textContent = "Copy BibTeX"), 2000);
+  });
+</script>

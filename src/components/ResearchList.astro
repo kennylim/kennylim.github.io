@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from "astro:content";
+import TypeTag from "./TypeTag.astro";
+import WorkLinks from "./WorkLinks.astro";
+interface Props { entries: CollectionEntry<"research">[] }
+const { entries } = Astro.props;
+---
+<ul class="divide-y divide-rule">
+  {entries.map((e) => (
+    <li class="py-6 first:pt-0">
+      <p class="flex items-center gap-3 text-sm text-muted">
+        <TypeTag type={e.data.type} />
+        <time datetime={e.data.date.toISOString().slice(0, 10)}>{e.data.date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })}</time>
+      </p>
+      <h3 class="mt-2 font-serif text-xl font-medium leading-snug text-ink">
+        <a href={`/research/${e.id}/`} class="hover:text-frost">{e.data.title}</a>
+      </h3>
+      <p class="mt-1.5 text-[15px] leading-relaxed">{e.data.description}</p>
+      <WorkLinks entry={e} />
+    </li>
+  ))}
+</ul>

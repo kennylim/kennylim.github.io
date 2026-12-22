@@ -1,71 +1,85 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* class-based dark mode (the theme toggle sets .dark on <html>) */
+/* Dark only: <html> always carries .dark, which the diagram components' dark: classes rely on. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Nord, with the same values as the marimo notebooks (proplens notebooks/paper.css). */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-displaymono: "Fragment Mono", "JetBrains Mono", ui-monospace, monospace;
-  --font-display: "Inter", var(--font-sans);
-  --font-logo: "Inter", var(--font-sans);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* monochrome re-map of the stone scale (typesafe.ai style) */
-  --color-stone-50: #faf8f2;
-  --color-stone-100: #f3f0e7;
-  --color-stone-200: #e6e1d3;
-  --color-stone-300: #d5cfbe;
-  --color-stone-400: #9a9a9a;
-  --color-stone-500: #767676;
-  --color-stone-600: #555555;
-  --color-stone-700: #3f3f3f;
-  --color-stone-800: #272727;
-  --color-stone-900: #29261f;
-  --color-stone-950: #0b0b0b;
+  --color-paper: #2e3440;
+  --color-panel: #3b4252;
+  --color-rule: #4c566a;
+  --color-ink: #f5f7fa;
+  --color-soft: #e5e9f0;
+  --color-muted: #c4ccda;
+  --color-frost: #88c0d0;
+  --color-green: #a3be8c;
+  --color-yellow: #ebcb8b;
+  --color-purple: #cab5c9;
+
+  /* The diagrams use Tailwind's stone and zinc scales; map both onto Nord. */
+  --color-stone-50: #f5f7fa;
+  --color-stone-100: #eceff4;
+  --color-stone-200: #e5e9f0;
+  --color-stone-300: #d8dee9;
+  --color-stone-400: #c4ccda;
+  --color-stone-500: #b4bccc;
+  --color-stone-600: #7b88a1;
+  --color-stone-700: #616e88;
+  --color-stone-800: #4c566a;
+  --color-stone-900: #3b4252;
+  --color-stone-950: #2e3440;
+  --color-zinc-900: #3b4252;
+  --color-zinc-950: #353c4a;
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-frost);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
 
-/* the A4 sheet: square edges on mobile, deckled top hint */
-.sheet {
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.6) inset,
-    0 2px 8px rgba(0, 0, 0, 0.06),
-    0 24px 48px -16px rgba(0, 0, 0, 0.18);
+.prose {
+  --tw-prose-body: var(--color-soft);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-lead: var(--color-soft);
+  --tw-prose-links: var(--color-frost);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-counters: var(--color-muted);
+  --tw-prose-bullets: #7b88a1;
+  --tw-prose-hr: var(--color-rule);
+  --tw-prose-quotes: var(--color-soft);
+  --tw-prose-quote-borders: #5e81ac;
+  --tw-prose-captions: var(--color-muted);
+  --tw-prose-code: var(--color-frost);
+  --tw-prose-pre-code: var(--color-ink);
+  --tw-prose-pre-bg: #242933;
+  --tw-prose-th-borders: #616e88;
+  --tw-prose-td-borders: var(--color-rule);
 }
-.dark .sheet {
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.04) inset,
-    0 24px 48px -16px rgba(0, 0, 0, 0.6);
+.prose :is(h2, h3) {
+  font-family: var(--font-serif);
+  font-weight: 500;
 }
+
+/* Phones: wide tables scroll on their own and long links wrap, so the page never scrolls sideways. */
+.prose { overflow-wrap: break-word; }
+.prose table { display: block; overflow-x: auto; }
+
+/* Shiki's nord comments are under 3:1 on the page; this is the notebooks' comment color. */
+.astro-code { background-color: #242933 !important; }
+.astro-code span[style*="#616E88" i] { color: #97a2b9 !important; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-}
-
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-}
-[data-reveal].revealed { opacity: 1; transform: none; }
-.stagger > * { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
-.stagger.revealed > * { opacity: 1; transform: none; }
-.stagger.revealed > *:nth-child(2) { transition-delay: 80ms; }
-.stagger.revealed > *:nth-child(3) { transition-delay: 160ms; }
-.stagger.revealed > *:nth-child(4) { transition-delay: 240ms; }
-.stagger.revealed > *:nth-child(5) { transition-delay: 320ms; }
-.stagger.revealed > *:nth-child(6) { transition-delay: 400ms; }
-
-.marquee { overflow: hidden; white-space: nowrap; }
-.marquee-track { display: inline-block; animation: marquee 36s linear infinite; }
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal], .stagger > * { opacity: 1; transform: none; transition: none; }
-  .marquee-track { animation: none; }
 }
