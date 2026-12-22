@@ -1,11 +1,11 @@
 ---
 // Ken, drawn from his photo: floats calmly, does a flip, then opens one eye and winks. One 9s loop, all in CSS; the
 // script only runs the pause button.
-const skin = "#efc09c", skinShade = "#d59d7a", hoodie = "#8fa3c4", hoodieShade = "#7488ab";
+const skin = "#efc09c", skinShade = "#d59d7a", hoodie = "#a3be8c", hoodieShade = "#7f9c69";
 const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
 ---
 <figure class="mascot" id="mascot">
-  <svg viewBox="-100 -224 200 236" role="img" aria-label="Cartoon of Ken in a plain hoodie and jeans, floating cross-legged with a peaceful smile. He does a flip and winks.">
+  <svg viewBox="-100 -224 200 236" role="img" aria-label="Cartoon of Ken in a green hoodie, jeans and white sneakers, floating cross-legged with a peaceful smile. He does a flip and winks.">
     <defs>
       <radialGradient id="aura"><stop offset=".45" stop-color="#ebcb8b" stop-opacity=".5" /><stop offset="1" stop-color="#ebcb8b" stop-opacity="0" /></radialGradient>
       <radialGradient id="neon-glow"><stop offset="0" stop-color="#88f0ff" stop-opacity=".95" /><stop offset="1" stop-color="#88c0d0" stop-opacity="0" /></radialGradient>
@@ -14,20 +14,32 @@ const star = "M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z";
     <g class="hover">
       <g class="flip">
         <circle cx="0" cy="-138" r="58" fill="url(#aura)" />
-        <!-- crossed legs and sneakers -->
-        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 -58 L48 -47 L-6 -36" stroke="#46608f" stroke-width="19" /><path d="M-8 -36 h-9" stroke="#eceff4" stroke-width="14" />
-          <path d="M-15 -58 L-48 -47 L6 -34" stroke="#5774a8" stroke-width="19" /><path d="M9 -33 h10" stroke="#fff" stroke-width="14" /><path d="M8 -27 h13" stroke="#d08770" stroke-width="2.5" />
+        <!-- crossed legs, then a sneaker on each foot -->
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="19">
+          <path d="M15 -58 L48 -47 L-6 -36" stroke="#46608f" /><path d="M-15 -58 L-48 -47 L6 -36" stroke="#5774a8" />
         </g>
-        <!-- plain hoodie -->
-        <path d="M-24 -52 L-32 -84 Q-34 -102 -15 -103 H15 Q34 -102 32 -84 L24 -52 Q23 -47 18 -47 H-18 Q-23 -47 -24 -52z" fill={hoodie} />
-        <path d="M-25 -99 C-26 -119 26 -119 25 -99 Q14 -86 0 -86 T-25 -99z" fill={hoodieShade} />
+        {["", "scale(-1 1)"].map((side) => (
+          <g transform={side} stroke-linecap="round">
+            <path d="M3 -24 V-37 Q3 -42 9 -41 Q15 -40 18 -37 L28 -33 Q38 -31 38 -24z" fill="#fff" />
+            <path d="M29 -32.6 Q38 -31 38 -24 H29 Q27 -29 29 -32.6z" fill="#d8dee9" />
+            <path d="M17 -32 l4 -4 M22 -30 l4 -4" stroke="#5e81ac" stroke-width="2" /><path d="M8 -34 l5 7" stroke="#d08770" stroke-width="3.5" />
+            <path d="M5 -22 H37" stroke="#d08770" stroke-width="5" />
+          </g>
+        ))}
+        <!-- hoodie: hood behind the neck, body, ribbed hem, pocket, collar, strings -->
+        <path d="M-40 -100 C-44 -126 44 -126 40 -100 Q30 -84 0 -84 T-40 -100z" fill={hoodieShade} />
+        <path d="M-24 -54 L-33 -84 Q-35 -102 -15 -103 H15 Q35 -102 33 -84 L24 -54z" fill={hoodie} />
+        <rect x="-25" y="-56" width="50" height="9" rx="4" fill={hoodieShade} />
+        <path d="M-12 -74 H12 L18 -58 H-18z" fill="none" stroke={hoodieShade} stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M-27 -101 Q-16 -88 0 -86 Q16 -88 27 -101" fill="none" stroke={hoodieShade} stroke-width="7" stroke-linecap="round" />
+        <path d="M-7 -86 v11 M7 -86 v11" stroke="#fff" stroke-width="2.4" stroke-linecap="round" />
         <!-- arms resting on the knees, thumb to finger -->
         <g fill="none" stroke-linecap="round" stroke-linejoin="round">
           <path d="M-27 -90 L-45 -70 L-47 -58" stroke={hoodie} stroke-width="13" /><path d="M27 -90 L45 -70 L47 -58" stroke={hoodie} stroke-width="13" />
+          <path d="M-52 -61 h10 M42 -61 h10" stroke={hoodieShade} stroke-width="5" />
           <g stroke={skin}><path d="M-48 -55 h1 M48 -55 h-1" stroke-width="13" /><path d="M-53 -56 a5 5 0 1 0 -6 6 M53 -56 a5 5 0 1 1 6 6" stroke-width="3.5" /></g>
         </g>
-        <g transform="translate(0 -100) scale(1.22 1.14) translate(0 100)"><g class="head">
+        <g transform="translate(0 -100) scale(1.12 1.06) translate(0 100)"><g class="head">
           <rect x="-10" y="-108" width="20" height="13" rx="6" fill={skinShade} />
           <path d="M-28 -141 q-10 -4 -9 8 q0 9 3 15 q4 6 7 -1z M28 -141 q10 -4 9 8 q0 9 -3 15 q-4 6 -7 -1z" fill={skinShade} />
           <path d="M0 -178 C22 -178 31 -162 30 -142 C30 -128 28 -118 22 -110 C16 -102 8 -100 0 -100 S-16 -102 -22 -110 C-28 -118 -30 -128 -30 -142 C-31 -162 -22 -178 0 -178z" fill={skin} />
