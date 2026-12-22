@@ -10,6 +10,14 @@
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* The type scale, close to the notebooks': body 14px. Use only these sizes; never text-[..px]. */
+  --text-xs: 0.6875rem;  /* 11px: tags */
+  --text-sm: 0.75rem;    /* 12px: dates, links, captions */
+  --text-base: 0.875rem; /* 14px: body, nav */
+  --text-lg: 1rem;       /* 16px: titles in lists, h3 */
+  --text-xl: 1.125rem;   /* 18px: sections */
+  --text-2xl: 1.5rem;    /* 24px: page titles */
+
   --color-paper: #2e3440;
   --color-panel: #3b4252;
   --color-rule: #4c566a;
@@ -65,10 +73,25 @@ button:focus-visible {
   --tw-prose-th-borders: #616e88;
   --tw-prose-td-borders: var(--color-rule);
 }
+.prose { font-size: var(--text-base); }
+.prose h2 { font-size: var(--text-xl); }
+.prose h3 { font-size: var(--text-lg); }
 .prose :is(h2, h3) {
   font-family: var(--font-serif);
   font-weight: 500;
 }
+
+/* Ken's name: Nord is named for the north, so it glows like northern lights. */
+.aurora {
+  font-family: "Syne", var(--font-sans);
+  font-weight: 800;
+  background: linear-gradient(100deg, #88c0d0, #a3be8c 25%, #ebcb8b 45%, #d7a5cf 70%, #88c0d0) 0 0 / 250% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: aurora 9s ease-in-out infinite alternate;
+}
+@keyframes aurora { to { background-position: 100% 0; } }
+@media (forced-colors: active) { .aurora { color: CanvasText; } }
 
 /* Phones: wide tables scroll on their own and long links wrap, so the page never scrolls sideways. */
 .prose { overflow-wrap: break-word; }
@@ -80,4 +103,5 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .aurora { animation: none; }
 }

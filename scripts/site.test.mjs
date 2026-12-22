@@ -21,24 +21,29 @@ async function build(extra = {}) {
   return join(dir, "dist");
 }
 const essays = ["the-2026-data-ai-stack", "evolution-of-data-architectures"];
+const isDraft = (slug) => /^draft: true$/m.test(readFileSync(join(root, `src/content/research/${slug}.mdx`), "utf8"));
 
 // The builds are slow and independent, so they run at the same time.
 describe("build", { concurrency: true }, () => {
-  test("drafts are not built or listed, and old links redirect", async () => {
-    const work = (draft) => `---\ntitle: T\ndescription: D\ndate: 2026-01-01\ntype: paper\nnotebook: "n/x.py"\ndraft: ${draft}\n---\n`;
+  test("drafts are not built or listed, works sit under their category, and old links redirect", async () => {
+    const work = (draft) => `---\ntitle: T\ndescription: D\ndate: 2999-01-01\ntype: paper\nnotebook: "n/x.py"\ndraft: ${draft}\n---\n`;
     const dist = await build({
       "research/zz-live.mdx": work(false), "notebooks/zz-live.html": "live notebook",
       "research/zz-hidden.mdx": work(true), "notebooks/zz-hidden.html": "hidden notebook",
+      "research/zz-blog.mdx": "---\ntitle: T\ndescription: D\ndate: 2999-01-02\ntype: blog\ntags: [zz-topic]\ndraft: false\n---\n",
     });
     assert.equal(readFileSync(join(dist, "research/zz-live/notebook.html"), "utf8"), "live notebook");
     for (const page of ["index.html", "research/index.html"]) {
       const html = readFileSync(join(dist, page), "utf8");
       assert.ok(html.includes("/research/zz-live/"), page);
-      for (const draft of ["zz-hidden", ...essays]) {
+      for (const draft of ["zz-hidden", ...essays.filter(isDraft)]) {
         assert.ok(!html.includes(draft), `${page} lists ${draft}`);
         assert.ok(!existsSync(join(dist, "research", draft)), draft);
       }
     }
+    const research = readFileSync(join(dist, "research/index.html"), "utf8");
+    const order = ['id="paper"', "/research/zz-live/", 'id="blog"', "/research/zz-blog/"].map((part) => research.indexOf(part));
+    assert.ok(order[0] > 0 && order.every((at, i) => i === 0 || at > order[i - 1]), `${order}`);
     for (const [old, to] of [["experience", "/"], ["what-i-do", "/"], ["writing", "/research/"], ...essays.map((e) => [`writing/${e}`, "/research/"])]) {
       assert.ok(readFileSync(join(dist, old, "index.html"), "utf8").includes(`url=${to}"`), old);
     }

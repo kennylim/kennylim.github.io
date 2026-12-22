@@ -1,6 +1,6 @@
 ---
-interface Props { type: "paper" | "article" }
-const { type } = Astro.props;
-const color = { paper: "text-frost", article: "text-green" }[type];
+import { categories, type Category } from "../lib/categories";
+interface Props { type: Category }
+const { label, color } = categories[Astro.props.type];
 ---
-<span class:list={["rounded border border-current px-1.5 text-xs leading-5", color]}>{type}</span>
+<span class:list={["rounded border border-current px-1.5 text-xs", color]}>{label}</span>

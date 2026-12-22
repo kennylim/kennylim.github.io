@@ -1,46 +1,19 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import ResearchList from "../../components/ResearchList.astro";
+import { categories, categoryNames } from "../../lib/categories";
 import { published } from "../../lib/research";
 const entries = await published();
-const counts = new Map<string, number>();
-for (const { data } of entries) for (const t of new Set([data.type, ...data.tags])) counts.set(t, (counts.get(t) ?? 0) + 1);
-// Types first, then topics by size. A filter that would keep every entry is left out.
-const filters = [...counts]
-  .filter(([, n]) => n < entries.length)
-  .sort(([a, x], [b, y]) => Number(["paper", "article"].includes(b)) - Number(["paper", "article"].includes(a)) || y - x);
 ---
-<Layout title="Research | Ken Lim" description="Papers and articles by Ken Lim.">
-  <h1 class="font-serif text-3xl font-medium text-ink">Research</h1>
-  <p class="mt-3 leading-relaxed">Papers and articles, newest first.</p>
-
-  {filters.length > 0 && (
-    <div id="filters" role="group" aria-label="Filter by type or topic" class="mt-6 flex flex-wrap gap-2" hidden>
-      {[["", entries.length] as const, ...filters].map(([name, n]) => (
-        <button type="button" data-filter={name} aria-pressed={name === "" ? "true" : "false"}
-          class="cursor-pointer rounded-full border border-rule px-3 py-1 text-sm text-muted hover:text-ink aria-pressed:border-frost aria-pressed:bg-panel aria-pressed:text-ink">
-          {name || "all"} <span class="text-muted">{n}</span>
-        </button>
-      ))}
-    </div>
-  )}
-
-  <div class="mt-8 border-t border-rule pt-8">
-    <h2 class="sr-only">All papers and articles</h2>
-    {entries.length > 0 ? <ResearchList entries={entries} /> : <p class="text-muted">The first pieces are being written.</p>}
-  </div>
+<Layout title="Research | Ken Lim" description="Research papers and technical blog posts by Ken Lim.">
+  <h1 class="font-serif text-2xl font-medium text-ink">Research</h1>
+  {categoryNames.map((name) => {
+    const works = entries.filter((e) => e.data.type === name);
+    return (
+      <section class="mt-8 border-t border-rule pt-6" aria-labelledby={name}>
+        <h2 id={name} class:list={["mb-4 font-serif text-xl font-medium", categories[name].color]}>{categories[name].heading}</h2>
+        {works.length > 0 ? <ResearchList entries={works} /> : <p class="text-muted">The first one is being written.</p>}
+      </section>
+    );
+  })}
 </Layout>
-<script>
-  const filters = document.getElementById("filters");
-  if (filters) {
-    filters.hidden = false; // without JavaScript the buttons would do nothing, so they start hidden
-    const buttons = [...filters.querySelectorAll("button")];
-    filters.addEventListener("click", (e) => {
-      const picked = (e.target as Element).closest("button");
-      if (!picked) return;
-      const name = picked.dataset.filter!;
-      for (const b of buttons) b.setAttribute("aria-pressed", String(b === picked));
-      for (const w of document.querySelectorAll<HTMLElement>(".work")) w.hidden = name !== "" && !JSON.parse(w.dataset.topics!).includes(name);
-    });
-  }
-</script>

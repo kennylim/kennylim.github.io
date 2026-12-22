@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { test } from "node:test";
@@ -22,8 +22,8 @@ exit "\${FAKE_EXIT:-0}"
 `);
   chmodSync(uvx, 0o755);
   writeFileSync(join(dir, "My Study.py"), '# /// script\n# dependencies = ["marimo==0.26.1"]\n# ///\napp = marimo.App(app_title="A \\"fine\\" study")\n'.replaceAll('\\"', "'"));
-  const run = (env = {}, extra = []) =>
-    spawnSync(process.execPath, [script, "My Study.py", ...extra], {
+  const run = (env = {}, extra = [], notebook = "My Study.py") =>
+    spawnSync(process.execPath, [script, notebook, ...extra], {
       cwd: dir, encoding: "utf8", env: { ...process.env, PATH: `${dir}/bin:${process.env.PATH}`, FAKE_HTML: "v1", ...env },
     });
   const html = join(dir, "src/content/notebooks/my-study.html");
@@ -35,7 +35,7 @@ test("export creates the page and a draft entry, without code, on the pinned mar
   const { dir, run, html, entry } = setup();
   assert.equal(run().status, 0);
   assert.equal(readFileSync(html, "utf8"), "v1");
-  assert.match(readFileSync(entry, "utf8"), /title: "A 'fine' study"[\s\S]*type: article\nnotebook: ".+\/My Study\.py"\ndraft: true/);
+  assert.match(readFileSync(entry, "utf8"), /title: "A 'fine' study"[\s\S]*type: blog\nnotebook: ".+\/My Study\.py"\ndraft: true/);
   assert.match(readFileSync(join(dir, "args"), "utf8"), /^marimo@0\.26\.1 .*--sandbox --no-include-code/);
 });
 
@@ -52,13 +52,32 @@ test("a rerun refreshes the page and keeps the edited entry", () => {
 test("a notebook never replaces another one, or an article, with the same name", () => {
   const { dir, run, html, entry } = setup();
   run();
-  for (const other of [`notebook: "elsewhere/My Study.py"`, "type: article"]) {
+  for (const other of [`notebook: "elsewhere/My Study.py"`, "type: blog"]) {
     writeFileSync(entry, `---\n${other}\n---\n`);
     const result = run({ FAKE_HTML: "v2" });
     assert.equal(result.status, 1);
-    assert.ok(result.stderr.includes(`notebook: "${basename(dir)}/My Study.py"`));
+    assert.ok(result.stderr.includes(`/${basename(dir)}/My Study.py"`));
     assert.equal(readFileSync(html, "utf8"), "v1");
   }
+});
+
+test("two projects can both have notebooks/My Study.py without mixing them up", () => {
+  const { dir, run, html } = setup();
+  for (const project of ["a", "b"]) {
+    mkdirSync(join(dir, project, "notebooks"), { recursive: true });
+    writeFileSync(join(dir, project, "notebooks/My Study.py"), readFileSync(join(dir, "My Study.py")));
+  }
+  assert.equal(run({}, [], "a/notebooks/My Study.py").status, 0);
+  assert.equal(run({ FAKE_HTML: "v2" }, [], "b/notebooks/My Study.py").status, 1);
+  assert.equal(readFileSync(html, "utf8"), "v1");
+});
+
+test("a notebook attached to a .md entry does not create a second entry", () => {
+  const { run, entry } = setup();
+  run();
+  renameSync(entry, entry.replace(/mdx$/, "md"));
+  assert.equal(run().status, 0);
+  assert.ok(!existsSync(entry));
 });
 
 test("unknown arguments and a notebook without its package list are refused", () => {

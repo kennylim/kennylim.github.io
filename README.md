@@ -1,6 +1,6 @@
 # kenlim.site
 
-Personal site + blog: **Astro 7 (TypeScript, strict) + Tailwind v4**, fully static, built for GitHub Pages. Two pages: About (`/`) and Research (`/research`: papers and articles in one list). Dark Nord theme only.
+Personal site + blog: **Astro 7 (TypeScript, strict) + Tailwind v4**, fully static, built for GitHub Pages. Two pages: About (`/`) and Research (`/research`: research papers and a technical blog, one section each). Dark Nord theme only.
 
 **Code location:** `/Users/kenlim/dev/kenlim-site` on your Mac.
 
@@ -21,7 +21,7 @@ npm run post -- "The title of my piece"
 
 That creates `src/content/research/<slug>.mdx` from the template with today's date, in **draft mode** (hidden from the site). Write it, set `draft: false`, push (below). MDX notes: tables are plain markdown; avoid a raw `<` character (write "under" instead); reusable diagrams are components — `PhaseDiagram`, `EvolutionTimeline`, `StartupStackDiagram` — see `src/content/research/_template.mdx` for usage.
 
-Every entry needs `type` (`paper` or `article`) and `draft`. Optional: `authors`, `abstract`, `venue` ("Under review", "NeurIPS 2027"), `doi`, `pdf` (put the file in `public/papers/` and write `/papers/x.pdf`), `code` (a URL), `tags` (topics; they become filters on the page).
+Every entry needs `type` (`paper` or `blog`; add categories in `src/lib/categories.ts`) and `draft`. Optional: `authors`, `abstract`, `venue` ("Under review", "NeurIPS 2027"), `doi`, `pdf` (put the file in `public/papers/` and write `/papers/x.pdf`), `code` (a URL), `tags` (topics).
 
 ## Publish a marimo notebook
 
@@ -29,7 +29,7 @@ Every entry needs `type` (`paper` or `article`) and `draft`. Optional: `authors`
 npm run notebook -- ~/path/to/notebook.py          # add --code to show the Python too
 ```
 
-This runs the notebook, saves a static page in `src/content/notebooks/`, and creates a draft entry in `src/content/research/`. Edit the entry, set `draft: false`, then deploy. Run it again to refresh the page; your entry is kept. The notebook needs a `# /// script` header that lists its packages. To attach a notebook to a paper or article you already have, give the file the same name and add `notebook: "folder/file.py"` to the entry first. Everything the notebook displays becomes public, and drafts are visible in this public repo even though the site does not show them.
+This runs the notebook, saves a static page in `src/content/notebooks/`, and creates a draft entry in `src/content/research/`. Edit the entry, set `draft: false`, then deploy. Run it again to refresh the page; your entry is kept. The notebook needs a `# /// script` header that lists its packages. To attach a notebook to an entry you already have, give the file the same name and add `notebook: "project/folder/file.py"` to the entry first. Everything the notebook displays becomes public, and drafts are visible in this public repo even though the site does not show them.
 
 Then deploy:
 
