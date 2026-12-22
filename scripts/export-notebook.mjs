@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Export a marimo notebook to a static page and create its draft entry on /research.
+// Export a marimo notebook to a static page and create its draft entry on /research. To attach a notebook to an
+// existing paper or article, name the file after the entry and add its `notebook: "folder/file.py"` line first.
 //   npm run notebook -- path/to/notebook.py [--code]
 // Safe to rerun: it refreshes the export and never touches an entry that exists.
 import { execFileSync } from "node:child_process";
@@ -14,8 +15,8 @@ const fail = (message) => {
 
 const args = process.argv.slice(2);
 const withCode = args.includes("--code");
-const [input] = args.filter((a) => a !== "--code");
-if (!input || !existsSync(input) || !input.endsWith(".py")) fail("usage: npm run notebook -- path/to/notebook.py [--code]");
+const [input, ...extra] = args.filter((a) => a !== "--code");
+if (!input || extra.length || !existsSync(input) || !input.endsWith(".py")) fail("usage: npm run notebook -- path/to/notebook.py [--code]");
 
 const notebook = resolve(input);
 const source = readFileSync(notebook, "utf8");
@@ -25,20 +26,26 @@ const html = resolve("src/content/notebooks", `${slug}.html`);
 const entry = resolve("src/content/research", `${slug}.mdx`);
 const partial = `${html}.partial`;
 
+// Two notebooks can share a file name; never put one under the other's title.
+const id = `notebook: ${JSON.stringify(`${basename(dirname(notebook))}/${basename(notebook)}`)}`;
+if (existsSync(entry) && !readFileSync(entry, "utf8").split("\n").includes(id)) {
+  fail(`${entry} is not for this notebook, nothing was changed; rename the notebook, or add this line to the entry:\n${id}`);
+}
+if (!/^# \/\/\/ script/m.test(source)) fail("the notebook needs a `# /// script` header that lists its packages (marimo edit --sandbox adds it)");
+
 // Use the marimo version the notebook pins, so its stylesheet and output look as they do in the editor.
 const marimo = source.match(/["']marimo(\[[^\]]*\])?\s*==\s*([\w.]+)["']/)?.[2];
-const sandbox = /^# \/\/\/ script/m.test(source) ? "--sandbox" : "--no-sandbox";
 mkdirSync(dirname(html), { recursive: true });
 rmSync(partial, { force: true });
 try {
   execFileSync(
     "uvx",
-    [marimo ? `marimo@${marimo}` : "marimo", "export", "html", basename(notebook), "-o", partial, sandbox, withCode ? "--include-code" : "--no-include-code"],
+    [marimo ? `marimo@${marimo}` : "marimo", "export", "html", basename(notebook), "-o", partial, "--sandbox", withCode ? "--include-code" : "--no-include-code"],
     { cwd: dirname(notebook), stdio: "inherit" },
   );
-} catch {
+} catch (error) {
   rmSync(partial, { force: true });
-  fail("marimo export failed, nothing was changed");
+  fail(error.code === "ENOENT" ? "uvx not found: install uv (https://docs.astral.sh/uv)" : "marimo export failed, nothing was changed");
 }
 if (readFileSync(partial, "utf8").includes(homedir())) {
   rmSync(partial, { force: true });
@@ -56,7 +63,8 @@ title: ${JSON.stringify(title)}
 description: "One-line summary shown in the list."
 abstract: "What you asked, how you tested it, and what you found."
 date: ${today}
-type: notebook
+type: article
+${id}
 draft: true
 ---
 `);

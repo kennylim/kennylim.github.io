@@ -4,8 +4,9 @@ interface Props { entry: CollectionEntry<"research"> }
 const { id, data } = Astro.props.entry;
 const links = [
   { label: "PDF", href: data.pdf },
+  { label: "DOI", href: data.doi && `https://doi.org/${data.doi}` },
   { label: "Code", href: data.code },
-  { label: "Notebook", href: data.type === "notebook" ? `/research/${id}/notebook.html` : undefined },
+  { label: "Notebook", href: data.notebook ? `/research/${id}/notebook.html` : undefined },
 ].filter((l) => l.href);
 ---
 {links.length > 0 && (

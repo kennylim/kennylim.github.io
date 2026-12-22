@@ -2,7 +2,7 @@
 
 Approved by Ken on 2026-12-22.
 
-**Goal:** kennylim.com becomes one intro page plus one research page that marimo notebooks publish to.
+**Goal:** kennylim.com becomes one intro page plus one neutral page for papers and articles on any topic.
 **Not a goal:** a résumé, a light theme, or notebooks that readers can re-run.
 
 ## Approaches
@@ -16,11 +16,21 @@ Approved by Ken on 2026-12-22.
 ## Design
 
 - `/`: animated mascot, short intro, latest research, contact links (no phone number).
-- `/research`: one list tagged `paper`, `post` or `notebook`, with a link row (PDF, code, notebook).
+- `/research`: one list of papers and articles, with venue or status, topics, a one-line summary and a link row
+  (PDF, DOI, code, notebook). Filters by type and topic appear once there is something to filter.
 - `/research/<slug>`: abstract, contents, body or notebook, BibTeX citation with a copy button.
 - `npm run notebook -- file.py`: static marimo export plus a draft listing. Drafts are never built.
 - `/experience` and `/what-i-do` redirect to `/`; `/writing` and the old essay links redirect to `/research`.
 - Dark Nord only. Colors come from proplens `notebooks/paper.css` and `theme.py`.
-- Mascot: a database cylinder in glasses who swallows messy data and turns it into a tiny AI robot (Ken: about being a
-  data and AI person). It is SVG and CSS, can be paused, and stays still under `prefers-reduced-motion`.
+- Mascot: Ken as an engineer with a database for a head. Raw data runs through pipes and a server rack to his desk,
+  trains a model and comes out as an AI product; between acts he thinks. SVG and CSS, can be paused, and stays still
+  under `prefers-reduced-motion`.
 - The two existing essays stay as drafts.
+
+## Learned from award-winning academic sites (Best Personal Academic Websites Contest, 2025 and 2026)
+
+- A plain summary on every entry (Kamšek, Myrvoll-Nilsen, Garms), not a bare citation.
+- Status or venue on every paper, and links to code beside it (Garms, Kamšek).
+- Filters by field with counts, and a copyable BibTeX citation (Garms).
+- Papers and articles in one list with type labels (Distill).
+- Animation that can be paused (Garms). Judges marked down small text, emoji in sentences and text inside images.

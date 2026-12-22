@@ -1,6 +1,6 @@
 ---
-interface Props { type: "paper" | "post" | "notebook" }
+interface Props { type: "paper" | "article" }
 const { type } = Astro.props;
-const color = { paper: "text-frost", post: "text-green", notebook: "text-purple" }[type];
+const color = { paper: "text-frost", article: "text-green" }[type];
 ---
 <span class:list={["rounded border border-current px-1.5 text-xs leading-5", color]}>{type}</span>

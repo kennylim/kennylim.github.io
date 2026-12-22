@@ -7,14 +7,17 @@ const research = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
-    // notebook: also needs src/content/notebooks/<slug>.html, written by `npm run notebook`
-    type: z.enum(['paper', 'post', 'notebook']).default('post'),
+    type: z.enum(['paper', 'article']),
     authors: z.array(z.string()).nonempty().default(['Ken Lim']),
     abstract: z.string().optional(),
+    venue: z.string().optional(), // where it appeared, or its status: "Under review"
+    doi: z.string().startsWith('10.').optional(),
     pdf: z.string().optional(),
     code: z.string().url().optional(),
+    // the notebook's folder/file.py; its page is src/content/notebooks/<slug>.html, written by `npm run notebook`
+    notebook: z.string().optional(),
     tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false),
+    draft: z.boolean() // required, so forgetting it fails the build instead of publishing,
   }),
 });
 

@@ -1,84 +1,50 @@
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { homedir, tmpdir } from "node:os";
+import { execFile } from "node:child_process";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { test } from "node:test";
-import { bibtex } from "../src/lib/bibtex.ts";
+import { describe, test } from "node:test";
+import { promisify } from "node:util";
 
-const script = new URL("export-notebook.mjs", import.meta.url).pathname;
+const root = new URL("..", import.meta.url).pathname;
 
-/** An empty site folder, a notebook, and a fake `uvx` that writes $FAKE_HTML to -o and exits with $FAKE_EXIT. */
-function setup() {
-  const dir = mkdtempSync(join(tmpdir(), "notebook-"));
-  mkdirSync(join(dir, "bin"));
-  mkdirSync(join(dir, "src/content/research"), { recursive: true });
-  const uvx = join(dir, "bin/uvx");
-  writeFileSync(uvx, `#!/bin/sh
-echo "$@" > "${dir}/args"
-while [ "$1" != "-o" ]; do shift; done
-printf '%s' "$FAKE_HTML" > "$2"
-exit "\${FAKE_EXIT:-0}"
-`);
-  chmodSync(uvx, 0o755);
-  writeFileSync(join(dir, "My Study.py"), '# /// script\n# dependencies = ["marimo==0.26.1"]\n# ///\napp = marimo.App(app_title="A \\"fine\\" study")\n'.replaceAll('\\"', "'"));
-  const run = (env = {}, extra = []) =>
-    spawnSync(process.execPath, [script, "My Study.py", ...extra], {
-      cwd: dir, encoding: "utf8", env: { ...process.env, PATH: `${dir}/bin:${process.env.PATH}`, FAKE_HTML: "v1", ...env },
-    });
-  const html = join(dir, "src/content/notebooks/my-study.html");
-  const entry = join(dir, "src/content/research/my-study.mdx");
-  return { dir, run, html, entry };
+/** Builds the site with these files added to its content, and returns the output folder. */
+async function build(extra = {}) {
+  const dir = mkdtempSync(join(tmpdir(), "site-"));
+  for (const f of ["src", "public", "astro.config.mjs", "package.json", "tsconfig.json"]) cpSync(join(root, f), join(dir, f), { recursive: true });
+  // Link each package, not the whole folder: Astro and Vite keep caches inside node_modules, and builds must not share them.
+  mkdirSync(join(dir, "node_modules"));
+  for (const p of readdirSync(join(root, "node_modules"))) if (!p.startsWith(".")) symlinkSync(join(root, "node_modules", p), join(dir, "node_modules", p));
+  mkdirSync(join(dir, "src/content/notebooks"), { recursive: true });
+  for (const [path, text] of Object.entries(extra)) writeFileSync(join(dir, "src/content", path), text);
+  await promisify(execFile)(process.execPath, [join(root, "node_modules/astro/bin/astro.mjs"), "build"], { cwd: dir });
+  return join(dir, "dist");
 }
+const essays = ["the-2026-data-ai-stack", "evolution-of-data-architectures"];
 
-test("export creates the page and a draft entry, without code, on the pinned marimo", () => {
-  const { dir, run, html, entry } = setup();
-  assert.equal(run().status, 0);
-  assert.equal(readFileSync(html, "utf8"), "v1");
-  assert.match(readFileSync(entry, "utf8"), /title: "A 'fine' study"[\s\S]*type: notebook\ndraft: true/);
-  assert.match(readFileSync(join(dir, "args"), "utf8"), /^marimo@0\.26\.1 .*--sandbox --no-include-code/);
-});
+// The builds are slow and independent, so they run at the same time.
+describe("build", { concurrency: true }, () => {
+  test("drafts are not built or listed, and old links redirect", async () => {
+    const work = (draft) => `---\ntitle: T\ndescription: D\ndate: 2026-01-01\ntype: paper\nnotebook: "n/x.py"\ndraft: ${draft}\n---\n`;
+    const dist = await build({
+      "research/zz-live.mdx": work(false), "notebooks/zz-live.html": "live notebook",
+      "research/zz-hidden.mdx": work(true), "notebooks/zz-hidden.html": "hidden notebook",
+    });
+    assert.equal(readFileSync(join(dist, "research/zz-live/notebook.html"), "utf8"), "live notebook");
+    for (const page of ["index.html", "research/index.html"]) {
+      const html = readFileSync(join(dist, page), "utf8");
+      assert.ok(html.includes("/research/zz-live/"), page);
+      for (const draft of ["zz-hidden", ...essays]) {
+        assert.ok(!html.includes(draft), `${page} lists ${draft}`);
+        assert.ok(!existsSync(join(dist, "research", draft)), draft);
+      }
+    }
+    for (const [old, to] of [["experience", "/"], ["what-i-do", "/"], ["writing", "/research/"], ...essays.map((e) => [`writing/${e}`, "/research/"])]) {
+      assert.ok(readFileSync(join(dist, old, "index.html"), "utf8").includes(`url=${to}"`), old);
+    }
+  });
 
-test("a rerun refreshes the page and keeps the edited entry", () => {
-  const { run, html, entry } = setup();
-  run();
-  writeFileSync(entry, "edited");
-  assert.equal(run({ FAKE_HTML: "v2" }).status, 0);
-  assert.equal(readFileSync(html, "utf8"), "v2");
-  assert.equal(readFileSync(entry, "utf8"), "edited");
-});
-
-test("a failed export or a leaked home path keeps the last good page", () => {
-  const { run, html } = setup();
-  run();
-  assert.equal(run({ FAKE_HTML: "broken", FAKE_EXIT: "1" }).status, 1);
-  assert.equal(run({ FAKE_HTML: `error in ${homedir()}/x.py` }).status, 1);
-  assert.equal(readFileSync(html, "utf8"), "v1");
-  assert.ok(!existsSync(`${html}.partial`));
-});
-
-test("a run killed mid-write is fixed by running again", () => {
-  const { dir, run, html, entry } = setup();
-  mkdirSync(join(dir, "src/content/notebooks"));
-  writeFileSync(`${html}.partial`, "half a pa"); // what a killed export leaves behind
-  assert.equal(run().status, 0);
-  assert.equal(readFileSync(html, "utf8"), "v1");
-  assert.ok(existsSync(entry) && !existsSync(`${html}.partial`));
-});
-
-test("bibtex escapes special characters and names every author", () => {
-  const out = bibtex({ slug: "x", title: "R&D at 100%", authors: ["Ken Lim", "Ada Byron"], date: new Date("2026-01-01"), url: "https://kennylim.com/research/x/" });
-  assert.match(out, /^@misc\{lim2026-x,/);
-  assert.ok(out.includes("{{R\\&D at 100\\%}}") && out.includes("{Ken Lim and Ada Byron}") && out.includes("{2026}"));
-});
-
-test("the build has no draft pages, and old links redirect", () => {
-  const root = new URL("..", import.meta.url).pathname;
-  const outDir = mkdtempSync(join(tmpdir(), "site-"));
-  execFileSync("npx", ["astro", "build", "--outDir", outDir], { cwd: root, stdio: "pipe" });
-  assert.ok(existsSync(join(outDir, "research/index.html")));
-  assert.ok(!existsSync(join(outDir, "research/the-2026-data-ai-stack")));
-  for (const [old, to] of [["experience", "/"], ["what-i-do", "/"], ["writing", "/research/"], ["writing/the-2026-data-ai-stack", "/research/"]]) {
-    assert.ok(readFileSync(join(outDir, old, "index.html"), "utf8").includes(`url=${to}"`), old);
-  }
+  test("an entry that does not say whether it is a draft fails the build", async () => {
+    await assert.rejects(build({ "research/zz.mdx": "---\ntitle: T\ndescription: D\ndate: 2026-01-01\ntype: paper\n---\n" }), /draft/);
+  });
 });

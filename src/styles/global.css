@@ -18,8 +18,6 @@
   --color-muted: #c4ccda;
   --color-frost: #88c0d0;
   --color-green: #a3be8c;
-  --color-yellow: #ebcb8b;
-  --color-purple: #cab5c9;
 
   /* The diagrams use Tailwind's stone and zinc scales; map both onto Nord. */
   --color-stone-50: #f5f7fa;
