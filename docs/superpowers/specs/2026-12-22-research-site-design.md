@@ -23,7 +23,7 @@ Approved by Ken on 2026-12-22.
 - `/experience` and `/what-i-do` redirect to `/`; `/writing` and the old essay links redirect to `/research`.
 - Dark Nord only. Colors come from proplens `notebooks/paper.css` and `theme.py`.
 - Mascot: a small manga-style drawing of Ken beside the intro, drawn from his photo (the photo is not in the repo).
-  In a hoodie, khakis and sneakers he takes an idea to a product: notes it down, researches it, builds it on
+  In a hoodie, khakis and sneakers he takes an idea to a product: notes it down, researches it, sketches it, builds it on
   a laptop, then shows the finished app and celebrates. SVG and CSS. It opens as a still, waving
   picture and only moves after the play button is pressed.
 - Type is small: 14px body, 24px page titles, one scale in `global.css`.
