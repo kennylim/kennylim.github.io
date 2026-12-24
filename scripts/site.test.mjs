@@ -42,6 +42,13 @@ describe("build", { concurrency: true }, () => {
         assert.ok(!existsSync(join(dist, "research", draft)), draft);
       }
     }
+    // The mascot's movements are partly worked out at build time: each one it uses must exist and hold real numbers.
+    const home = readFileSync(join(dist, "index.html"), "utf8");
+    const css = home + [...home.matchAll(/href="(\/[^"]+\.css)"/g)].map(([, file]) => readFileSync(join(dist, file), "utf8")).join("");
+    const used = [...css.matchAll(/animation-name:\s*([\w-]+)/g)].map(([, name]) => name).filter((name) => name !== "none");
+    for (const name of ["thigh", "fore", "carry"]) assert.ok(used.includes(name), `the mascot does not use ${name}`);
+    for (const name of used) assert.match(css, new RegExp(`@keyframes ${name}\\s*\\{`), `${name} has no keyframes`);
+    assert.doesNotMatch(css, /NaN|Infinity/);
     const research = readFileSync(join(dist, "research/index.html"), "utf8");
     const order = ['id="paper"', "/research/zz-live/", 'id="blog"', "/research/zz-blog/"].map((part) => research.indexOf(part));
     assert.ok(order[0] > 0 && order.every((at, i) => i === 0 || at > order[i - 1]), `${order}`);
